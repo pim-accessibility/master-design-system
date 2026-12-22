@@ -115,8 +115,8 @@ function componentHeader(doc, tab) {
   const label = TABS.find(([id]) => id === tab)[1];
   return `<nav class="doc-breadcrumb" aria-label="Localização"><ol>
 <li><a href="../../index.html">Início</a></li>
-<li><a href="index.html"${tab === "index" ? ' aria-current="page"' : ""}>${doc.nome}</a></li>
-${tab === "index" ? "" : `<li><a href="${tab}.html" aria-current="page">${label}</a></li>`}
+${tab === "index" ? `<li aria-current="page">${doc.nome}</li>` : `<li><a href="index.html">${doc.nome}</a></li>
+<li aria-current="page">${label}</li>`}
 </ol></nav>
 <h1>${doc.nome}${tab === "index" ? "" : `<span class="doc-h1-sub">${label}</span>`}</h1>
 <p class="doc-lead">${doc.lead}</p>

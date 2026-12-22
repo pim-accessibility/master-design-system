@@ -1,9 +1,5 @@
-// Comportamento das páginas de exemplo. Parâmetros no endereço: ?tema=<id>&texto=<percentagem>
+// Comportamento das demonstrações nas páginas de exemplo. O tema e a escala de texto são aplicados no <head> de cada página.
 import { ocupado } from "../../components/button/button.js";
-
-const params = new URLSearchParams(location.search);
-if (params.get("tema")) document.documentElement.dataset.theme = params.get("tema");
-if (params.get("texto")) document.documentElement.style.fontSize = `${Number(params.get("texto"))}%`;
 
 const exemplo = document.body.dataset.example;
 

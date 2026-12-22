@@ -134,6 +134,12 @@ function examplePage(doc, ex, html) {
 <link rel="stylesheet" href="../../../dist/tokens.css">
 <link rel="stylesheet" href="../../../components/${doc.id}/${doc.id}.css">
 <link rel="stylesheet" href="../../assets/exemplo.css">
+<script>
+  // Tema e escala de texto pelo endereço (?tema=…&texto=…), aplicados antes de desenhar a página.
+  const p = new URLSearchParams(location.search);
+  if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
+  if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
+</script>
 <script type="module" src="../../assets/exemplo.js"></script>
 </head>
 <body data-example="${ex.id}">

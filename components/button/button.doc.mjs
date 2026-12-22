@@ -1,0 +1,166 @@
+// Ficha do Botão: fonte oficial da documentação (migrada da página Doc do Figma, 22 dez. 2026).
+// O gerador (scripts/build-docs.mjs) junta este conteúdo com os exemplos, os tokens e o relatório de contraste.
+// Texto em HTML simples. Código dentro de <code> já vem escapado aqui.
+
+export default {
+  id: "button",
+  slug: "botao",
+  nome: "Botão",
+  nivel: "Átomo",
+  estado: "Piloto · em validação",
+  revisto: "22 dez. 2026",
+  lead: "Lança uma ação na página atual: submeter, abrir um diálogo, expandir ou alternar. É o componente mais reutilizado: um erro aqui repete-se em todo o produto.",
+
+  exemplos: [
+    { id: "principal-e-secundario", titulo: "Principal e secundário", nota: "Uma ação principal por ecrã. Em ecrãs estreitos o grupo empilha e os botões ocupam a largura toda." },
+    { id: "destrutivo", titulo: "Destrutivo", nota: "Para ações que apagam ou não se podem desfazer. Abre um diálogo de confirmação (aria-haspopup=\"dialog\")." },
+    { id: "com-icone", titulo: "Com ícone (descarregar)", nota: "O ícone é decorativo. O texto escondido completa o nome depois do texto visível (2.5.3)." },
+    { id: "so-icone", titulo: "Só ícone", nota: "O nome vem do aria-label; o SVG fica escondido dos leitores de ecrã." },
+    { id: "alternar", titulo: "Alternar (aria-pressed)", nota: "O estado premido mostra um visto, não só uma mudança de cor (1.4.1)." },
+    { id: "expandir", titulo: "Expandir (aria-expanded)", nota: "Mostra e esconde uma zona; o leitor anuncia «recolhido» ou «expandido»." },
+    { id: "carga", titulo: "Estado de carga", nota: "Experimente: ative o botão. Fica indisponível sem perder o foco e a região role=\"status\" anuncia «A pagar…» e depois o resultado.", js: true },
+    { id: "largura-total", titulo: "Largura total", nota: "Para formulários curtos em ecrãs estreitos." },
+    { id: "desativado", titulo: "Desativado", nota: "Só quando a ação não existe. Nunca para obrigar a preencher um formulário." },
+  ],
+
+  proposito: [
+    "<strong>Quando usar:</strong> para ações (submeter, abrir um diálogo, expandir, alternar).",
+    "<strong>Quando usar outra coisa:</strong> se leva a outra página ou âncora, é um link, mesmo com aspeto de botão (<code>&lt;a class=\"button\" href&gt;</code>). Ver «Link».",
+    "<strong>Desativado:</strong> só quando a ação não existe. Nunca para obrigar a preencher um formulário: é melhor deixar enviar e mostrar os erros.",
+    "<strong>Uma ação principal por ecrã:</strong> as outras usam a variante secundária, para o próximo passo ficar claro.",
+    "<strong>Texto:</strong> verbo e objeto, em poucas palavras («Guardar», «Continuar»). Sem «Clique aqui».",
+  ],
+
+  fazerEvitar: [
+    ["Um botão principal por ecrã ou secção.", "Dois ou mais botões principais lado a lado."],
+    ["Texto com verbo: «Guardar alterações».", "«OK», «Clique aqui», «Submeter»."],
+    ["<code>&lt;a&gt;</code> com aspeto de botão quando muda de página.", "<code>&lt;button&gt;</code> com <code>location.href</code> para navegar."],
+    ["Estado de carga com <code>aria-disabled</code> e região <code>role=\"status\"</code>.", "<code>disabled</code> durante a carga (o foco perde-se)."],
+    ["Deixar enviar e mostrar os erros.", "Desativar o botão até o formulário estar completo."],
+  ],
+
+  variantes: [
+    ["Principal", "<code>.button.button--primary</code>", "A ação principal do ecrã."],
+    ["Secundário", "<code>.button</code>", "Ações alternativas. É a variante por defeito."],
+    ["Destrutivo", "<code>.button.button--danger</code>", "Eliminar, cancelar um contrato, ações sem volta."],
+    ["Só ícone", "<code>.button--icon</code> + <code>aria-label</code>", "Barras de ferramentas com ícones conhecidos."],
+    ["Largura total", "<code>.button--full</code>", "Formulários em ecrãs estreitos."],
+  ],
+  variantesNota: "Não há variantes «terciário», «outline» ou «ghost»: sobrepõem-se às existentes e cada variante multiplica os pares de cor a validar. Acrescentar só com um caso de uso real.",
+
+  estados: [
+    ["Normal", "—", "Cores base da variante."],
+    ["Hover", "<code>:hover</code>", "Fundo mais escuro (tema claro) ou mais claro (tema escuro)."],
+    ["Foco", "<code>:focus-visible</code>", "Anel de 2 px com 2 px de afastamento, sobre o fundo da página."],
+    ["Ativo", "<code>:active</code>", "Fundo da variante no estado ativo."],
+    ["Premido", "<code>aria-pressed=\"true\"</code>", "Visto antes do texto e fundo de hover."],
+    ["Em carga", "<code>aria-disabled=\"true\"</code> + região <code>role=\"status\"</code>", "Indicador decorativo; o botão mantém o foco."],
+    ["Desativado", "<code>disabled</code>", "Opacidade reduzida; não recebe foco."],
+  ],
+  tamanhos: "Um só tamanho: 48 px de altura mínima (token <code>a11y.target.comfortable</code>). Não há «pequeno»: abaixo disto o alvo de toque piora e o piso legal é 24 × 24 px (2.5.8). Com texto maior, o botão cresce.",
+
+  codigoNotas: [
+    "<strong>Nome:</strong> o texto visível. Se é ambíguo, completa-se com texto escondido depois do texto visível, para o nome começar pelo que se vê (2.5.3): <code>Ver detalhe&lt;span class=\"visually-hidden\"&gt; da encomenda 1234&lt;/span&gt;</code>.",
+    "<strong>Só ícone:</strong> <code>aria-label</code> com a palavra que o texto diria; o SVG com <code>aria-hidden=\"true\"</code> e <code>focusable=\"false\"</code>.",
+    "<strong>Tipo:</strong> sempre <code>type=\"button\"</code> quando não submete um formulário.",
+    "<strong>Cabeçalhos fixos (2.4.11):</strong> <code>html { scroll-padding-top: var(--altura-cabecalho); }</code> para o botão com foco não ficar tapado.",
+  ],
+
+  carga: [
+    ["<code>aria-disabled=\"true\"</code>", "No próprio botão, enquanto a ação corre.", "Mantém o botão focável e anuncia «indisponível»; o script impede o segundo envio. Com <code>disabled</code>, o foco perdia-se."],
+    ["<code>role=\"status\"</code> (região)", "Sempre: uma região fora do botão com «A pagar…» e, no fim, o resultado.", "Anuncia o estado sem mover o foco (4.1.3 Mensagens de estado)."],
+    ["<code>aria-busy=\"true\"</code>", "Só na zona da página que o botão atualiza, e só enquanto muda. Voltar a <code>\"false\"</code> no fim.", "Indica conteúdo a ser modificado. Não serve para anunciar a carga do botão: o suporte dos leitores é irregular."],
+    ["<code>aria-busy</code> no botão", "Não usar.", "Não dá informação útil sobre o botão; o anúncio vem da região <code>role=\"status\"</code>."],
+  ],
+
+  interacao: [
+    ["Tab / Shift + Tab", "Chega ao botão pela ordem do código."],
+    ["Enter", "Ativa o botão."],
+    ["Espaço", "Ativa o botão (um link ativa-se só com Enter)."],
+    ["Em carga", "O botão mantém o foco; nova ativação é ignorada."],
+    ["Depois de ativar", "Se abre um diálogo, o foco entra no diálogo; se o fecha, volta ao botão que o abriu; nos outros casos, fica no botão."],
+  ],
+
+  anuncio: [
+    "«Guardar rascunho, botão».",
+    "Com <code>aria-expanded</code>: «Filtros, botão, recolhido» → «expandido».",
+    "Com <code>aria-pressed</code>: «Favorito, botão de alternar, não premido».",
+    "Só ícone: «Pesquisar, botão».",
+    "Em carga: «Pagar, botão, indisponível, A pagar…» e, sem mover o foco, «Pagamento concluído.».",
+  ],
+
+  wcag: [
+    ["1.1.1 Conteúdo não textual", "A", "Botão só ícone tem nome (<code>aria-label</code>); o ícone é <code>aria-hidden</code>.", "O leitor anuncia o nome, não «imagem»."],
+    ["1.4.1 Utilização da cor", "A", "O estado premido não depende só da cor (visto).", "Escala de cinzentos."],
+    ["1.4.3 Contraste (mínimo)", "AA", "Texto ≥ 4,5:1 com o fundo do botão em todas as variantes e estados.", "Automático no CI (tabela de cor)."],
+    ["1.4.4 Redimensionar texto", "AA", "Com o texto a 200 %, o texto não é cortado; o botão cresce.", "Zoom a 200 %; automático no CI."],
+    ["1.4.10 Reflow", "AA", "A 320 CSS px, o texto quebra e o grupo empilha, sem deslocamento horizontal.", "Automático no CI a 320 px."],
+    ["1.4.11 Contraste não textual", "AA", "Contorno do secundário ≥ 3:1 face à página; anel de foco ≥ 3:1.", "Automático no CI."],
+    ["1.4.12 Espaçamento do texto", "AA", "Sem altura fixa: o texto não se perde com mais espaçamento.", "Bookmarklet de espaçamento; automático no CI."],
+    ["2.1.1 Teclado", "A", "Enter e Espaço ativam.", "Usar só o teclado."],
+    ["2.4.7 Foco visível", "AA", "Anel em <code>:focus-visible</code>.", "Tab pela página."],
+    ["2.4.11 Foco não oculto (mínimo)", "AA", "Elementos fixos não tapam o botão com foco.", "Tab com cabeçalho e rodapé fixos."],
+    ["2.5.3 Rótulo no nome", "A", "O nome contém o texto visível, no início.", "Inspetor de acessibilidade."],
+    ["2.5.8 Tamanho do alvo (mínimo)", "AA", "Alvo ≥ 24 × 24 px (o DS usa 48 px).", "Automático no CI (pisos)."],
+    ["4.1.2 Nome, função, valor", "A", "<code>&lt;button&gt;</code> para ações; estados com <code>aria-pressed</code>, <code>aria-expanded</code>, <code>aria-disabled</code>.", "Leitor anuncia nome, função e estado."],
+    ["4.1.3 Mensagens de estado", "AA", "O estado de carga é anunciado em <code>role=\"status\"</code>, sem mover o foco.", "NVDA e VoiceOver durante a carga."],
+    ["2.5.5 Tamanho do alvo (melhorado)", "AAA", "Recomendado: 44 × 44 px. Cumprido (48 px).", "Medir no toque."],
+  ],
+
+  responsivo: [
+    "O botão tem altura mínima, não fixa: cresce com texto maior, mais espaçamento ou quebra de linha.",
+    "O texto quebra em vez de sair do ecrã (<code>white-space: normal</code>).",
+    "<code>.button-group</code> empilha os botões abaixo de 30 rem (480 px) e cada botão ocupa a largura toda.",
+    "O alvo de 48 px mantém-se em todos os tamanhos de ecrã.",
+    "<strong>Movimento reduzido:</strong> sem transições nem rotação do indicador de carga.",
+    "<strong>Cores forçadas (Windows):</strong> o contorno passa a visível e o foco usa a cor do sistema.",
+  ],
+
+  handoff: [
+    "<strong>Button:</strong> Label · Element (button / submit / link) · ARIA com valor (aria-expanded, aria-pressed, aria-haspopup) · Tab number.",
+    "<strong>Só ícone:</strong> Label = aria-label; o ícone leva uma caixa Image com Decorative = true.",
+    "<strong>Figma:</strong> biblioteca Master Web, componente «Button»; a descrição do componente aponta para esta página.",
+  ],
+
+  testes: [
+    ["Contraste de todas as variantes, em todos os temas", "scripts/validate-contrast.mjs", "auto"],
+    ["Pisos (alvo, foco, texto) em todos os temas", "scripts/validate-contrast.mjs", "auto"],
+    ["Sem erros axe-core", "tests/a11y.spec.mjs (Playwright)", "auto"],
+    ["Reflow a 320 px sem deslocamento horizontal", "tests/a11y.spec.mjs", "auto"],
+    ["Texto a 200 % sem cortes", "tests/a11y.spec.mjs", "auto"],
+    ["Espaçamento do texto (1.4.12) sem perdas", "tests/a11y.spec.mjs", "auto"],
+    ["Enter e Espaço ativam", "Teclado", "manual"],
+    ["Nome, função e estado lidos", "NVDA (Windows) e VoiceOver (macOS, iOS)", "manual"],
+    ["Foco não se perde em carga e o estado é anunciado", "Ativar «Pagar» com NVDA e VoiceOver", "manual"],
+    ["Foco não tapado", "Tab com cabeçalho e rodapé fixos", "manual"],
+  ],
+
+  resumo: [
+    ["<code>&lt;button&gt;</code> para ações, <code>&lt;a&gt;</code> para navegar", "Obrigatório", "4.1.2"],
+    ["Nome contém o texto visível, no início", "Obrigatório", "2.5.3"],
+    ["Só ícone com <code>aria-label</code>", "Obrigatório", "4.1.2 / 1.1.1"],
+    ["Enter e Espaço ativam", "Obrigatório", "2.1.1"],
+    ["Foco visível e não tapado", "Obrigatório", "2.4.7 / 2.4.11"],
+    ["Contraste 4,5:1 texto / 3:1 limites e foco", "Obrigatório", "1.4.3 / 1.4.11"],
+    ["Alvo 24 × 24 px", "Obrigatório", "2.5.8"],
+    ["Estado de carga anunciado", "Obrigatório", "4.1.3"],
+    ["Não desativar para forçar preenchimento", "Boa prática", "—"],
+    ["Alvo 44 × 44 px (o DS usa 48)", "Boa prática", "2.5.5 (AAA)"],
+  ],
+
+  fontes: [
+    ["APG · Button Pattern", "https://www.w3.org/WAI/ARIA/apg/patterns/button/"],
+    ["Understanding 2.5.3 Label in Name", "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html"],
+    ["Understanding 2.5.8 Target Size (Minimum)", "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"],
+    ["Understanding 1.4.10 Reflow", "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"],
+    ["Understanding 4.1.3 Status Messages", "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"],
+    ["MDN · aria-busy", "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy"],
+    ["GOV.UK Design System · Button", "https://design-system.service.gov.uk/components/button/"],
+  ],
+
+  historico: [
+    "22 dez. 2026 — Ficha migrada da página Doc do Figma (HandoffWeb_v3) para o Git, que passa a ser a fonte oficial. Acrescentadas variantes, estados, tamanho, tokens, Do's and Don'ts e comportamento responsivo. Contrastes passam a ser medidos automaticamente por tema.",
+    "22 dez. 2026 — Decisão do estado de carga: aria-disabled + role=\"status\" sempre; aria-busy só na zona atualizada.",
+    "Por validar: anúncios exatos com gravações de NVDA e VoiceOver; versão mobile (fase 2).",
+  ],
+};

@@ -1,0 +1,19 @@
+{
+  "name": "master-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Master Design System: Core de tokens DTCG, componentes Web em HTML/CSS/ARIA e documentação HTML.",
+  "type": "module",
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "validate": "node scripts/validate-contrast.mjs --report dist/contrast-report.json",
+    "test:validator": "node scripts/test-validator.mjs",
+    "docs": "node scripts/build-docs.mjs",
+    "build": "npm run tokens && npm run validate && npm run test:validator && npm run docs",
+    "test:a11y": "node tests/a11y.spec.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "playwright": "^1.49.0"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$description": "Pisos de acessibilidade do Core. Os temas não podem redefinir este grupo; o validador falha se algum tema o fizer ou se um componente ficar abaixo destes valores.",
+  "a11y": {
+    "focus": {
+      "$type": "dimension",
+      "width": {
+        "$value": "{border.width.2}",
+        "$description": "Espessura mínima do anel de foco (2.4.7; 2.4.13 recomenda ≥ 2 CSS px)."
+      },
+      "offset": {
+        "$value": "{border.width.2}",
+        "$description": "Afastamento entre o anel de foco e o componente."
+      }
+    },
+    "target": {
+      "$type": "dimension",
+      "minimum": {
+        "$value": "{size.24}",
+        "$description": "Piso legal: 2.5.8 Tamanho do alvo (mínimo), 24 × 24 CSS px."
+      },
+      "comfortable": {
+        "$value": "{size.48}",
+        "$description": "Valor por defeito do DS para alvos de toque (≥ 44 px, 2.5.5 AAA)."
+      }
+    },
+    "text": {
+      "$type": "dimension",
+      "min-size": {
+        "$value": "{font.size.100}",
+        "$description": "Tamanho mínimo de texto em controlos."
+      }
+    }
+  }
+}

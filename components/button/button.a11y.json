@@ -1,0 +1,22 @@
+{
+  "$description": "Pares de contraste do Botão. O validador mede-os em todos os temas; obrigatorio=false só gera aviso.",
+  "floors": [
+    { "token": "button.shape.min-height", "atLeast": "a11y.target.minimum", "sc": "2.5.8" },
+    { "token": "button.shape.min-width-icon", "atLeast": "a11y.target.minimum", "sc": "2.5.8" },
+    { "token": "button.focus.width", "atLeast": "a11y.focus.width", "sc": "2.4.7" },
+    { "token": "button.text.size", "atLeast": "a11y.text.min-size", "sc": "1.4.4" }
+  ],
+  "pairs": [
+    { "fg": "button.primary.text", "bg": "button.primary.background", "min": 4.5, "sc": "1.4.3", "par": "Texto / fundo", "estado": "Principal · normal", "obrigatorio": true },
+    { "fg": "button.primary.text", "bg": "button.primary.background-hover", "min": 4.5, "sc": "1.4.3", "par": "Texto / fundo", "estado": "Principal · hover", "obrigatorio": true },
+    { "fg": "button.primary.text", "bg": "button.primary.background-active", "min": 4.5, "sc": "1.4.3", "par": "Texto / fundo", "estado": "Principal · ativo", "obrigatorio": true },
+    { "fg": "button.secondary.text", "bg": "button.secondary.background", "min": 4.5, "sc": "1.4.3", "par": "Texto / fundo", "estado": "Secundário · normal", "obrigatorio": true },
+    { "fg": "button.secondary.text", "bg": "button.secondary.background-hover", "min": 4.5, "sc": "1.4.3", "par": "Texto / fundo", "estado": "Secundário · hover", "obrigatorio": true },
+    { "fg": "button.secondary.border", "bg": "color.surface.page", "min": 3, "sc": "1.4.11", "par": "Contorno / fundo da página", "estado": "Secundário (o contorno é a única pista)", "obrigatorio": true },
+    { "fg": "button.danger.text", "bg": "button.danger.background", "min": 4.5, "sc": "1.4.3", "par": "Texto / fundo", "estado": "Destrutivo · normal", "obrigatorio": true },
+    { "fg": "button.danger.text", "bg": "button.danger.background-hover", "min": 4.5, "sc": "1.4.3", "par": "Texto / fundo", "estado": "Destrutivo · hover", "obrigatorio": true },
+    { "fg": "button.danger.text", "bg": "button.danger.background-active", "min": 4.5, "sc": "1.4.3", "par": "Texto / fundo", "estado": "Destrutivo · ativo", "obrigatorio": true },
+    { "fg": "button.focus.ring", "bg": "color.surface.page", "min": 3, "sc": "1.4.11 · 2.4.7", "par": "Anel de foco / fundo da página", "estado": "Todas as variantes", "obrigatorio": true },
+    { "fg": "button.primary.background", "bg": "color.surface.page", "min": 3, "sc": "1.4.11", "par": "Fundo do botão / fundo da página", "estado": "Principal (informativo: o texto já identifica o botão)", "obrigatorio": false }
+  ]
+}

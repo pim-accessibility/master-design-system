@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botão · Master Design System</title>
+<link rel="stylesheet" href="../../dist/tokens.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<link rel="stylesheet" href="../../components/button/button.css">
+<script type="module" src="../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../index.html">Master Design System</a>
+<nav aria-label="Componentes"><ul><li><a href="../componentes/botao.html" aria-current="page">Botão</a></li></ul></nav>
+</header>
+<div class="doc-layout">
+<nav class="doc-toc" aria-labelledby="toc-titulo"><h2 id="toc-titulo">Nesta página</h2><ol><li><a href="#exemplos">Exemplos</a></li><li><a href="#proposito">1. Propósito e quando usar</a></li><li><a href="#anatomia">2. Variantes, estados e tamanho</a></li><li><a href="#codigo">3. Semântica e código</a></li><li><a href="#interacao">4. Interação</a></li><li><a href="#anuncio">5. Anúncio esperado no leitor de ecrã</a></li><li><a href="#design">6. Requisitos de design</a></li><li><a href="#responsivo">7. Comportamento responsivo</a></li><li><a href="#handoff">8. Handoff (Figma)</a></li><li><a href="#testar">9. Como testar</a></li><li><a href="#resumo">10. Resumo: obrigatório e boa prática</a></li><li><a href="#fontes">11. Fontes e histórico</a></li></ol></nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol><li><a href="../index.html">Início</a></li><li>Componentes</li><li><a href="botao.html" aria-current="page">Botão</a></li></ol></nav>
+<h1>Botão</h1>
+<p class="doc-lead">Lança uma ação na página atual: submeter, abrir um diálogo, expandir ou alternar. É o componente mais reutilizado: um erro aqui repete-se em todo o produto.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Átomo</li><li>WCAG 2.2 AA</li><li>Piloto · em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+<section aria-labelledby="exemplos">
+<h2 id="exemplos">Exemplos</h2>
+<fieldset class="doc-theme">
+<legend>Tema dos exemplos</legend>
+<label><input type="radio" name="tema" value="neutro" checked> Neutro</label>
+<label><input type="radio" name="tema" value="terra"> Terra</label>
+</fieldset>
+<div class="doc-example">
+<h3 id="ex-principal-e-secundario">Principal e secundário</h3>
+<p>Uma ação principal por ecrã. Em ecrãs estreitos o grupo empilha e os botões ocupam a largura toda.</p>
+<div class="doc-preview" data-theme="neutro" data-example="principal-e-secundario" role="group" aria-labelledby="ex-principal-e-secundario">
+<div class="button-group">
+  <button type="submit" class="button button--primary">Continuar</button>
+  <button type="button" class="button">Guardar rascunho</button>
+</div>
+</div>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Principal e secundário</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Principal e secundário"><code>&lt;div class=&quot;button-group&quot;&gt;
+  &lt;button type=&quot;submit&quot; class=&quot;button button--primary&quot;&gt;Continuar&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;Guardar rascunho&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+<div class="doc-example">
+<h3 id="ex-destrutivo">Destrutivo</h3>
+<p>Para ações que apagam ou não se podem desfazer. Abre um diálogo de confirmação (aria-haspopup=&quot;dialog&quot;).</p>
+<div class="doc-preview" data-theme="neutro" data-example="destrutivo" role="group" aria-labelledby="ex-destrutivo">
+<button type="button" class="button button--danger" aria-haspopup="dialog">Eliminar conta</button>
+</div>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Destrutivo</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Destrutivo"><code>&lt;button type=&quot;button&quot; class=&quot;button button--danger&quot; aria-haspopup=&quot;dialog&quot;&gt;Eliminar conta&lt;/button&gt;</code></pre>
+</div>
+</div>
+<div class="doc-example">
+<h3 id="ex-com-icone">Com ícone (descarregar)</h3>
+<p>O ícone é decorativo. O texto escondido completa o nome depois do texto visível (2.5.3).</p>
+<div class="doc-preview" data-theme="neutro" data-example="com-icone" role="group" aria-labelledby="ex-com-icone">
+<button type="button" class="button">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 3h2v10.6l3.3-3.3 1.4 1.4L12 17.4l-5.7-5.7 1.4-1.4 3.3 3.3V3ZM4 19h16v2H4v-2Z"/></svg>
+  Descarregar extrato<span class="visually-hidden"> de janeiro (PDF, 120 KB)</span>
+</button>
+</div>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Com ícone (descarregar)</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Com ícone (descarregar)"><code>&lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M11 3h2v10.6l3.3-3.3 1.4 1.4L12 17.4l-5.7-5.7 1.4-1.4 3.3 3.3V3ZM4 19h16v2H4v-2Z&quot;/&gt;&lt;/svg&gt;
+  Descarregar extrato&lt;span class=&quot;visually-hidden&quot;&gt; de janeiro (PDF, 120 KB)&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+</div>
+</div>
+<div class="doc-example">
+<h3 id="ex-so-icone">Só ícone</h3>
+<p>O nome vem do aria-label; o SVG fica escondido dos leitores de ecrã.</p>
+<div class="doc-preview" data-theme="neutro" data-example="so-icone" role="group" aria-labelledby="ex-so-icone">
+<button type="button" class="button button--icon" aria-label="Pesquisar">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.42 1.4-5.39-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+</button>
+</div>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Só ícone</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Só ícone"><code>&lt;button type=&quot;button&quot; class=&quot;button button--icon&quot; aria-label=&quot;Pesquisar&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.42 1.4-5.39-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+</div>
+</div>
+<div class="doc-example">
+<h3 id="ex-alternar">Alternar (aria-pressed)</h3>
+<p>O estado premido mostra um visto, não só uma mudança de cor (1.4.1).</p>
+<div class="doc-preview" data-theme="neutro" data-example="alternar" role="group" aria-labelledby="ex-alternar">
+<button type="button" class="button" aria-pressed="false">Favorito</button>
+</div>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Alternar (aria-pressed)</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Alternar (aria-pressed)"><code>&lt;button type=&quot;button&quot; class=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Favorito&lt;/button&gt;</code></pre>
+</div>
+</div>
+<div class="doc-example">
+<h3 id="ex-expandir">Expandir (aria-expanded)</h3>
+<p>Mostra e esconde uma zona; o leitor anuncia «recolhido» ou «expandido».</p>
+<div class="doc-preview" data-theme="neutro" data-example="expandir" role="group" aria-labelledby="ex-expandir">
+<button type="button" class="button" aria-expanded="false" aria-controls="filtros">Filtros</button>
+<div id="filtros" hidden>
+  <p>Aqui ficam os filtros.</p>
+</div>
+</div>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Expandir (aria-expanded)</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Expandir (aria-expanded)"><code>&lt;button type=&quot;button&quot; class=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;filtros&quot;&gt;Filtros&lt;/button&gt;
+&lt;div id=&quot;filtros&quot; hidden&gt;
+  &lt;p&gt;Aqui ficam os filtros.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+<div class="doc-example">
+<h3 id="ex-carga">Estado de carga</h3>
+<p>Experimente: ative o botão. Fica indisponível sem perder o foco e a região role=&quot;status&quot; anuncia «A pagar…» e depois o resultado.</p>
+<div class="doc-preview" data-theme="neutro" data-example="carga" role="group" aria-labelledby="ex-carga">
+<form>
+  <button type="submit" class="button button--primary" aria-describedby="estado-envio">Pagar</button>
+  <p id="estado-envio" role="status" class="visually-hidden"></p>
+</form>
+</div>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Estado de carga</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Estado de carga"><code>&lt;form&gt;
+  &lt;button type=&quot;submit&quot; class=&quot;button button--primary&quot; aria-describedby=&quot;estado-envio&quot;&gt;Pagar&lt;/button&gt;
+  &lt;p id=&quot;estado-envio&quot; role=&quot;status&quot; class=&quot;visually-hidden&quot;&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+</div>
+</div>
+<div class="doc-example">
+<h3 id="ex-largura-total">Largura total</h3>
+<p>Para formulários curtos em ecrãs estreitos.</p>
+<div class="doc-preview" data-theme="neutro" data-example="largura-total" role="group" aria-labelledby="ex-largura-total">
+<button type="submit" class="button button--primary button--full">Entrar</button>
+</div>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Largura total</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Largura total"><code>&lt;button type=&quot;submit&quot; class=&quot;button button--primary button--full&quot;&gt;Entrar&lt;/button&gt;</code></pre>
+</div>
+</div>
+<div class="doc-example">
+<h3 id="ex-desativado">Desativado</h3>
+<p>Só quando a ação não existe. Nunca para obrigar a preencher um formulário.</p>
+<div class="doc-preview" data-theme="neutro" data-example="desativado" role="group" aria-labelledby="ex-desativado">
+<button type="button" class="button" disabled>Exportar (sem dados)</button>
+</div>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Desativado</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Desativado"><code>&lt;button type=&quot;button&quot; class=&quot;button&quot; disabled&gt;Exportar (sem dados)&lt;/button&gt;</code></pre>
+</div>
+</div>
+<p class="doc-note">Os exemplos são ilustrativos e sem marca: cores, tipografia e raios vêm dos tokens do tema escolhido.</p>
+</section>
+<section aria-labelledby="proposito">
+<h2 id="proposito">1. Propósito e quando usar</h2>
+<ul><li><strong>Quando usar:</strong> para ações (submeter, abrir um diálogo, expandir, alternar).</li><li><strong>Quando usar outra coisa:</strong> se leva a outra página ou âncora, é um link, mesmo com aspeto de botão (<code>&lt;a class="button" href&gt;</code>). Ver «Link».</li><li><strong>Desativado:</strong> só quando a ação não existe. Nunca para obrigar a preencher um formulário: é melhor deixar enviar e mostrar os erros.</li><li><strong>Uma ação principal por ecrã:</strong> as outras usam a variante secundária, para o próximo passo ficar claro.</li><li><strong>Texto:</strong> verbo e objeto, em poucas palavras («Guardar», «Continuar»). Sem «Clique aqui».</li></ul>
+<h3>Fazer e evitar</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-1">
+<table>
+<caption id="tabela-1" class="visually-hidden">Fazer e evitar</caption>
+<thead><tr><th scope="col">Fazer</th><th scope="col">Evitar</th></tr></thead>
+<tbody><tr><th scope="row">Um botão principal por ecrã ou secção.</th><td>Dois ou mais botões principais lado a lado.</td></tr>
+<tr><th scope="row">Texto com verbo: «Guardar alterações».</th><td>«OK», «Clique aqui», «Submeter».</td></tr>
+<tr><th scope="row"><code>&lt;a&gt;</code> com aspeto de botão quando muda de página.</th><td><code>&lt;button&gt;</code> com <code>location.href</code> para navegar.</td></tr>
+<tr><th scope="row">Estado de carga com <code>aria-disabled</code> e região <code>role="status"</code>.</th><td><code>disabled</code> durante a carga (o foco perde-se).</td></tr>
+<tr><th scope="row">Deixar enviar e mostrar os erros.</th><td>Desativar o botão até o formulário estar completo.</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="anatomia">
+<h2 id="anatomia">2. Variantes, estados e tamanho</h2>
+<h3>Variantes</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-2">
+<table>
+<caption id="tabela-2" class="visually-hidden">Variantes do botão</caption>
+<thead><tr><th scope="col">Variante</th><th scope="col">Classe</th><th scope="col">Quando usar</th></tr></thead>
+<tbody><tr><th scope="row">Principal</th><td><code>.button.button--primary</code></td><td>A ação principal do ecrã.</td></tr>
+<tr><th scope="row">Secundário</th><td><code>.button</code></td><td>Ações alternativas. É a variante por defeito.</td></tr>
+<tr><th scope="row">Destrutivo</th><td><code>.button.button--danger</code></td><td>Eliminar, cancelar um contrato, ações sem volta.</td></tr>
+<tr><th scope="row">Só ícone</th><td><code>.button--icon</code> + <code>aria-label</code></td><td>Barras de ferramentas com ícones conhecidos.</td></tr>
+<tr><th scope="row">Largura total</th><td><code>.button--full</code></td><td>Formulários em ecrãs estreitos.</td></tr></tbody>
+</table>
+</div>
+<p>Não há variantes «terciário», «outline» ou «ghost»: sobrepõem-se às existentes e cada variante multiplica os pares de cor a validar. Acrescentar só com um caso de uso real.</p>
+<h3>Estados</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-3">
+<table>
+<caption id="tabela-3" class="visually-hidden">Estados do botão</caption>
+<thead><tr><th scope="col">Estado</th><th scope="col">Como se obtém</th><th scope="col">Aspeto</th></tr></thead>
+<tbody><tr><th scope="row">Normal</th><td>—</td><td>Cores base da variante.</td></tr>
+<tr><th scope="row">Hover</th><td><code>:hover</code></td><td>Fundo mais escuro (tema claro) ou mais claro (tema escuro).</td></tr>
+<tr><th scope="row">Foco</th><td><code>:focus-visible</code></td><td>Anel de 2 px com 2 px de afastamento, sobre o fundo da página.</td></tr>
+<tr><th scope="row">Ativo</th><td><code>:active</code></td><td>Fundo da variante no estado ativo.</td></tr>
+<tr><th scope="row">Premido</th><td><code>aria-pressed="true"</code></td><td>Visto antes do texto e fundo de hover.</td></tr>
+<tr><th scope="row">Em carga</th><td><code>aria-disabled="true"</code> + região <code>role="status"</code></td><td>Indicador decorativo; o botão mantém o foco.</td></tr>
+<tr><th scope="row">Desativado</th><td><code>disabled</code></td><td>Opacidade reduzida; não recebe foco.</td></tr></tbody>
+</table>
+</div>
+<h3>Tamanho</h3>
+<p>Um só tamanho: 48 px de altura mínima (token <code>a11y.target.comfortable</code>). Não há «pequeno»: abaixo disto o alvo de toque piora e o piso legal é 24 × 24 px (2.5.8). Com texto maior, o botão cresce.</p>
+</section>
+<section aria-labelledby="codigo">
+<h2 id="codigo">3. Semântica e código</h2>
+<h3>3.1 Web: HTML, CSS e ARIA</h3>
+<ul><li><strong>Nome:</strong> o texto visível. Se é ambíguo, completa-se com texto escondido depois do texto visível, para o nome começar pelo que se vê (2.5.3): <code>Ver detalhe&lt;span class="visually-hidden"&gt; da encomenda 1234&lt;/span&gt;</code>.</li><li><strong>Só ícone:</strong> <code>aria-label</code> com a palavra que o texto diria; o SVG com <code>aria-hidden="true"</code> e <code>focusable="false"</code>.</li><li><strong>Tipo:</strong> sempre <code>type="button"</code> quando não submete um formulário.</li><li><strong>Cabeçalhos fixos (2.4.11):</strong> <code>html { scroll-padding-top: var(--altura-cabecalho); }</code> para o botão com foco não ficar tapado.</li></ul>
+<h3>Estado de carga: quando usar cada atributo</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-4">
+<table>
+<caption id="tabela-4" class="visually-hidden">Estado de carga: quando usar cada atributo</caption>
+<thead><tr><th scope="col">Atributo</th><th scope="col">Onde e quando</th><th scope="col">Porquê (W3C)</th></tr></thead>
+<tbody><tr><th scope="row"><code>aria-disabled="true"</code></th><td>No próprio botão, enquanto a ação corre.</td><td>Mantém o botão focável e anuncia «indisponível»; o script impede o segundo envio. Com <code>disabled</code>, o foco perdia-se.</td></tr>
+<tr><th scope="row"><code>role="status"</code> (região)</th><td>Sempre: uma região fora do botão com «A pagar…» e, no fim, o resultado.</td><td>Anuncia o estado sem mover o foco (4.1.3 Mensagens de estado).</td></tr>
+<tr><th scope="row"><code>aria-busy="true"</code></th><td>Só na zona da página que o botão atualiza, e só enquanto muda. Voltar a <code>"false"</code> no fim.</td><td>Indica conteúdo a ser modificado. Não serve para anunciar a carga do botão: o suporte dos leitores é irregular.</td></tr>
+<tr><th scope="row"><code>aria-busy</code> no botão</th><td>Não usar.</td><td>Não dá informação útil sobre o botão; o anúncio vem da região <code>role="status"</code>.</td></tr></tbody>
+</table>
+</div>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">JavaScript</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: button.js</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código JavaScript: button.js"><code>// Botão — comportamento do estado de carga. Sem dependências.
+// Regra (decidida a 22 dez. 2026):
+//  - aria-disabled=&quot;true&quot; no botão enquanto a ação corre: mantém o foco e impede o 2.º envio;
+//  - uma região role=&quot;status&quot; fora do botão anuncia «A pagar…» e o resultado (4.1.3);
+//  - aria-busy só na zona da página que o botão atualiza, e volta a &quot;false&quot; no fim;
+//  - nunca aria-busy no próprio botão.
+
+/**
+ * Liga ou desliga o estado de carga.
+ * @param {HTMLButtonElement} botao
+ * @param {boolean} sim
+ * @param {string} texto   Texto a anunciar (ex.: &quot;A pagar…&quot;) ou o resultado no fim.
+ * @param {HTMLElement} [zona]  Zona que o botão atualiza (recebe aria-busy).
+ */
+export function ocupado(botao, sim, texto, zona) {
+  botao.setAttribute(&quot;aria-disabled&quot;, String(sim));
+  botao.toggleAttribute(&quot;data-loading&quot;, sim);
+  const spinner = botao.querySelector(&quot;.button__spinner&quot;);
+  if (sim &amp;&amp; !spinner) {
+    const s = document.createElement(&quot;span&quot;);
+    s.className = &quot;button__spinner&quot;;
+    s.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+    botao.prepend(s);
+  } else if (!sim &amp;&amp; spinner) {
+    spinner.remove();
+  }
+  const id = botao.getAttribute(&quot;aria-describedby&quot;);
+  const estado = id &amp;&amp; document.getElementById(id);
+  if (estado) estado.textContent = texto ?? &quot;&quot;;
+  if (zona) zona.setAttribute(&quot;aria-busy&quot;, String(sim));
+}
+
+// Enquanto aria-disabled=&quot;true&quot;, ignora cliques e envios implícitos (Enter num campo do formulário).
+document.addEventListener(
+  &quot;click&quot;,
+  (event) =&gt; {
+    const botao = event.target.closest?.('.button[aria-disabled=&quot;true&quot;]');
+    if (botao) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  },
+  true
+);</code></pre>
+</div>
+<details class="doc-details"><summary>Ver o CSS completo (<code>button.css</code>)</summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">CSS</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: button.css</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código CSS: button.css"><code>/* Botão — Master Design System
+   Só usa variáveis --ds-button-* (tokens do componente). Nenhuma cor fixa.
+   Requer dist/tokens.css. Documentação: docs/componentes/botao.html */
+
+.button {
+  /* Base = variante secundária */
+  --_bg: var(--ds-button-secondary-background);
+  --_bg-hover: var(--ds-button-secondary-background-hover);
+  --_bg-active: var(--ds-button-secondary-background-hover);
+  --_fg: var(--ds-button-secondary-text);
+  --_border: var(--ds-button-secondary-border);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-button-shape-gap);
+  box-sizing: border-box;
+  /* 2.5.8 / 2.5.5: alvo de 48 px. min-height em vez de height: com texto a 200 % ou mais espaçamento (1.4.4, 1.4.12) o botão cresce. */
+  min-height: var(--ds-button-shape-min-height);
+  padding: 0.5em var(--ds-button-shape-padding-inline);
+  border: var(--ds-button-shape-border-width) solid var(--_border);
+  border-radius: var(--ds-button-shape-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--ds-button-text-family);
+  font-size: var(--ds-button-text-size);
+  font-weight: var(--ds-button-text-weight);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none; /* também serve &lt;a class=&quot;button&quot;&gt; para navegação */
+  white-space: normal;   /* 1.4.10: o texto quebra em vez de sair do ecrã */
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color var(--ds-button-motion-duration) ease, color var(--ds-button-motion-duration) ease;
+}
+
+.button:hover { background: var(--_bg-hover); }
+.button:active { background: var(--_bg-active); }
+
+/* 2.4.7 / 1.4.11: anel de foco só com teclado, com afastamento, sobre o fundo da página */
+.button:focus-visible {
+  outline: var(--ds-button-focus-width) solid var(--ds-button-focus-ring);
+  outline-offset: var(--ds-button-focus-offset);
+}
+
+.button--primary {
+  --_bg: var(--ds-button-primary-background);
+  --_bg-hover: var(--ds-button-primary-background-hover);
+  --_bg-active: var(--ds-button-primary-background-active);
+  --_fg: var(--ds-button-primary-text);
+  --_border: transparent; /* transparente, mas existe: em cores forçadas passa a ser visível */
+}
+
+.button--danger {
+  --_bg: var(--ds-button-danger-background);
+  --_bg-hover: var(--ds-button-danger-background-hover);
+  --_bg-active: var(--ds-button-danger-background-active);
+  --_fg: var(--ds-button-danger-text);
+  --_border: transparent;
+}
+
+/* Só ícone: quadrado de 48 px; o nome vem do aria-label */
+.button--icon {
+  min-width: var(--ds-button-shape-min-width-icon);
+  padding-inline: 0;
+}
+.button svg {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: currentColor;
+}
+
+/* Alternar (aria-pressed): o estado não depende só da cor — aparece um visto */
+.button[aria-pressed=&quot;true&quot;] {
+  --_bg: var(--_bg-hover);
+}
+.button[aria-pressed=&quot;true&quot;]::before {
+  content: &quot;✓&quot;;
+  content: &quot;✓&quot; / &quot;&quot;; /* decorativo: o estado é anunciado por aria-pressed */
+}
+
+/* Indisponível durante a carga (aria-disabled mantém o foco). O script ignora a ativação. */
+.button[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+}
+.button[aria-disabled=&quot;true&quot;]:hover { background: var(--_bg); }
+
+/* Indicador de carga: decorativo (o estado é anunciado na região role=&quot;status&quot;) */
+.button__spinner {
+  width: 1em;
+  height: 1em;
+  border: 0.15em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: button-spin 0.8s linear infinite;
+}
+@keyframes button-spin { to { transform: rotate(360deg); } }
+
+/* Desativado de verdade (a ação não existe). Isento do 1.4.3, mas mantém-se legível. */
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Largura total e grupos responsivos */
+.button--full { width: 100%; }
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3);
+}
+@media (max-width: 30rem) {
+  .button-group { flex-direction: column; }
+  .button-group &gt; .button { width: 100%; }
+}
+
+/* Movimento reduzido: sem rotação nem transições */
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+  .button__spinner { animation: none; border-right-color: currentColor; border-style: dotted; }
+}
+
+/* Cores forçadas (Windows): o contorno transparente passa a visível; o foco usa a cor do sistema */
+@media (forced-colors: active) {
+  .button { border-color: ButtonText; }
+  .button:focus-visible { outline-color: Highlight; }
+  .button[aria-disabled=&quot;true&quot;], .button:disabled { color: GrayText; border-color: GrayText; }
+}
+
+/* Utilitário: texto só para leitores de ecrã */
+.visually-hidden:not(:focus):not(:active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}</code></pre>
+</div>
+</details>
+<h3>Como usar num projeto</h3>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: ligar os ficheiros</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: ligar os ficheiros"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/components/button/button.css&quot;&gt;
+&lt;script type=&quot;module&quot; src=&quot;master-design-system/components/button/button.js&quot;&gt;&lt;/script&gt;
+
+&lt;!-- Tema: por defeito Neutro. Para outro tema: --&gt;
+&lt;html data-theme=&quot;terra&quot;&gt;</code></pre>
+</div>
+<h3>3.2 Apps (iOS, Android, Flutter)</h3>
+<p>Fase 2. Os componentes das apps partem dos mesmos tokens, com comportamento nativo de cada plataforma.</p>
+</section>
+<section aria-labelledby="interacao">
+<h2 id="interacao">4. Interação</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-5">
+<table>
+<caption id="tabela-5" class="visually-hidden">Teclado</caption>
+<thead><tr><th scope="col">Tecla ou gesto</th><th scope="col">O que acontece</th></tr></thead>
+<tbody><tr><th scope="row">Tab / Shift + Tab</th><td>Chega ao botão pela ordem do código.</td></tr>
+<tr><th scope="row">Enter</th><td>Ativa o botão.</td></tr>
+<tr><th scope="row">Espaço</th><td>Ativa o botão (um link ativa-se só com Enter).</td></tr>
+<tr><th scope="row">Em carga</th><td>O botão mantém o foco; nova ativação é ignorada.</td></tr>
+<tr><th scope="row">Depois de ativar</th><td>Se abre um diálogo, o foco entra no diálogo; se o fecha, volta ao botão que o abriu; nos outros casos, fica no botão.</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="anuncio">
+<h2 id="anuncio">5. Anúncio esperado no leitor de ecrã</h2>
+<p>As formulações variam por leitor e versão: confirmar com gravações.</p>
+<ul><li>«Guardar rascunho, botão».</li><li>Com <code>aria-expanded</code>: «Filtros, botão, recolhido» → «expandido».</li><li>Com <code>aria-pressed</code>: «Favorito, botão de alternar, não premido».</li><li>Só ícone: «Pesquisar, botão».</li><li>Em carga: «Pagar, botão, indisponível, A pagar…» e, sem mover o foco, «Pagamento concluído.».</li></ul>
+</section>
+<section aria-labelledby="design">
+<h2 id="design">6. Requisitos de design</h2>
+<h3>Critérios WCAG 2.2 que se aplicam</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-10">
+<table>
+<caption id="tabela-10" class="visually-hidden">Critérios WCAG 2.2 que se aplicam</caption>
+<thead><tr><th scope="col">Critério</th><th scope="col">Nível</th><th scope="col">O que exige neste componente</th><th scope="col">Como verificar</th></tr></thead>
+<tbody><tr><th scope="row">1.1.1 Conteúdo não textual</th><td>A</td><td>Botão só ícone tem nome (<code>aria-label</code>); o ícone é <code>aria-hidden</code>.</td><td>O leitor anuncia o nome, não «imagem».</td></tr>
+<tr><th scope="row">1.4.1 Utilização da cor</th><td>A</td><td>O estado premido não depende só da cor (visto).</td><td>Escala de cinzentos.</td></tr>
+<tr><th scope="row">1.4.3 Contraste (mínimo)</th><td>AA</td><td>Texto ≥ 4,5:1 com o fundo do botão em todas as variantes e estados.</td><td>Automático no CI (tabela de cor).</td></tr>
+<tr><th scope="row">1.4.4 Redimensionar texto</th><td>AA</td><td>Com o texto a 200 %, o texto não é cortado; o botão cresce.</td><td>Zoom a 200 %; automático no CI.</td></tr>
+<tr><th scope="row">1.4.10 Reflow</th><td>AA</td><td>A 320 CSS px, o texto quebra e o grupo empilha, sem deslocamento horizontal.</td><td>Automático no CI a 320 px.</td></tr>
+<tr><th scope="row">1.4.11 Contraste não textual</th><td>AA</td><td>Contorno do secundário ≥ 3:1 face à página; anel de foco ≥ 3:1.</td><td>Automático no CI.</td></tr>
+<tr><th scope="row">1.4.12 Espaçamento do texto</th><td>AA</td><td>Sem altura fixa: o texto não se perde com mais espaçamento.</td><td>Bookmarklet de espaçamento; automático no CI.</td></tr>
+<tr><th scope="row">2.1.1 Teclado</th><td>A</td><td>Enter e Espaço ativam.</td><td>Usar só o teclado.</td></tr>
+<tr><th scope="row">2.4.7 Foco visível</th><td>AA</td><td>Anel em <code>:focus-visible</code>.</td><td>Tab pela página.</td></tr>
+<tr><th scope="row">2.4.11 Foco não oculto (mínimo)</th><td>AA</td><td>Elementos fixos não tapam o botão com foco.</td><td>Tab com cabeçalho e rodapé fixos.</td></tr>
+<tr><th scope="row">2.5.3 Rótulo no nome</th><td>A</td><td>O nome contém o texto visível, no início.</td><td>Inspetor de acessibilidade.</td></tr>
+<tr><th scope="row">2.5.8 Tamanho do alvo (mínimo)</th><td>AA</td><td>Alvo ≥ 24 × 24 px (o DS usa 48 px).</td><td>Automático no CI (pisos).</td></tr>
+<tr><th scope="row">4.1.2 Nome, função, valor</th><td>A</td><td><code>&lt;button&gt;</code> para ações; estados com <code>aria-pressed</code>, <code>aria-expanded</code>, <code>aria-disabled</code>.</td><td>Leitor anuncia nome, função e estado.</td></tr>
+<tr><th scope="row">4.1.3 Mensagens de estado</th><td>AA</td><td>O estado de carga é anunciado em <code>role="status"</code>, sem mover o foco.</td><td>NVDA e VoiceOver durante a carga.</td></tr>
+<tr><th scope="row">2.5.5 Tamanho do alvo (melhorado)</th><td>AAA</td><td>Recomendado: 44 × 44 px. Cumprido (48 px).</td><td>Medir no toque.</td></tr></tbody>
+</table>
+</div>
+<h3>Validação de cor (medida automaticamente)</h3>
+<p>Medido em cada build a partir dos tokens, em todos os temas. O rácio é truncado, nunca arredondado para cima: 4,49:1 não passa. Se um par obrigatório falhar, o build falha e o tema não é publicado. O texto de um botão desativado está isento do 1.4.3, mas o DS mantém-no legível.</p>
+<h4>Tema Neutro</h4>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-6">
+<table>
+<caption id="tabela-6">Contraste medido · tema Neutro</caption>
+<thead><tr><th scope="col">Par a medir</th><th scope="col">Critério</th><th scope="col">Mínimo</th><th scope="col">Cores</th><th scope="col">Rácio</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Texto / fundo<br><span class="doc-muted">Principal · normal</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff<br><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0</td><td><strong>8,48:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto / fundo<br><span class="doc-muted">Principal · hover</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff<br><span class="doc-swatch" style="background:#13348c"></span>#13348c</td><td><strong>11,06:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto / fundo<br><span class="doc-muted">Principal · ativo</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff<br><span class="doc-swatch" style="background:#0d2563"></span>#0d2563</td><td><strong>14,36:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto / fundo<br><span class="doc-muted">Secundário · normal</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>8,48:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto / fundo<br><span class="doc-muted">Secundário · hover</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0<br><span class="doc-swatch" style="background:#e3eafc"></span>#e3eafc</td><td><strong>7,05:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Contorno / fundo da página<br><span class="doc-muted">Secundário (o contorno é a única pista)</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>8,48:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto / fundo<br><span class="doc-muted">Destrutivo · normal</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff<br><span class="doc-swatch" style="background:#b3261e"></span>#b3261e</td><td><strong>6,53:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto / fundo<br><span class="doc-muted">Destrutivo · hover</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff<br><span class="doc-swatch" style="background:#8c1d18"></span>#8c1d18</td><td><strong>9,11:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto / fundo<br><span class="doc-muted">Destrutivo · ativo</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff<br><span class="doc-swatch" style="background:#661410"></span>#661410</td><td><strong>12,55:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Anel de foco / fundo da página<br><span class="doc-muted">Todas as variantes</span></th><td>1.4.11 · 2.4.7</td><td>3:1</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>17,80:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Fundo do botão / fundo da página<br><span class="doc-muted">Principal (informativo: o texto já identifica o botão)</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>8,48:1</strong></td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-7">
+<table>
+<caption id="tabela-7">Pisos de acessibilidade · tema Neutro</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Critério</th><th scope="col">Piso</th><th scope="col">Valor</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row"><code>button.shape.min-height</code></th><td>2.5.8</td><td><code>a11y.target.minimum</code> = 24 px</td><td>48 px</td><td>✓ Passa</td></tr>
+<tr><th scope="row"><code>button.shape.min-width-icon</code></th><td>2.5.8</td><td><code>a11y.target.minimum</code> = 24 px</td><td>48 px</td><td>✓ Passa</td></tr>
+<tr><th scope="row"><code>button.focus.width</code></th><td>2.4.7</td><td><code>a11y.focus.width</code> = 2 px</td><td>2 px</td><td>✓ Passa</td></tr>
+<tr><th scope="row"><code>button.text.size</code></th><td>1.4.4</td><td><code>a11y.text.min-size</code> = 16 px</td><td>16 px</td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<h4>Tema Terra</h4>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-8">
+<table>
+<caption id="tabela-8">Contraste medido · tema Terra</caption>
+<thead><tr><th scope="col">Par a medir</th><th scope="col">Critério</th><th scope="col">Mínimo</th><th scope="col">Cores</th><th scope="col">Rácio</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Texto / fundo<br><span class="doc-muted">Principal · normal</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410<br><span class="doc-swatch" style="background:#f28c28"></span>#f28c28</td><td><strong>7,39:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto / fundo<br><span class="doc-muted">Principal · hover</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410<br><span class="doc-swatch" style="background:#f7a95e"></span>#f7a95e</td><td><strong>9,32:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto / fundo<br><span class="doc-muted">Principal · ativo</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410<br><span class="doc-swatch" style="background:#e07512"></span>#e07512</td><td><strong>5,81:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto / fundo<br><span class="doc-muted">Secundário · normal</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#f7a95e"></span>#f7a95e<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>9,32:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto / fundo<br><span class="doc-muted">Secundário · hover</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#f7a95e"></span>#f7a95e<br><span class="doc-swatch" style="background:#3a2a20"></span>#3a2a20</td><td><strong>7,04:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Contorno / fundo da página<br><span class="doc-muted">Secundário (o contorno é a única pista)</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#f7a95e"></span>#f7a95e<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>9,32:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto / fundo<br><span class="doc-muted">Destrutivo · normal</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410<br><span class="doc-swatch" style="background:#ff7f6e"></span>#ff7f6e</td><td><strong>7,35:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto / fundo<br><span class="doc-muted">Destrutivo · hover</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410<br><span class="doc-swatch" style="background:#ff9d8f"></span>#ff9d8f</td><td><strong>9,05:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto / fundo<br><span class="doc-muted">Destrutivo · ativo</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410<br><span class="doc-swatch" style="background:#ff7f6e"></span>#ff7f6e</td><td><strong>7,35:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Anel de foco / fundo da página<br><span class="doc-muted">Todas as variantes</span></th><td>1.4.11 · 2.4.7</td><td>3:1</td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>16,75:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Fundo do botão / fundo da página<br><span class="doc-muted">Principal (informativo: o texto já identifica o botão)</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#f28c28"></span>#f28c28<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>7,39:1</strong></td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-9">
+<table>
+<caption id="tabela-9">Pisos de acessibilidade · tema Terra</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Critério</th><th scope="col">Piso</th><th scope="col">Valor</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row"><code>button.shape.min-height</code></th><td>2.5.8</td><td><code>a11y.target.minimum</code> = 24 px</td><td>48 px</td><td>✓ Passa</td></tr>
+<tr><th scope="row"><code>button.shape.min-width-icon</code></th><td>2.5.8</td><td><code>a11y.target.minimum</code> = 24 px</td><td>48 px</td><td>✓ Passa</td></tr>
+<tr><th scope="row"><code>button.focus.width</code></th><td>2.4.7</td><td><code>a11y.focus.width</code> = 2 px</td><td>2 px</td><td>✓ Passa</td></tr>
+<tr><th scope="row"><code>button.text.size</code></th><td>1.4.4</td><td><code>a11y.text.min-size</code> = 16 px</td><td>16 px</td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<h3>Tokens usados</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-11">
+<table>
+<caption id="tabela-11">Tokens do componente por tema</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Referência</th><th scope="col">Neutro</th><th scope="col">Terra</th></tr></thead>
+<tbody><tr><th scope="row"><code>button.primary.background</code></th><td><code>color.action.primary.background</code></td><td><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0</td><td><span class="doc-swatch" style="background:#f28c28"></span>#f28c28</td></tr>
+<tr><th scope="row"><code>button.primary.background-hover</code></th><td><code>color.action.primary.background-hover</code></td><td><span class="doc-swatch" style="background:#13348c"></span>#13348c</td><td><span class="doc-swatch" style="background:#f7a95e"></span>#f7a95e</td></tr>
+<tr><th scope="row"><code>button.primary.background-active</code></th><td><code>color.action.primary.background-active</code></td><td><span class="doc-swatch" style="background:#0d2563"></span>#0d2563</td><td><span class="doc-swatch" style="background:#e07512"></span>#e07512</td></tr>
+<tr><th scope="row"><code>button.primary.text</code></th><td><code>color.action.primary.text</code></td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td></tr>
+<tr><th scope="row"><code>button.secondary.background</code></th><td><code>color.surface.page</code></td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td></tr>
+<tr><th scope="row"><code>button.secondary.background-hover</code></th><td><code>color.action.secondary.background-hover</code></td><td><span class="doc-swatch" style="background:#e3eafc"></span>#e3eafc</td><td><span class="doc-swatch" style="background:#3a2a20"></span>#3a2a20</td></tr>
+<tr><th scope="row"><code>button.secondary.text</code></th><td><code>color.action.secondary.text</code></td><td><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0</td><td><span class="doc-swatch" style="background:#f7a95e"></span>#f7a95e</td></tr>
+<tr><th scope="row"><code>button.secondary.border</code></th><td><code>color.action.secondary.border</code></td><td><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0</td><td><span class="doc-swatch" style="background:#f7a95e"></span>#f7a95e</td></tr>
+<tr><th scope="row"><code>button.danger.background</code></th><td><code>color.action.danger.background</code></td><td><span class="doc-swatch" style="background:#b3261e"></span>#b3261e</td><td><span class="doc-swatch" style="background:#ff7f6e"></span>#ff7f6e</td></tr>
+<tr><th scope="row"><code>button.danger.background-hover</code></th><td><code>color.action.danger.background-hover</code></td><td><span class="doc-swatch" style="background:#8c1d18"></span>#8c1d18</td><td><span class="doc-swatch" style="background:#ff9d8f"></span>#ff9d8f</td></tr>
+<tr><th scope="row"><code>button.danger.background-active</code></th><td><code>color.action.danger.background-active</code></td><td><span class="doc-swatch" style="background:#661410"></span>#661410</td><td><span class="doc-swatch" style="background:#ff7f6e"></span>#ff7f6e</td></tr>
+<tr><th scope="row"><code>button.danger.text</code></th><td><code>color.action.danger.text</code></td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td></tr>
+<tr><th scope="row"><code>button.focus.ring</code></th><td><code>color.focus.ring</code></td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c</td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea</td></tr>
+<tr><th scope="row"><code>button.focus.width</code></th><td><code>a11y.focus.width</code></td><td><code>2px</code></td><td><code>2px</code></td></tr>
+<tr><th scope="row"><code>button.focus.offset</code></th><td><code>a11y.focus.offset</code></td><td><code>2px</code></td><td><code>2px</code></td></tr>
+<tr><th scope="row"><code>button.shape.radius</code></th><td><code>shape.radius.action</code></td><td><code>4px</code></td><td><code>999px</code></td></tr>
+<tr><th scope="row"><code>button.shape.border-width</code></th><td><code>border.width.2</code></td><td><code>2px</code></td><td><code>2px</code></td></tr>
+<tr><th scope="row"><code>button.shape.min-height</code></th><td><code>a11y.target.comfortable</code></td><td><code>48px</code></td><td><code>48px</code></td></tr>
+<tr><th scope="row"><code>button.shape.min-width-icon</code></th><td><code>a11y.target.comfortable</code></td><td><code>48px</code></td><td><code>48px</code></td></tr>
+<tr><th scope="row"><code>button.shape.padding-inline</code></th><td><code>space.6</code></td><td><code>24px</code></td><td><code>24px</code></td></tr>
+<tr><th scope="row"><code>button.shape.gap</code></th><td><code>space.2</code></td><td><code>8px</code></td><td><code>8px</code></td></tr>
+<tr><th scope="row"><code>button.text.size</code></th><td><code>font.size.100</code></td><td><code>1rem</code></td><td><code>1rem</code></td></tr>
+<tr><th scope="row"><code>button.text.weight</code></th><td><code>font.weight.semibold</code></td><td><code>600</code></td><td><code>600</code></td></tr>
+<tr><th scope="row"><code>button.text.family</code></th><td><code>typography.family.base</code></td><td><code>system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif</code></td><td><code>&quot;Atkinson Hyperlegible Next&quot;, system-ui, sans-serif</code></td></tr>
+<tr><th scope="row"><code>button.motion.duration</code></th><td><code>duration.fast</code></td><td><code>150ms</code></td><td><code>150ms</code></td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="responsivo">
+<h2 id="responsivo">7. Comportamento responsivo</h2>
+<ul><li>O botão tem altura mínima, não fixa: cresce com texto maior, mais espaçamento ou quebra de linha.</li><li>O texto quebra em vez de sair do ecrã (<code>white-space: normal</code>).</li><li><code>.button-group</code> empilha os botões abaixo de 30 rem (480 px) e cada botão ocupa a largura toda.</li><li>O alvo de 48 px mantém-se em todos os tamanhos de ecrã.</li><li><strong>Movimento reduzido:</strong> sem transições nem rotação do indicador de carga.</li><li><strong>Cores forçadas (Windows):</strong> o contorno passa a visível e o foco usa a cor do sistema.</li></ul>
+</section>
+<section aria-labelledby="handoff">
+<h2 id="handoff">8. Handoff (Figma)</h2>
+<ul><li><strong>Button:</strong> Label · Element (button / submit / link) · ARIA com valor (aria-expanded, aria-pressed, aria-haspopup) · Tab number.</li><li><strong>Só ícone:</strong> Label = aria-label; o ícone leva uma caixa Image com Decorative = true.</li><li><strong>Figma:</strong> biblioteca Master Web, componente «Button»; a descrição do componente aponta para esta página.</li></ul>
+</section>
+<section aria-labelledby="testar">
+<h2 id="testar">9. Como testar</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-12">
+<table>
+<caption id="tabela-12" class="visually-hidden">Como testar</caption>
+<thead><tr><th scope="col">Teste</th><th scope="col">Como</th><th scope="col">Tipo</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Contraste de todas as variantes, em todos os temas</th><td><code>scripts/validate-contrast.mjs</code></td><td>Automático (CI)</td><td>Verificado em cada build</td></tr>
+<tr><th scope="row">Pisos (alvo, foco, texto) em todos os temas</th><td><code>scripts/validate-contrast.mjs</code></td><td>Automático (CI)</td><td>Verificado em cada build</td></tr>
+<tr><th scope="row">Sem erros axe-core</th><td><code>tests/a11y.spec.mjs (Playwright)</code></td><td>Automático (CI)</td><td>Verificado em cada build</td></tr>
+<tr><th scope="row">Reflow a 320 px sem deslocamento horizontal</th><td><code>tests/a11y.spec.mjs</code></td><td>Automático (CI)</td><td>Verificado em cada build</td></tr>
+<tr><th scope="row">Texto a 200 % sem cortes</th><td><code>tests/a11y.spec.mjs</code></td><td>Automático (CI)</td><td>Verificado em cada build</td></tr>
+<tr><th scope="row">Espaçamento do texto (1.4.12) sem perdas</th><td><code>tests/a11y.spec.mjs</code></td><td>Automático (CI)</td><td>Verificado em cada build</td></tr>
+<tr><th scope="row">Enter e Espaço ativam</th><td>Teclado</td><td>Manual</td><td>Por testar</td></tr>
+<tr><th scope="row">Nome, função e estado lidos</th><td>NVDA (Windows) e VoiceOver (macOS, iOS)</td><td>Manual</td><td>Por testar</td></tr>
+<tr><th scope="row">Foco não se perde em carga e o estado é anunciado</th><td>Ativar «Pagar» com NVDA e VoiceOver</td><td>Manual</td><td>Por testar</td></tr>
+<tr><th scope="row">Foco não tapado</th><td>Tab com cabeçalho e rodapé fixos</td><td>Manual</td><td>Por testar</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="resumo">
+<h2 id="resumo">10. Resumo: obrigatório e boa prática</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-13">
+<table>
+<caption id="tabela-13" class="visually-hidden">Resumo</caption>
+<thead><tr><th scope="col">Requisito</th><th scope="col">Obrigatório / Boa prática</th><th scope="col">WCAG</th></tr></thead>
+<tbody><tr><th scope="row"><code>&lt;button&gt;</code> para ações, <code>&lt;a&gt;</code> para navegar</th><td>Obrigatório</td><td>4.1.2</td></tr>
+<tr><th scope="row">Nome contém o texto visível, no início</th><td>Obrigatório</td><td>2.5.3</td></tr>
+<tr><th scope="row">Só ícone com <code>aria-label</code></th><td>Obrigatório</td><td>4.1.2 / 1.1.1</td></tr>
+<tr><th scope="row">Enter e Espaço ativam</th><td>Obrigatório</td><td>2.1.1</td></tr>
+<tr><th scope="row">Foco visível e não tapado</th><td>Obrigatório</td><td>2.4.7 / 2.4.11</td></tr>
+<tr><th scope="row">Contraste 4,5:1 texto / 3:1 limites e foco</th><td>Obrigatório</td><td>1.4.3 / 1.4.11</td></tr>
+<tr><th scope="row">Alvo 24 × 24 px</th><td>Obrigatório</td><td>2.5.8</td></tr>
+<tr><th scope="row">Estado de carga anunciado</th><td>Obrigatório</td><td>4.1.3</td></tr>
+<tr><th scope="row">Não desativar para forçar preenchimento</th><td>Boa prática</td><td>—</td></tr>
+<tr><th scope="row">Alvo 44 × 44 px (o DS usa 48)</th><td>Boa prática</td><td>2.5.5 (AAA)</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="fontes">
+<h2 id="fontes">11. Fontes e histórico</h2>
+<ul><li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/">APG · Button Pattern</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html">Understanding 2.5.3 Label in Name</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">Understanding 2.5.8 Target Size (Minimum)</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">Understanding 1.4.10 Reflow</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html">Understanding 4.1.3 Status Messages</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy">MDN · aria-busy</a></li><li><a href="https://design-system.service.gov.uk/components/button/">GOV.UK Design System · Button</a></li></ul>
+<h3>Histórico</h3>
+<ul><li>22 dez. 2026 — Ficha migrada da página Doc do Figma (HandoffWeb_v3) para o Git, que passa a ser a fonte oficial. Acrescentadas variantes, estados, tamanho, tokens, Do's and Don'ts e comportamento responsivo. Contrastes passam a ser medidos automaticamente por tema.</li><li>22 dez. 2026 — Decisão do estado de carga: aria-disabled + role=&quot;status&quot; sempre; aria-busy só na zona atualizada.</li><li>Por validar: anúncios exatos com gravações de NVDA e VoiceOver; versão mobile (fase 2).</li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Gerado a partir do repositório; não editar estas páginas à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

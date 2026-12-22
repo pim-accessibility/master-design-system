@@ -1,0 +1,105 @@
+{
+  "$description": "Tokens do componente Botão. Só referenciam tokens semânticos ou pisos do Core.",
+  "button": {
+    "primary": {
+      "$type": "color",
+      "background": {
+        "$value": "{color.action.primary.background}"
+      },
+      "background-hover": {
+        "$value": "{color.action.primary.background-hover}"
+      },
+      "background-active": {
+        "$value": "{color.action.primary.background-active}"
+      },
+      "text": {
+        "$value": "{color.action.primary.text}"
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "background": {
+        "$value": "{color.surface.page}"
+      },
+      "background-hover": {
+        "$value": "{color.action.secondary.background-hover}"
+      },
+      "text": {
+        "$value": "{color.action.secondary.text}"
+      },
+      "border": {
+        "$value": "{color.action.secondary.border}"
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "background": {
+        "$value": "{color.action.danger.background}"
+      },
+      "background-hover": {
+        "$value": "{color.action.danger.background-hover}"
+      },
+      "background-active": {
+        "$value": "{color.action.danger.background-active}"
+      },
+      "text": {
+        "$value": "{color.action.danger.text}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.focus.ring}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.offset}"
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "radius": {
+        "$value": "{shape.radius.action}"
+      },
+      "border-width": {
+        "$value": "{border.width.2}"
+      },
+      "min-height": {
+        "$value": "{a11y.target.comfortable}"
+      },
+      "min-width-icon": {
+        "$value": "{a11y.target.comfortable}"
+      },
+      "padding-inline": {
+        "$value": "{space.6}"
+      },
+      "gap": {
+        "$value": "{space.2}"
+      }
+    },
+    "text": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.100}"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.semibold}"
+      },
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{typography.family.base}"
+      }
+    },
+    "motion": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{duration.fast}"
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+/* Estilos da documentação (a "moldura"). Usa os tokens do tema por defeito;
+   só as áreas .doc-preview mudam de tema. */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../../assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  font-family: var(--ds-font-family-system);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ds-color-text-default);
+  background: var(--ds-color-surface-page);
+}
+a { color: var(--ds-color-action-secondary-text); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ds-color-focus-ring); outline-offset: 2px; }
+main:focus { outline: none; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+h1, h2, h3, h4 { line-height: 1.25; margin: 2rem 0 0.75rem; }
+h1 { font-size: 2.25rem; margin-top: 0.5rem; }
+h2 { font-size: 1.6rem; padding-top: 1.5rem; border-top: 1px solid var(--ds-color-neutral-300); }
+h3 { font-size: 1.2rem; }
+h4 { font-size: 1.05rem; }
+ul, ol { padding-left: 1.25rem; }
+li + li { margin-top: 0.35rem; }
+
+.doc-skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 10;
+  padding: 0.75rem 1rem; background: var(--ds-color-text-default); color: var(--ds-color-surface-page);
+}
+.doc-skip:focus { top: 1rem; }
+
+.doc-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--ds-color-neutral-300);
+}
+.doc-brand { font-weight: 700; font-size: 1.15rem; color: var(--ds-color-text-default); text-decoration: none; }
+.doc-header ul { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.doc-header [aria-current="page"] { font-weight: 700; }
+
+.doc-layout {
+  display: grid; gap: 2rem;
+  max-width: 80rem; margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem;
+}
+@media (min-width: 64rem) {
+  .doc-layout { grid-template-columns: 15rem minmax(0, 1fr); }
+  .doc-layout--single { grid-template-columns: minmax(0, 1fr); }
+  .doc-toc { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow: auto; }
+}
+main { min-width: 0; max-width: 60rem; }
+.doc-toc h2 { font-size: 1rem; border: 0; padding: 0; margin: 0 0 0.5rem; }
+.doc-toc ol { margin: 0; }
+
+.doc-breadcrumb ol { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; gap: 0.25rem; font-size: 0.9rem; }
+.doc-breadcrumb li + li { margin: 0; }
+.doc-breadcrumb li + li::before { content: "›"; content: "›" / ""; margin-right: 0.25rem; color: var(--ds-color-text-muted); }
+.doc-lead { font-size: 1.2rem; max-width: 44rem; }
+.doc-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+.doc-tags li { margin: 0; padding: 0.15rem 0.65rem; border: 1px solid var(--ds-color-neutral-300); border-radius: 1rem; font-size: 0.85rem; }
+.doc-muted { color: var(--ds-color-text-muted); }
+.doc-note { color: var(--ds-color-text-muted); font-size: 0.95rem; }
+
+.doc-theme { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; border: 1px solid var(--ds-color-neutral-300); padding: 0.75rem 1rem 1rem; margin: 1rem 0 2rem; }
+.doc-theme legend { font-weight: 700; padding: 0 0.25rem; }
+.doc-theme label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; cursor: pointer; }
+.doc-theme input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--ds-color-action-primary-background); }
+
+.doc-example { margin-bottom: 2.5rem; }
+.doc-preview {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+  padding: 2rem clamp(1rem, 4vw, 2rem);
+  background: var(--ds-color-surface-page);
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-typography-family-base);
+  border: 1px solid var(--ds-color-neutral-300);
+  border-bottom: 0;
+}
+.doc-preview > * { margin: 0; }
+
+.doc-code { border: 1px solid var(--ds-color-neutral-300); background: var(--ds-color-neutral-50); }
+.doc-code__bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.25rem 0.25rem 0.25rem 1rem; border-bottom: 1px solid var(--ds-color-neutral-300); }
+.doc-code__lang { font-size: 0.85rem; font-weight: 700; }
+.doc-copy {
+  min-height: 44px; padding: 0 1rem; font: inherit; font-size: 0.9rem; cursor: pointer;
+  border: 2px solid var(--ds-color-action-secondary-border); border-radius: 4px;
+  background: var(--ds-color-surface-page); color: var(--ds-color-action-secondary-text);
+}
+.doc-code pre { margin: 0; padding: 1rem; overflow-x: auto; font-size: 0.875rem; line-height: 1.5; }
+.doc-code pre code { overflow-wrap: normal; }
+.doc-details { margin: 1rem 0; }
+.doc-details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+
+.doc-table { overflow-x: auto; margin: 1rem 0 1.5rem; }
+table { border-collapse: collapse; width: 100%; min-width: 36rem; font-size: 0.95rem; }
+caption { text-align: left; font-weight: 700; padding-bottom: 0.5rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--ds-color-neutral-300); }
+thead th { background: var(--ds-color-neutral-50); }
+tbody th { font-weight: 600; }
+.doc-swatch { display: inline-block; width: 0.9em; height: 0.9em; margin-right: 0.4em; vertical-align: -0.1em; border: 1px solid var(--ds-color-text-default); }
+
+.doc-cards { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.doc-cards li { margin: 0; padding: 1rem 1.25rem; border: 1px solid var(--ds-color-neutral-300); }
+.doc-cards h3 { margin-top: 0; }
+
+.doc-footer { padding: 1.5rem clamp(1rem, 4vw, 2.5rem); border-top: 1px solid var(--ds-color-neutral-300); color: var(--ds-color-text-muted); font-size: 0.9rem; }
+
+@media (forced-colors: active) {
+  .doc-swatch { forced-color-adjust: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

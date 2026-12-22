@@ -1,0 +1,102 @@
+{
+  "$description": "FIXTURE de teste: tenta baixar o anel de foco para 1 px. Tem de FALHAR (os temas não podem redefinir pisos).",
+  "$extensions": {
+    "pt.pim.ds": {
+      "name": "Falha · piso",
+      "default": false,
+      "colorScheme": "light"
+    }
+  },
+  "color": {
+    "$type": "color",
+    "surface": {
+      "page": {
+        "$value": "{color.neutral.0}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.50}"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{color.neutral.900}"
+      },
+      "muted": {
+        "$value": "{color.neutral.700}"
+      },
+      "on-action": {
+        "$value": "{color.neutral.0}"
+      }
+    },
+    "action": {
+      "primary": {
+        "background": {
+          "$value": "{color.blue.700}"
+        },
+        "background-hover": {
+          "$value": "{color.blue.800}"
+        },
+        "background-active": {
+          "$value": "{color.blue.900}"
+        },
+        "text": {
+          "$value": "{color.neutral.0}"
+        }
+      },
+      "secondary": {
+        "text": {
+          "$value": "{color.blue.700}"
+        },
+        "border": {
+          "$value": "{color.blue.700}"
+        },
+        "background-hover": {
+          "$value": "{color.blue.100}"
+        }
+      },
+      "danger": {
+        "background": {
+          "$value": "{color.red.700}"
+        },
+        "background-hover": {
+          "$value": "{color.red.800}"
+        },
+        "background-active": {
+          "$value": "{color.red.900}"
+        },
+        "text": {
+          "$value": "{color.neutral.0}"
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.neutral.900}"
+      }
+    }
+  },
+  "shape": {
+    "$type": "dimension",
+    "radius": {
+      "action": {
+        "$value": "{radius.sm}"
+      }
+    }
+  },
+  "typography": {
+    "family": {
+      "$type": "fontFamily",
+      "base": {
+        "$value": "{font.family.system}"
+      }
+    }
+  },
+  "a11y": {
+    "focus": {
+      "$type": "dimension",
+      "width": {
+        "$value": "{border.width.1}"
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+name: Validar
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Tokens, contraste, pisos e documentação
+        run: npm run build
+      - name: Os ficheiros gerados estão atualizados no repositório
+        run: git diff --exit-code -- dist docs || (echo "::error::Corra 'npm run build' e faça commit dos ficheiros gerados." && exit 1)
+      - run: npx playwright install --with-deps chromium
+      - name: axe-core, reflow a 320 px, texto a 200 % e espaçamento do texto
+        run: npm run test:a11y

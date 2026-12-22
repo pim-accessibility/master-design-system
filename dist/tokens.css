@@ -1,0 +1,157 @@
+/* Gerado por scripts/build-tokens.mjs — não editar à mão. Fonte: ficheiros .tokens.json em tokens/ (DTCG 2025.10). */
+
+:root {
+  --ds-a11y-focus-width: var(--ds-border-width-2);
+  --ds-a11y-focus-offset: var(--ds-border-width-2);
+  --ds-a11y-target-minimum: var(--ds-size-24);
+  --ds-a11y-target-comfortable: var(--ds-size-48);
+  --ds-a11y-text-min-size: var(--ds-font-size-100);
+  --ds-color-neutral-0: #ffffff;
+  --ds-color-neutral-50: #f6f7f8;
+  --ds-color-neutral-100: #eceef1;
+  --ds-color-neutral-300: #b8bec6;
+  --ds-color-neutral-600: #59616c;
+  --ds-color-neutral-700: #3d444e;
+  --ds-color-neutral-900: #15181c;
+  --ds-color-blue-100: #e3eafc;
+  --ds-color-blue-700: #1a43b0;
+  --ds-color-blue-800: #13348c;
+  --ds-color-blue-900: #0d2563;
+  --ds-color-red-700: #b3261e;
+  --ds-color-red-800: #8c1d18;
+  --ds-color-red-900: #661410;
+  --ds-color-orange-300: #f7a95e;
+  --ds-color-orange-400: #f28c28;
+  --ds-color-orange-500: #e07512;
+  --ds-color-brown-50: #fff4ea;
+  --ds-color-brown-200: #e9cdb4;
+  --ds-color-brown-800: #3a2a20;
+  --ds-color-brown-900: #1c1410;
+  --ds-color-coral-300: #ff9d8f;
+  --ds-color-coral-400: #ff7f6e;
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-radius-none: 0px;
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 8px;
+  --ds-radius-pill: 999px;
+  --ds-size-24: 24px;
+  --ds-size-44: 44px;
+  --ds-size-48: 48px;
+  --ds-border-width-1: 1px;
+  --ds-border-width-2: 2px;
+  --ds-border-width-3: 3px;
+  --ds-font-family-system: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ds-font-family-atkinson: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --ds-font-size-100: 1rem;
+  --ds-font-size-200: 1.125rem;
+  --ds-font-size-300: 1.25rem;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold: 700;
+  --ds-duration-fast: 150ms;
+}
+
+/* Tema: Neutro — Tema genérico claro, azul institucional, cantos pouco arredondados, fonte do sistema. */
+:root,
+[data-theme="neutro"] {
+  color-scheme: light;
+  --ds-color-surface-page: var(--ds-color-neutral-0);
+  --ds-color-surface-subtle: var(--ds-color-neutral-50);
+  --ds-color-text-default: var(--ds-color-neutral-900);
+  --ds-color-text-muted: var(--ds-color-neutral-700);
+  --ds-color-text-on-action: var(--ds-color-neutral-0);
+  --ds-color-action-primary-background: var(--ds-color-blue-700);
+  --ds-color-action-primary-background-hover: var(--ds-color-blue-800);
+  --ds-color-action-primary-background-active: var(--ds-color-blue-900);
+  --ds-color-action-primary-text: var(--ds-color-neutral-0);
+  --ds-color-action-secondary-text: var(--ds-color-blue-700);
+  --ds-color-action-secondary-border: var(--ds-color-blue-700);
+  --ds-color-action-secondary-background-hover: var(--ds-color-blue-100);
+  --ds-color-action-danger-background: var(--ds-color-red-700);
+  --ds-color-action-danger-background-hover: var(--ds-color-red-800);
+  --ds-color-action-danger-background-active: var(--ds-color-red-900);
+  --ds-color-action-danger-text: var(--ds-color-neutral-0);
+  --ds-color-focus-ring: var(--ds-color-neutral-900);
+  --ds-shape-radius-action: var(--ds-radius-sm);
+  --ds-typography-family-base: var(--ds-font-family-system);
+  --ds-button-primary-background: var(--ds-color-action-primary-background);
+  --ds-button-primary-background-hover: var(--ds-color-action-primary-background-hover);
+  --ds-button-primary-background-active: var(--ds-color-action-primary-background-active);
+  --ds-button-primary-text: var(--ds-color-action-primary-text);
+  --ds-button-secondary-background: var(--ds-color-surface-page);
+  --ds-button-secondary-background-hover: var(--ds-color-action-secondary-background-hover);
+  --ds-button-secondary-text: var(--ds-color-action-secondary-text);
+  --ds-button-secondary-border: var(--ds-color-action-secondary-border);
+  --ds-button-danger-background: var(--ds-color-action-danger-background);
+  --ds-button-danger-background-hover: var(--ds-color-action-danger-background-hover);
+  --ds-button-danger-background-active: var(--ds-color-action-danger-background-active);
+  --ds-button-danger-text: var(--ds-color-action-danger-text);
+  --ds-button-focus-ring: var(--ds-color-focus-ring);
+  --ds-button-focus-width: var(--ds-a11y-focus-width);
+  --ds-button-focus-offset: var(--ds-a11y-focus-offset);
+  --ds-button-shape-radius: var(--ds-shape-radius-action);
+  --ds-button-shape-border-width: var(--ds-border-width-2);
+  --ds-button-shape-min-height: var(--ds-a11y-target-comfortable);
+  --ds-button-shape-min-width-icon: var(--ds-a11y-target-comfortable);
+  --ds-button-shape-padding-inline: var(--ds-space-6);
+  --ds-button-shape-gap: var(--ds-space-2);
+  --ds-button-text-size: var(--ds-font-size-100);
+  --ds-button-text-weight: var(--ds-font-weight-semibold);
+  --ds-button-text-family: var(--ds-typography-family-base);
+  --ds-button-motion-duration: var(--ds-duration-fast);
+}
+
+/* Tema: Terra — Tema genérico escuro e quente, laranja de marca com texto escuro, cantos em pílula, Atkinson Hyperlegible Next. */
+[data-theme="terra"] {
+  color-scheme: dark;
+  --ds-color-surface-page: var(--ds-color-brown-900);
+  --ds-color-surface-subtle: var(--ds-color-brown-800);
+  --ds-color-text-default: var(--ds-color-brown-50);
+  --ds-color-text-muted: var(--ds-color-brown-200);
+  --ds-color-text-on-action: var(--ds-color-brown-900);
+  --ds-color-action-primary-background: var(--ds-color-orange-400);
+  --ds-color-action-primary-background-hover: var(--ds-color-orange-300);
+  --ds-color-action-primary-background-active: var(--ds-color-orange-500);
+  --ds-color-action-primary-text: var(--ds-color-brown-900);
+  --ds-color-action-secondary-text: var(--ds-color-orange-300);
+  --ds-color-action-secondary-border: var(--ds-color-orange-300);
+  --ds-color-action-secondary-background-hover: var(--ds-color-brown-800);
+  --ds-color-action-danger-background: var(--ds-color-coral-400);
+  --ds-color-action-danger-background-hover: var(--ds-color-coral-300);
+  --ds-color-action-danger-background-active: var(--ds-color-coral-400);
+  --ds-color-action-danger-text: var(--ds-color-brown-900);
+  --ds-color-focus-ring: var(--ds-color-brown-50);
+  --ds-shape-radius-action: var(--ds-radius-pill);
+  --ds-typography-family-base: var(--ds-font-family-atkinson);
+  --ds-button-primary-background: var(--ds-color-action-primary-background);
+  --ds-button-primary-background-hover: var(--ds-color-action-primary-background-hover);
+  --ds-button-primary-background-active: var(--ds-color-action-primary-background-active);
+  --ds-button-primary-text: var(--ds-color-action-primary-text);
+  --ds-button-secondary-background: var(--ds-color-surface-page);
+  --ds-button-secondary-background-hover: var(--ds-color-action-secondary-background-hover);
+  --ds-button-secondary-text: var(--ds-color-action-secondary-text);
+  --ds-button-secondary-border: var(--ds-color-action-secondary-border);
+  --ds-button-danger-background: var(--ds-color-action-danger-background);
+  --ds-button-danger-background-hover: var(--ds-color-action-danger-background-hover);
+  --ds-button-danger-background-active: var(--ds-color-action-danger-background-active);
+  --ds-button-danger-text: var(--ds-color-action-danger-text);
+  --ds-button-focus-ring: var(--ds-color-focus-ring);
+  --ds-button-focus-width: var(--ds-a11y-focus-width);
+  --ds-button-focus-offset: var(--ds-a11y-focus-offset);
+  --ds-button-shape-radius: var(--ds-shape-radius-action);
+  --ds-button-shape-border-width: var(--ds-border-width-2);
+  --ds-button-shape-min-height: var(--ds-a11y-target-comfortable);
+  --ds-button-shape-min-width-icon: var(--ds-a11y-target-comfortable);
+  --ds-button-shape-padding-inline: var(--ds-space-6);
+  --ds-button-shape-gap: var(--ds-space-2);
+  --ds-button-text-size: var(--ds-font-size-100);
+  --ds-button-text-weight: var(--ds-font-weight-semibold);
+  --ds-button-text-family: var(--ds-typography-family-base);
+  --ds-button-motion-duration: var(--ds-duration-fast);
+}
+

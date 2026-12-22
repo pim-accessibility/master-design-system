@@ -19,7 +19,8 @@ let css = `/* Gerado por scripts/build-tokens.mjs — não editar à mão. Fonte
 const { tokens: first, coreNames } = loadTheme(defaultTheme.file);
 css += `:root {\n${[...coreNames].map((n) => line(first, n)).join("\n")}\n}\n\n`;
 
-for (const theme of themes) {
+// O tema por defeito vem primeiro: os outros blocos [data-theme] têm a mesma especificidade que :root e têm de vir depois.
+for (const theme of [defaultTheme, ...themes.filter((t) => t.id !== defaultTheme.id)]) {
   const { tokens, coreNames: core } = loadTheme(theme.file);
   const names = Object.keys(tokens).filter((n) => !core.has(n));
   const selector = theme.id === defaultTheme.id ? `:root,\n[data-theme="${theme.id}"]` : `[data-theme="${theme.id}"]`;

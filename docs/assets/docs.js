@@ -1,6 +1,4 @@
-// Comportamento da documentação: troca de tema, copiar código e demos dos exemplos.
-import { ocupado } from "../../components/button/button.js";
-
+// Comportamento da documentação: tema e escala de texto dos exemplos, altura dos iframes, copiar código.
 const anunciar = (texto) => {
   const regiao = document.getElementById("doc-anuncio");
   if (!regiao) return;
@@ -8,56 +6,65 @@ const anunciar = (texto) => {
   setTimeout(() => (regiao.textContent = texto), 50);
 };
 
-// Tema dos exemplos (guardado por visitante; se o armazenamento falhar, funciona na mesma)
-const aplicarTema = (id) => document.querySelectorAll(".doc-preview").forEach((p) => (p.dataset.theme = id));
-let guardado = null;
-try { guardado = localStorage.getItem("ds-tema"); } catch { /* sem armazenamento */ }
-const radios = document.querySelectorAll('input[name="tema"]');
-radios.forEach((r) => {
-  if (guardado && r.value === guardado) { r.checked = true; aplicarTema(guardado); }
+const frames = [...document.querySelectorAll("iframe[data-example-frame]")];
+let tema = null;
+try { tema = localStorage.getItem("ds-tema"); } catch { /* sem armazenamento */ }
+let texto = "100";
+
+const aplicar = (frame) => {
+  const doc = frame.contentDocument;
+  if (!doc?.documentElement) return;
+  if (tema) doc.documentElement.dataset.theme = tema;
+  if (frame.hasAttribute("data-text-scale")) doc.documentElement.style.fontSize = `${texto}%`;
+  const link = frame.previousElementSibling?.querySelector("a");
+  if (link) {
+    const q = new URLSearchParams();
+    if (tema) q.set("tema", tema);
+    if (frame.hasAttribute("data-text-scale") && texto !== "100") q.set("texto", texto);
+    link.href = frame.getAttribute("src") + (q.toString() ? `?${q}` : "");
+  }
+};
+
+// Altura do iframe = altura do conteúdo (sem barra de deslocamento dentro do exemplo)
+const ajustar = (frame) => {
+  const doc = frame.contentDocument;
+  if (doc?.documentElement) frame.style.height = `${doc.documentElement.scrollHeight}px`;
+};
+
+for (const frame of frames) {
+  const ligar = () => {
+    aplicar(frame);
+    ajustar(frame);
+    new ResizeObserver(() => ajustar(frame)).observe(frame.contentDocument.documentElement);
+  };
+  if (frame.contentDocument?.readyState === "complete") ligar();
+  frame.addEventListener("load", ligar);
+}
+addEventListener("resize", () => frames.forEach(ajustar));
+
+document.querySelectorAll('input[name="tema"]').forEach((r) => {
+  if (tema && r.value === tema) r.checked = true;
   r.addEventListener("change", () => {
-    aplicarTema(r.value);
-    try { localStorage.setItem("ds-tema", r.value); } catch { /* sem armazenamento */ }
+    tema = r.value;
+    try { localStorage.setItem("ds-tema", tema); } catch { /* sem armazenamento */ }
+    frames.forEach(aplicar);
   });
 });
+document.querySelectorAll('input[name="texto"]').forEach((r) =>
+  r.addEventListener("change", () => {
+    texto = r.value;
+    frames.forEach((f) => { aplicar(f); ajustar(f); });
+  })
+);
 
-// Copiar código
 document.querySelectorAll(".doc-copy").forEach((botao) => {
   botao.addEventListener("click", async () => {
-    const texto = botao.closest(".doc-code").querySelector("code").textContent;
+    const codigo = botao.closest(".doc-code").querySelector("code").textContent;
     try {
-      await navigator.clipboard.writeText(texto);
+      await navigator.clipboard.writeText(codigo);
       anunciar("Código copiado.");
     } catch {
       anunciar("Não foi possível copiar. Selecione o código e copie manualmente.");
     }
   });
 });
-
-// Demos (só na documentação)
-const demo = (id) => document.querySelector(`.doc-preview[data-example="${id}"]`);
-
-demo("alternar")?.querySelector("[aria-pressed]")?.addEventListener("click", (e) => {
-  const b = e.currentTarget;
-  b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
-});
-
-const expandir = demo("expandir")?.querySelector("[aria-expanded]");
-expandir?.addEventListener("click", () => {
-  const aberto = expandir.getAttribute("aria-expanded") === "true";
-  expandir.setAttribute("aria-expanded", String(!aberto));
-  document.getElementById(expandir.getAttribute("aria-controls")).hidden = aberto;
-});
-
-const formCarga = demo("carga")?.querySelector("form");
-formCarga?.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const botao = formCarga.querySelector("button");
-  ocupado(botao, true, "A pagar…");
-  setTimeout(() => ocupado(botao, false, "Pagamento concluído."), 2500);
-});
-
-// Botões de exemplo sem demo: não submetem nada
-document.querySelectorAll('.doc-preview:not([data-example="carga"]) button[type="submit"]').forEach((b) =>
-  b.addEventListener("click", (e) => e.preventDefault())
-);

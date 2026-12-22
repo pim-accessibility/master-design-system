@@ -6,50 +6,44 @@
 <title>Início · Master Design System</title>
 <link rel="stylesheet" href="../dist/tokens.css">
 <link rel="stylesheet" href="assets/docs.css">
-<link rel="stylesheet" href="../components/button/button.css">
 <script type="module" src="assets/docs.js"></script>
 </head>
 <body>
 <a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
 <header class="doc-header">
 <a class="doc-brand" href="index.html" aria-current="page">Master Design System</a>
-<nav aria-label="Componentes"><ul><li><a href="componentes/botao.html">Botão</a></li></ul></nav>
+<span class="doc-version">v0.1.0</span>
 </header>
-<div class="doc-layout doc-layout--single">
-
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes">Componentes</h2>
+<ul><li><a href="componentes/botao/index.html">Botão</a></li></ul>
+</nav>
 <main id="conteudo" tabindex="-1">
 <h1>Master Design System</h1>
-<p class="doc-lead">Base reutilizável para começar qualquer projeto: um Core de tokens e regras de acessibilidade, componentes Web em HTML, CSS e ARIA e, numa segunda fase, componentes para apps. Cada projeto cria o seu tema; os componentes, a documentação e as validações são feitos uma vez.</p>
-<section aria-labelledby="estrutura"><h2 id="estrutura">Estrutura</h2>
-<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-14">
-<table>
-<caption id="tabela-14" class="visually-hidden">Estrutura do sistema</caption>
-<thead><tr><th scope="col">Parte</th><th scope="col">O que contém</th><th scope="col">Estado</th></tr></thead>
-<tbody><tr><th scope="row">Core</th><td>Tokens DTCG (primitivos, semânticos, de componente), pisos de acessibilidade, validação de contraste.</td><td>Piloto</td></tr>
-<tr><th scope="row">Web</th><td>Componentes HTML/CSS/ARIA responsivos e esta documentação.</td><td>Piloto: Botão</td></tr>
-<tr><th scope="row">Apps</th><td>Componentes para apps, a partir dos mesmos tokens.</td><td>Fase 2</td></tr></tbody>
-</table>
-</div>
+<p class="doc-lead">Base reutilizável para começar qualquer projeto: um Core de tokens e regras de acessibilidade e componentes Web em HTML, CSS e ARIA. Cada projeto cria o seu tema; os componentes, a documentação e as validações são feitos uma vez.</p>
+<section aria-labelledby="componentes">
+<h2 id="componentes">Componentes</h2>
+<ul class="doc-cards"><li><h3><a href="componentes/botao/index.html">Botão</a></h3><p>Lança uma ação na página atual: submeter, abrir um diálogo, expandir ou alternar. É o componente mais reutilizado: um erro aqui repete-se em todo o produto.</p><p class="doc-muted">Átomo · Piloto · em validação</p></li></ul>
 </section>
-<section aria-labelledby="componentes"><h2 id="componentes">Componentes</h2>
-<ul class="doc-cards"><li><h3><a href="componentes/botao.html">Botão</a></h3><p>Lança uma ação na página atual: submeter, abrir um diálogo, expandir ou alternar. É o componente mais reutilizado: um erro aqui repete-se em todo o produto.</p><p class="doc-muted">Átomo · Piloto · em validação</p></li></ul>
-</section>
-<section aria-labelledby="temas"><h2 id="temas">Temas</h2>
+<section aria-labelledby="temas">
+<h2 id="temas">Temas</h2>
 <p>Cada tema só define tokens semânticos. Não pode redefinir primitivos nem os pisos de acessibilidade, e só é publicado se todos os pares de contraste passarem.</p>
-<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-15">
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-18">
 <table>
-<caption id="tabela-15" class="visually-hidden">Temas disponíveis</caption>
+<caption id="tabela-18" class="visually-hidden">Temas disponíveis</caption>
 <thead><tr><th scope="col">Tema</th><th scope="col">Descrição</th><th scope="col">Esquema</th></tr></thead>
-<tbody><tr><th scope="row">Neutro (por defeito)</th><td>Tema genérico claro, azul institucional, cantos pouco arredondados, fonte do sistema.</td><td>Claro</td></tr>
-<tr><th scope="row">Terra</th><td>Tema genérico escuro e quente, laranja de marca com texto escuro, cantos em pílula, Atkinson Hyperlegible Next.</td><td>Escuro</td></tr></tbody>
+<tbody><tr><th scope="row">Modo escuro</th><td>Tema genérico escuro e quente: laranja de marca com texto escuro, cantos em pílula, Atkinson Hyperlegible Next.</td><td>Escuro</td></tr>
+<tr><th scope="row">Neutro (por defeito)</th><td>Tema genérico claro, azul institucional, cantos pouco arredondados, fonte do sistema.</td><td>Claro</td></tr></tbody>
 </table>
 </div>
 </section>
-<section aria-labelledby="pisos"><h2 id="pisos">Pisos de acessibilidade</h2>
+<section aria-labelledby="pisos">
+<h2 id="pisos">Pisos de acessibilidade</h2>
 <p>Valores mínimos do Core. Nenhum tema os pode baixar; o validador falha se algum componente ficar abaixo.</p>
-<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-16">
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-19">
 <table>
-<caption id="tabela-16" class="visually-hidden">Pisos de acessibilidade do Core</caption>
+<caption id="tabela-19" class="visually-hidden">Pisos de acessibilidade do Core</caption>
 <thead><tr><th scope="col">Token</th><th scope="col">Valor</th><th scope="col">Porquê</th></tr></thead>
 <tbody><tr><th scope="row"><code>a11y.focus.width</code></th><td><code>2px</code></td><td>Espessura mínima do anel de foco (2.4.7; 2.4.13 recomenda ≥ 2 CSS px).</td></tr>
 <tr><th scope="row"><code>a11y.focus.offset</code></th><td><code>2px</code></td><td>Afastamento entre o anel de foco e o componente.</td></tr>
@@ -61,7 +55,7 @@
 </section>
 </main>
 </div>
-<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Gerado a partir do repositório; não editar estas páginas à mão.</p></footer>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
 <p id="doc-anuncio" role="status" class="visually-hidden"></p>
 </body>
 </html>

@@ -1,8 +1,8 @@
 {
-  "$description": "Tema genérico escuro e quente, laranja de marca com texto escuro, cantos em pílula, Atkinson Hyperlegible Next.",
+  "$description": "Tema genérico escuro e quente: laranja de marca com texto escuro, cantos em pílula, Atkinson Hyperlegible Next.",
   "$extensions": {
     "pt.pim.ds": {
-      "name": "Terra",
+      "name": "Modo escuro",
       "default": false,
       "colorScheme": "dark"
     }

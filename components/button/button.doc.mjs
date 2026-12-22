@@ -9,6 +9,7 @@ export default {
   nivel: "Átomo",
   estado: "Piloto · em validação",
   revisto: "22 dez. 2026",
+  versao: "0.1.0",
   lead: "Lança uma ação na página atual: submeter, abrir um diálogo, expandir ou alternar. É o componente mais reutilizado: um erro aqui repete-se em todo o produto.",
 
   exemplos: [
@@ -116,23 +117,40 @@ export default {
     "<strong>Cores forçadas (Windows):</strong> o contorno passa a visível e o foco usa a cor do sistema.",
   ],
 
-  handoff: [
-    "<strong>Button:</strong> Label · Element (button / submit / link) · ARIA com valor (aria-expanded, aria-pressed, aria-haspopup) · Tab number.",
-    "<strong>Só ícone:</strong> Label = aria-label; o ícone leva uma caixa Image com Decorative = true.",
-    "<strong>Figma:</strong> biblioteca Master Web, componente «Button»; a descrição do componente aponta para esta página.",
+  escala: [
+    "O tamanho do texto do botão está em <code>rem</code>: segue o tamanho de letra que a pessoa escolheu no navegador ou no sistema.",
+    "A altura é mínima (48 px), não fixa: com texto maior o botão cresce e o texto quebra em várias linhas em vez de ser cortado.",
+    "O ícone mede <code>1.25em</code>: cresce com o texto.",
+    "Isto é diferente do zoom do navegador, que aumenta tudo (texto, espaçamentos e alvos). Os dois têm de funcionar: 1.4.4 (texto a 200 %) e 1.4.10 (reflow a 320 px, o mesmo que zoom a 400 %).",
+  ],
+
+  testesGrupos: [
+    { id: "gerais", titulo: "Testes gerais", como: "Corridos automaticamente em cada build: o validador mede os tokens e o axe-core analisa as páginas dos exemplos em todos os temas." },
+    { id: "escala", titulo: "Testes de ampliação e escala de texto", como: "Automático: reflow a 320 px, texto a 200 % e espaçamento do texto. Manual: zoom do navegador a 200 % e 400 % (Ctrl ou Cmd e +) e tamanho de letra do sistema no máximo." },
+    { id: "teclado", titulo: "Testes de teclado", como: "Sem rato: Tab e Shift + Tab para navegar, Enter e Espaço para ativar. Confirmar a ordem, o foco visível e que nada fica tapado." },
+    { id: "leitor", titulo: "Testes com leitor de ecrã", como: "NVDA com Firefox ou Chrome (Windows) e VoiceOver com Safari (macOS e iOS). Navegar até ao botão com Tab e com o cursor de leitura; ativar e ouvir o que é anunciado." },
   ],
 
   testes: [
-    ["Contraste de todas as variantes, em todos os temas", "scripts/validate-contrast.mjs", "auto"],
-    ["Pisos (alvo, foco, texto) em todos os temas", "scripts/validate-contrast.mjs", "auto"],
-    ["Sem erros axe-core", "tests/a11y.spec.mjs (Playwright)", "auto"],
-    ["Reflow a 320 px sem deslocamento horizontal", "tests/a11y.spec.mjs", "auto"],
-    ["Texto a 200 % sem cortes", "tests/a11y.spec.mjs", "auto"],
-    ["Espaçamento do texto (1.4.12) sem perdas", "tests/a11y.spec.mjs", "auto"],
-    ["Enter e Espaço ativam", "Teclado", "manual"],
-    ["Nome, função e estado lidos", "NVDA (Windows) e VoiceOver (macOS, iOS)", "manual"],
-    ["Foco não se perde em carga e o estado é anunciado", "Ativar «Pagar» com NVDA e VoiceOver", "manual"],
-    ["Foco não tapado", "Tab com cabeçalho e rodapé fixos", "manual"],
+    { grupo: "gerais", nome: "Contraste do texto", descricao: "O texto tem pelo menos 4,5:1 com o fundo em todas as variantes, estados e temas.", nivel: "AA", sc: "1.4.3", estado: "auto" },
+    { grupo: "gerais", nome: "Contraste do contorno e do foco", descricao: "O contorno do secundário e o anel de foco têm pelo menos 3:1 com o fundo da página.", nivel: "AA", sc: "1.4.11", estado: "auto" },
+    { grupo: "gerais", nome: "Tamanho do alvo", descricao: "O alvo nunca fica abaixo de 24 × 24 px em nenhum tema (o DS usa 48 px).", nivel: "AA", sc: "2.5.8", estado: "auto" },
+    { grupo: "gerais", nome: "Sem erros axe-core", descricao: "Nenhuma violação das regras WCAG 2.2 A e AA do axe-core nos exemplos, em todos os temas.", nivel: "A/AA", sc: "4.1.2", estado: "auto" },
+    { grupo: "gerais", nome: "Estado não depende só da cor", descricao: "O estado premido mostra um visto; o desativado e a carga têm outra pista além da cor.", nivel: "A", sc: "1.4.1", estado: "manual" },
+    { grupo: "escala", nome: "Reflow a 320 px", descricao: "Sem deslocamento horizontal; os botões em grupo empilham.", nivel: "AA", sc: "1.4.10", estado: "auto" },
+    { grupo: "escala", nome: "Texto a 200 %", descricao: "Com o texto a 200 %, o texto dos botões não é cortado.", nivel: "AA", sc: "1.4.4", estado: "auto" },
+    { grupo: "escala", nome: "Espaçamento do texto", descricao: "Com mais entrelinha e espaçamento entre letras e palavras, nada se perde.", nivel: "AA", sc: "1.4.12", estado: "auto" },
+    { grupo: "escala", nome: "Zoom do navegador a 400 %", descricao: "Com zoom a 400 %, todos os botões continuam visíveis e utilizáveis.", nivel: "AA", sc: "1.4.10", estado: "manual" },
+    { grupo: "teclado", nome: "Ordem do foco", descricao: "O botão recebe o foco pela ordem do código.", nivel: "A", sc: "2.4.3", estado: "manual" },
+    { grupo: "teclado", nome: "Ativar com o teclado", descricao: "Enter e Espaço ativam o botão.", nivel: "A", sc: "2.1.1", estado: "manual" },
+    { grupo: "teclado", nome: "Foco visível", descricao: "O anel de foco aparece ao navegar com o teclado, em todos os temas.", nivel: "AA", sc: "2.4.7", estado: "manual" },
+    { grupo: "teclado", nome: "Foco não tapado", descricao: "Cabeçalhos, rodapés ou avisos fixos não tapam o botão com foco. Depende da página do projeto.", nivel: "AA", sc: "2.4.11", estado: "condicional" },
+    { grupo: "teclado", nome: "Foco durante a carga", descricao: "Ao ativar «Pagar», o botão mantém o foco e não pode ser ativado outra vez.", nivel: "A", sc: "2.4.3", estado: "manual" },
+    { grupo: "leitor", nome: "Nome, função e estado", descricao: "O leitor anuncia o nome, «botão» e o estado (premido, expandido, indisponível).", nivel: "A", sc: "4.1.2", estado: "manual" },
+    { grupo: "leitor", nome: "O nome contém o texto visível", descricao: "O nome acessível começa pelo texto que se vê.", nivel: "A", sc: "2.5.3", estado: "manual" },
+    { grupo: "leitor", nome: "Ícone decorativo não é lido", descricao: "O SVG não é anunciado; o botão só ícone é anunciado pelo aria-label.", nivel: "A", sc: "1.1.1", estado: "manual" },
+    { grupo: "leitor", nome: "Estado de carga anunciado", descricao: "«A pagar…» e o resultado são anunciados sem mover o foco.", nivel: "AA", sc: "4.1.3", estado: "manual" },
+    { grupo: "leitor", nome: "Diálogo: foco entra e volta", descricao: "Ao abrir um diálogo, o foco entra nele; ao fechar, volta ao botão. Depende do diálogo do projeto.", nivel: "A", sc: "2.4.3", estado: "condicional" },
   ],
 
   resumo: [

@@ -1,6 +1,193 @@
 {
   "temas": [
     {
+      "id": "escuro",
+      "nome": "Modo escuro",
+      "componentes": {
+        "button": {
+          "pares": [
+            {
+              "fg": "button.primary.text",
+              "bg": "button.primary.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo",
+              "estado": "Principal · normal",
+              "obrigatorio": true,
+              "fgHex": "#1c1410",
+              "bgHex": "#f28c28",
+              "ratio": 7.39,
+              "passa": true
+            },
+            {
+              "fg": "button.primary.text",
+              "bg": "button.primary.background-hover",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo",
+              "estado": "Principal · hover",
+              "obrigatorio": true,
+              "fgHex": "#1c1410",
+              "bgHex": "#f7a95e",
+              "ratio": 9.32,
+              "passa": true
+            },
+            {
+              "fg": "button.primary.text",
+              "bg": "button.primary.background-active",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo",
+              "estado": "Principal · ativo",
+              "obrigatorio": true,
+              "fgHex": "#1c1410",
+              "bgHex": "#e07512",
+              "ratio": 5.81,
+              "passa": true
+            },
+            {
+              "fg": "button.secondary.text",
+              "bg": "button.secondary.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo",
+              "estado": "Secundário · normal",
+              "obrigatorio": true,
+              "fgHex": "#f7a95e",
+              "bgHex": "#1c1410",
+              "ratio": 9.32,
+              "passa": true
+            },
+            {
+              "fg": "button.secondary.text",
+              "bg": "button.secondary.background-hover",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo",
+              "estado": "Secundário · hover",
+              "obrigatorio": true,
+              "fgHex": "#f7a95e",
+              "bgHex": "#3a2a20",
+              "ratio": 7.04,
+              "passa": true
+            },
+            {
+              "fg": "button.secondary.border",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Contorno / fundo da página",
+              "estado": "Secundário (o contorno é a única pista)",
+              "obrigatorio": true,
+              "fgHex": "#f7a95e",
+              "bgHex": "#1c1410",
+              "ratio": 9.32,
+              "passa": true
+            },
+            {
+              "fg": "button.danger.text",
+              "bg": "button.danger.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo",
+              "estado": "Destrutivo · normal",
+              "obrigatorio": true,
+              "fgHex": "#1c1410",
+              "bgHex": "#ff7f6e",
+              "ratio": 7.35,
+              "passa": true
+            },
+            {
+              "fg": "button.danger.text",
+              "bg": "button.danger.background-hover",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo",
+              "estado": "Destrutivo · hover",
+              "obrigatorio": true,
+              "fgHex": "#1c1410",
+              "bgHex": "#ff9d8f",
+              "ratio": 9.05,
+              "passa": true
+            },
+            {
+              "fg": "button.danger.text",
+              "bg": "button.danger.background-active",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo",
+              "estado": "Destrutivo · ativo",
+              "obrigatorio": true,
+              "fgHex": "#1c1410",
+              "bgHex": "#ff7f6e",
+              "ratio": 7.35,
+              "passa": true
+            },
+            {
+              "fg": "button.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Todas as variantes",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            },
+            {
+              "fg": "button.primary.background",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Fundo do botão / fundo da página",
+              "estado": "Principal (informativo: o texto já identifica o botão)",
+              "obrigatorio": false,
+              "fgHex": "#f28c28",
+              "bgHex": "#1c1410",
+              "ratio": 7.39,
+              "passa": true
+            }
+          ],
+          "pisos": [
+            {
+              "token": "button.shape.min-height",
+              "atLeast": "a11y.target.minimum",
+              "sc": "2.5.8",
+              "valorPx": 48,
+              "pisoPx": 24,
+              "passa": true
+            },
+            {
+              "token": "button.shape.min-width-icon",
+              "atLeast": "a11y.target.minimum",
+              "sc": "2.5.8",
+              "valorPx": 48,
+              "pisoPx": 24,
+              "passa": true
+            },
+            {
+              "token": "button.focus.width",
+              "atLeast": "a11y.focus.width",
+              "sc": "2.4.7",
+              "valorPx": 2,
+              "pisoPx": 2,
+              "passa": true
+            },
+            {
+              "token": "button.text.size",
+              "atLeast": "a11y.text.min-size",
+              "sc": "1.4.4",
+              "valorPx": 16,
+              "pisoPx": 16,
+              "passa": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "neutro",
       "nome": "Neutro",
       "componentes": {
@@ -147,193 +334,6 @@
               "fgHex": "#1a43b0",
               "bgHex": "#ffffff",
               "ratio": 8.48,
-              "passa": true
-            }
-          ],
-          "pisos": [
-            {
-              "token": "button.shape.min-height",
-              "atLeast": "a11y.target.minimum",
-              "sc": "2.5.8",
-              "valorPx": 48,
-              "pisoPx": 24,
-              "passa": true
-            },
-            {
-              "token": "button.shape.min-width-icon",
-              "atLeast": "a11y.target.minimum",
-              "sc": "2.5.8",
-              "valorPx": 48,
-              "pisoPx": 24,
-              "passa": true
-            },
-            {
-              "token": "button.focus.width",
-              "atLeast": "a11y.focus.width",
-              "sc": "2.4.7",
-              "valorPx": 2,
-              "pisoPx": 2,
-              "passa": true
-            },
-            {
-              "token": "button.text.size",
-              "atLeast": "a11y.text.min-size",
-              "sc": "1.4.4",
-              "valorPx": 16,
-              "pisoPx": 16,
-              "passa": true
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "terra",
-      "nome": "Terra",
-      "componentes": {
-        "button": {
-          "pares": [
-            {
-              "fg": "button.primary.text",
-              "bg": "button.primary.background",
-              "min": 4.5,
-              "sc": "1.4.3",
-              "par": "Texto / fundo",
-              "estado": "Principal · normal",
-              "obrigatorio": true,
-              "fgHex": "#1c1410",
-              "bgHex": "#f28c28",
-              "ratio": 7.39,
-              "passa": true
-            },
-            {
-              "fg": "button.primary.text",
-              "bg": "button.primary.background-hover",
-              "min": 4.5,
-              "sc": "1.4.3",
-              "par": "Texto / fundo",
-              "estado": "Principal · hover",
-              "obrigatorio": true,
-              "fgHex": "#1c1410",
-              "bgHex": "#f7a95e",
-              "ratio": 9.32,
-              "passa": true
-            },
-            {
-              "fg": "button.primary.text",
-              "bg": "button.primary.background-active",
-              "min": 4.5,
-              "sc": "1.4.3",
-              "par": "Texto / fundo",
-              "estado": "Principal · ativo",
-              "obrigatorio": true,
-              "fgHex": "#1c1410",
-              "bgHex": "#e07512",
-              "ratio": 5.81,
-              "passa": true
-            },
-            {
-              "fg": "button.secondary.text",
-              "bg": "button.secondary.background",
-              "min": 4.5,
-              "sc": "1.4.3",
-              "par": "Texto / fundo",
-              "estado": "Secundário · normal",
-              "obrigatorio": true,
-              "fgHex": "#f7a95e",
-              "bgHex": "#1c1410",
-              "ratio": 9.32,
-              "passa": true
-            },
-            {
-              "fg": "button.secondary.text",
-              "bg": "button.secondary.background-hover",
-              "min": 4.5,
-              "sc": "1.4.3",
-              "par": "Texto / fundo",
-              "estado": "Secundário · hover",
-              "obrigatorio": true,
-              "fgHex": "#f7a95e",
-              "bgHex": "#3a2a20",
-              "ratio": 7.04,
-              "passa": true
-            },
-            {
-              "fg": "button.secondary.border",
-              "bg": "color.surface.page",
-              "min": 3,
-              "sc": "1.4.11",
-              "par": "Contorno / fundo da página",
-              "estado": "Secundário (o contorno é a única pista)",
-              "obrigatorio": true,
-              "fgHex": "#f7a95e",
-              "bgHex": "#1c1410",
-              "ratio": 9.32,
-              "passa": true
-            },
-            {
-              "fg": "button.danger.text",
-              "bg": "button.danger.background",
-              "min": 4.5,
-              "sc": "1.4.3",
-              "par": "Texto / fundo",
-              "estado": "Destrutivo · normal",
-              "obrigatorio": true,
-              "fgHex": "#1c1410",
-              "bgHex": "#ff7f6e",
-              "ratio": 7.35,
-              "passa": true
-            },
-            {
-              "fg": "button.danger.text",
-              "bg": "button.danger.background-hover",
-              "min": 4.5,
-              "sc": "1.4.3",
-              "par": "Texto / fundo",
-              "estado": "Destrutivo · hover",
-              "obrigatorio": true,
-              "fgHex": "#1c1410",
-              "bgHex": "#ff9d8f",
-              "ratio": 9.05,
-              "passa": true
-            },
-            {
-              "fg": "button.danger.text",
-              "bg": "button.danger.background-active",
-              "min": 4.5,
-              "sc": "1.4.3",
-              "par": "Texto / fundo",
-              "estado": "Destrutivo · ativo",
-              "obrigatorio": true,
-              "fgHex": "#1c1410",
-              "bgHex": "#ff7f6e",
-              "ratio": 7.35,
-              "passa": true
-            },
-            {
-              "fg": "button.focus.ring",
-              "bg": "color.surface.page",
-              "min": 3,
-              "sc": "1.4.11 · 2.4.7",
-              "par": "Anel de foco / fundo da página",
-              "estado": "Todas as variantes",
-              "obrigatorio": true,
-              "fgHex": "#fff4ea",
-              "bgHex": "#1c1410",
-              "ratio": 16.75,
-              "passa": true
-            },
-            {
-              "fg": "button.primary.background",
-              "bg": "color.surface.page",
-              "min": 3,
-              "sc": "1.4.11",
-              "par": "Fundo do botão / fundo da página",
-              "estado": "Principal (informativo: o texto já identifica o botão)",
-              "obrigatorio": false,
-              "fgHex": "#f28c28",
-              "bgHex": "#1c1410",
-              "ratio": 7.39,
               "passa": true
             }
           ],

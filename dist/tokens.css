@@ -106,8 +106,8 @@
   --ds-button-motion-duration: var(--ds-duration-fast);
 }
 
-/* Tema: Terra — Tema genérico escuro e quente, laranja de marca com texto escuro, cantos em pílula, Atkinson Hyperlegible Next. */
-[data-theme="terra"] {
+/* Tema: Modo escuro — Tema genérico escuro e quente: laranja de marca com texto escuro, cantos em pílula, Atkinson Hyperlegible Next. */
+[data-theme="escuro"] {
   color-scheme: dark;
   --ds-color-surface-page: var(--ds-color-brown-900);
   --ds-color-surface-subtle: var(--ds-color-brown-800);

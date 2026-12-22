@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botão · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes">Componentes</h2>
+<ul><li><a href="../../componentes/botao/index.html" aria-current="true" class="is-current">Botão</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Botão</a></li>
+
+</ol></nav>
+<h1>Botão</h1>
+<p class="doc-lead">Lança uma ação na página atual: submeter, abrir um diálogo, expandir ou alternar. É o componente mais reutilizado: um erro aqui repete-se em todo o produto.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Átomo</li><li>WCAG 2.2 AA</li><li>Piloto · em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+<nav class="doc-tabs" aria-label="Secções de Botão"><ul>
+<li><a href="index.html" aria-current="page">Visão geral</a></li>
+<li><a href="regras.html">Regras de uso</a></li>
+<li><a href="acessibilidade.html">Acessibilidade</a></li>
+<li><a href="testes.html">Testes de acessibilidade</a></li>
+</ul></nav>
+<section aria-labelledby="exemplos">
+<h2 id="exemplos">Exemplos</h2>
+<fieldset class="doc-choice">
+<legend>Tema dos exemplos</legend>
+<label><input type="radio" name="tema" value="neutro" checked> Neutro</label>
+<label><input type="radio" name="tema" value="escuro"> Modo escuro</label>
+</fieldset>
+<div class="doc-example">
+<h3>Principal e secundário</h3>
+<p>Uma ação principal por ecrã. Em ecrãs estreitos o grupo empilha e os botões ocupam a largura toda.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/botao/principal-e-secundario.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/botao/principal-e-secundario.html" title="Exemplo: Principal e secundário" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Principal e secundário</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Principal e secundário</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Principal e secundário"><code>&lt;div class=&quot;button-group&quot;&gt;
+  &lt;button type=&quot;submit&quot; class=&quot;button button--primary&quot;&gt;Continuar&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;Guardar rascunho&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Destrutivo</h3>
+<p>Para ações que apagam ou não se podem desfazer. Abre um diálogo de confirmação (aria-haspopup=&quot;dialog&quot;).</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/botao/destrutivo.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/botao/destrutivo.html" title="Exemplo: Destrutivo" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Destrutivo</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Destrutivo</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Destrutivo"><code>&lt;button type=&quot;button&quot; class=&quot;button button--danger&quot; aria-haspopup=&quot;dialog&quot;&gt;Eliminar conta&lt;/button&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Com ícone (descarregar)</h3>
+<p>O ícone é decorativo. O texto escondido completa o nome depois do texto visível (2.5.3).</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/botao/com-icone.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/botao/com-icone.html" title="Exemplo: Com ícone (descarregar)" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Com ícone (descarregar)</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Com ícone (descarregar)</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Com ícone (descarregar)"><code>&lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M11 3h2v10.6l3.3-3.3 1.4 1.4L12 17.4l-5.7-5.7 1.4-1.4 3.3 3.3V3ZM4 19h16v2H4v-2Z&quot;/&gt;&lt;/svg&gt;
+  Descarregar extrato&lt;span class=&quot;visually-hidden&quot;&gt; de janeiro (PDF, 120 KB)&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Só ícone</h3>
+<p>O nome vem do aria-label; o SVG fica escondido dos leitores de ecrã.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/botao/so-icone.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/botao/so-icone.html" title="Exemplo: Só ícone" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Só ícone</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Só ícone</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Só ícone"><code>&lt;button type=&quot;button&quot; class=&quot;button button--icon&quot; aria-label=&quot;Pesquisar&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.42 1.4-5.39-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Alternar (aria-pressed)</h3>
+<p>O estado premido mostra um visto, não só uma mudança de cor (1.4.1).</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/botao/alternar.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/botao/alternar.html" title="Exemplo: Alternar (aria-pressed)" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Alternar (aria-pressed)</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Alternar (aria-pressed)</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Alternar (aria-pressed)"><code>&lt;button type=&quot;button&quot; class=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Favorito&lt;/button&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Expandir (aria-expanded)</h3>
+<p>Mostra e esconde uma zona; o leitor anuncia «recolhido» ou «expandido».</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/botao/expandir.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/botao/expandir.html" title="Exemplo: Expandir (aria-expanded)" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Expandir (aria-expanded)</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Expandir (aria-expanded)</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Expandir (aria-expanded)"><code>&lt;button type=&quot;button&quot; class=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;filtros&quot;&gt;Filtros&lt;/button&gt;
+&lt;div id=&quot;filtros&quot; hidden&gt;
+  &lt;p&gt;Aqui ficam os filtros.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Estado de carga</h3>
+<p>Experimente: ative o botão. Fica indisponível sem perder o foco e a região role=&quot;status&quot; anuncia «A pagar…» e depois o resultado.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/botao/carga.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/botao/carga.html" title="Exemplo: Estado de carga" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Estado de carga</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Estado de carga</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Estado de carga"><code>&lt;form&gt;
+  &lt;button type=&quot;submit&quot; class=&quot;button button--primary&quot; aria-describedby=&quot;estado-envio&quot;&gt;Pagar&lt;/button&gt;
+  &lt;p id=&quot;estado-envio&quot; role=&quot;status&quot; class=&quot;visually-hidden&quot;&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Largura total</h3>
+<p>Para formulários curtos em ecrãs estreitos.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/botao/largura-total.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/botao/largura-total.html" title="Exemplo: Largura total" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Largura total</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Largura total</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Largura total"><code>&lt;button type=&quot;submit&quot; class=&quot;button button--primary button--full&quot;&gt;Entrar&lt;/button&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Desativado</h3>
+<p>Só quando a ação não existe. Nunca para obrigar a preencher um formulário.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/botao/desativado.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/botao/desativado.html" title="Exemplo: Desativado" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Desativado</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Desativado</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Desativado"><code>&lt;button type=&quot;button&quot; class=&quot;button&quot; disabled&gt;Exportar (sem dados)&lt;/button&gt;</code></pre>
+</div>
+</details>
+</div>
+<p class="doc-note">Exemplos ilustrativos e sem marca: as cores, a tipografia e os raios vêm dos tokens do tema escolhido.</p>
+</section>
+<section aria-labelledby="escala">
+<h2 id="escala">Escala de texto</h2>
+<ul><li>O tamanho do texto do botão está em <code>rem</code>: segue o tamanho de letra que a pessoa escolheu no navegador ou no sistema.</li><li>A altura é mínima (48 px), não fixa: com texto maior o botão cresce e o texto quebra em várias linhas em vez de ser cortado.</li><li>O ícone mede <code>1.25em</code>: cresce com o texto.</li><li>Isto é diferente do zoom do navegador, que aumenta tudo (texto, espaçamentos e alvos). Os dois têm de funcionar: 1.4.4 (texto a 200 %) e 1.4.10 (reflow a 320 px, o mesmo que zoom a 400 %).</li></ul>
+<fieldset class="doc-choice">
+<legend>Tamanho do texto no exemplo</legend>
+<label><input type="radio" name="texto" value="100" checked> 100 %</label>
+<label><input type="radio" name="texto" value="150"> 150 %</label>
+<label><input type="radio" name="texto" value="200"> 200 %</label>
+</fieldset>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/botao/escala-de-texto.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/botao/escala-de-texto.html" title="Exemplo: Escala de texto" data-example-frame data-text-scale></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: escala de texto</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: escala de texto</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: escala de texto"><code>&lt;div class=&quot;button-group&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Continuar&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;Guardar rascunho&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button button--icon&quot; aria-label=&quot;Pesquisar&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.42 1.4-5.39-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z&quot;/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</details>
+</section>
+<section aria-labelledby="variantes">
+<h2 id="variantes">Variantes, estados e tamanho</h2>
+<h3>Variantes</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-1">
+<table>
+<caption id="tabela-1" class="visually-hidden">Variantes do botão</caption>
+<thead><tr><th scope="col">Variante</th><th scope="col">Classe</th><th scope="col">Quando usar</th></tr></thead>
+<tbody><tr><th scope="row">Principal</th><td><code>.button.button--primary</code></td><td>A ação principal do ecrã.</td></tr>
+<tr><th scope="row">Secundário</th><td><code>.button</code></td><td>Ações alternativas. É a variante por defeito.</td></tr>
+<tr><th scope="row">Destrutivo</th><td><code>.button.button--danger</code></td><td>Eliminar, cancelar um contrato, ações sem volta.</td></tr>
+<tr><th scope="row">Só ícone</th><td><code>.button--icon</code> + <code>aria-label</code></td><td>Barras de ferramentas com ícones conhecidos.</td></tr>
+<tr><th scope="row">Largura total</th><td><code>.button--full</code></td><td>Formulários em ecrãs estreitos.</td></tr></tbody>
+</table>
+</div>
+<p>Não há variantes «terciário», «outline» ou «ghost»: sobrepõem-se às existentes e cada variante multiplica os pares de cor a validar. Acrescentar só com um caso de uso real.</p>
+<h3>Estados</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-2">
+<table>
+<caption id="tabela-2" class="visually-hidden">Estados do botão</caption>
+<thead><tr><th scope="col">Estado</th><th scope="col">Como se obtém</th><th scope="col">Aspeto</th></tr></thead>
+<tbody><tr><th scope="row">Normal</th><td>—</td><td>Cores base da variante.</td></tr>
+<tr><th scope="row">Hover</th><td><code>:hover</code></td><td>Fundo mais escuro (tema claro) ou mais claro (tema escuro).</td></tr>
+<tr><th scope="row">Foco</th><td><code>:focus-visible</code></td><td>Anel de 2 px com 2 px de afastamento, sobre o fundo da página.</td></tr>
+<tr><th scope="row">Ativo</th><td><code>:active</code></td><td>Fundo da variante no estado ativo.</td></tr>
+<tr><th scope="row">Premido</th><td><code>aria-pressed="true"</code></td><td>Visto antes do texto e fundo de hover.</td></tr>
+<tr><th scope="row">Em carga</th><td><code>aria-disabled="true"</code> + região <code>role="status"</code></td><td>Indicador decorativo; o botão mantém o foco.</td></tr>
+<tr><th scope="row">Desativado</th><td><code>disabled</code></td><td>Opacidade reduzida; não recebe foco.</td></tr></tbody>
+</table>
+</div>
+<h3>Tamanho</h3>
+<p>Um só tamanho: 48 px de altura mínima (token <code>a11y.target.comfortable</code>). Não há «pequeno»: abaixo disto o alvo de toque piora e o piso legal é 24 × 24 px (2.5.8). Com texto maior, o botão cresce.</p>
+</section>
+<section aria-labelledby="responsivo">
+<h2 id="responsivo">Comportamento responsivo</h2>
+<ul><li>O botão tem altura mínima, não fixa: cresce com texto maior, mais espaçamento ou quebra de linha.</li><li>O texto quebra em vez de sair do ecrã (<code>white-space: normal</code>).</li><li><code>.button-group</code> empilha os botões abaixo de 30 rem (480 px) e cada botão ocupa a largura toda.</li><li>O alvo de 48 px mantém-se em todos os tamanhos de ecrã.</li><li><strong>Movimento reduzido:</strong> sem transições nem rotação do indicador de carga.</li><li><strong>Cores forçadas (Windows):</strong> o contorno passa a visível e o foco usa a cor do sistema.</li></ul>
+</section>
+<section aria-labelledby="codigo">
+<h2 id="codigo">Como usar no código</h2>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: ligar os ficheiros</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: ligar os ficheiros"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/components/button/button.css&quot;&gt;
+&lt;script type=&quot;module&quot; src=&quot;master-design-system/components/button/button.js&quot;&gt;&lt;/script&gt;
+
+&lt;!-- Tema: por defeito Neutro. Para outro tema: --&gt;
+&lt;html data-theme=&quot;escuro&quot;&gt;</code></pre>
+</div>
+<details class="doc-details"><summary>JavaScript (<code>button.js</code>): estado de carga</summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">JavaScript</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: button.js</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código JavaScript: button.js"><code>// Botão — comportamento do estado de carga. Sem dependências.
+// Regra (decidida a 22 dez. 2026):
+//  - aria-disabled=&quot;true&quot; no botão enquanto a ação corre: mantém o foco e impede o 2.º envio;
+//  - uma região role=&quot;status&quot; fora do botão anuncia «A pagar…» e o resultado (4.1.3);
+//  - aria-busy só na zona da página que o botão atualiza, e volta a &quot;false&quot; no fim;
+//  - nunca aria-busy no próprio botão.
+
+/**
+ * Liga ou desliga o estado de carga.
+ * @param {HTMLButtonElement} botao
+ * @param {boolean} sim
+ * @param {string} texto   Texto a anunciar (ex.: &quot;A pagar…&quot;) ou o resultado no fim.
+ * @param {HTMLElement} [zona]  Zona que o botão atualiza (recebe aria-busy).
+ */
+export function ocupado(botao, sim, texto, zona) {
+  botao.setAttribute(&quot;aria-disabled&quot;, String(sim));
+  botao.toggleAttribute(&quot;data-loading&quot;, sim);
+  const spinner = botao.querySelector(&quot;.button__spinner&quot;);
+  if (sim &amp;&amp; !spinner) {
+    const s = document.createElement(&quot;span&quot;);
+    s.className = &quot;button__spinner&quot;;
+    s.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+    botao.prepend(s);
+  } else if (!sim &amp;&amp; spinner) {
+    spinner.remove();
+  }
+  const id = botao.getAttribute(&quot;aria-describedby&quot;);
+  const estado = id &amp;&amp; document.getElementById(id);
+  if (estado) estado.textContent = texto ?? &quot;&quot;;
+  if (zona) zona.setAttribute(&quot;aria-busy&quot;, String(sim));
+}
+
+// Enquanto aria-disabled=&quot;true&quot;, ignora cliques e envios implícitos (Enter num campo do formulário).
+document.addEventListener(
+  &quot;click&quot;,
+  (event) =&gt; {
+    const botao = event.target.closest?.('.button[aria-disabled=&quot;true&quot;]');
+    if (botao) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  },
+  true
+);</code></pre>
+</div>
+</details>
+<details class="doc-details"><summary>CSS completo (<code>button.css</code>)</summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">CSS</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: button.css</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código CSS: button.css"><code>/* Botão — Master Design System
+   Só usa variáveis --ds-button-* (tokens do componente). Nenhuma cor fixa.
+   Requer dist/tokens.css. Documentação: docs/componentes/botao.html */
+
+.button {
+  /* Base = variante secundária */
+  --_bg: var(--ds-button-secondary-background);
+  --_bg-hover: var(--ds-button-secondary-background-hover);
+  --_bg-active: var(--ds-button-secondary-background-hover);
+  --_fg: var(--ds-button-secondary-text);
+  --_border: var(--ds-button-secondary-border);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-button-shape-gap);
+  box-sizing: border-box;
+  /* 2.5.8 / 2.5.5: alvo de 48 px. min-height em vez de height: com texto a 200 % ou mais espaçamento (1.4.4, 1.4.12) o botão cresce. */
+  min-height: var(--ds-button-shape-min-height);
+  padding: 0.5em var(--ds-button-shape-padding-inline);
+  border: var(--ds-button-shape-border-width) solid var(--_border);
+  border-radius: var(--ds-button-shape-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--ds-button-text-family);
+  font-size: var(--ds-button-text-size);
+  font-weight: var(--ds-button-text-weight);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none; /* também serve &lt;a class=&quot;button&quot;&gt; para navegação */
+  white-space: normal;   /* 1.4.10: o texto quebra em vez de sair do ecrã */
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color var(--ds-button-motion-duration) ease, color var(--ds-button-motion-duration) ease;
+}
+
+.button:hover { background: var(--_bg-hover); }
+.button:active { background: var(--_bg-active); }
+
+/* 2.4.7 / 1.4.11: anel de foco só com teclado, com afastamento, sobre o fundo da página */
+.button:focus-visible {
+  outline: var(--ds-button-focus-width) solid var(--ds-button-focus-ring);
+  outline-offset: var(--ds-button-focus-offset);
+}
+
+.button--primary {
+  --_bg: var(--ds-button-primary-background);
+  --_bg-hover: var(--ds-button-primary-background-hover);
+  --_bg-active: var(--ds-button-primary-background-active);
+  --_fg: var(--ds-button-primary-text);
+  --_border: transparent; /* transparente, mas existe: em cores forçadas passa a ser visível */
+}
+
+.button--danger {
+  --_bg: var(--ds-button-danger-background);
+  --_bg-hover: var(--ds-button-danger-background-hover);
+  --_bg-active: var(--ds-button-danger-background-active);
+  --_fg: var(--ds-button-danger-text);
+  --_border: transparent;
+}
+
+/* Só ícone: quadrado de 48 px; o nome vem do aria-label */
+.button--icon {
+  min-width: var(--ds-button-shape-min-width-icon);
+  padding-inline: 0;
+}
+.button svg {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: currentColor;
+}
+
+/* Alternar (aria-pressed): o estado não depende só da cor — aparece um visto */
+.button[aria-pressed=&quot;true&quot;] {
+  --_bg: var(--_bg-hover);
+}
+.button[aria-pressed=&quot;true&quot;]::before {
+  content: &quot;✓&quot;;
+  content: &quot;✓&quot; / &quot;&quot;; /* decorativo: o estado é anunciado por aria-pressed */
+}
+
+/* Indisponível durante a carga (aria-disabled mantém o foco). O script ignora a ativação. */
+.button[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+}
+.button[aria-disabled=&quot;true&quot;]:hover { background: var(--_bg); }
+
+/* Indicador de carga: decorativo (o estado é anunciado na região role=&quot;status&quot;) */
+.button__spinner {
+  width: 1em;
+  height: 1em;
+  border: 0.15em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: button-spin 0.8s linear infinite;
+}
+@keyframes button-spin { to { transform: rotate(360deg); } }
+
+/* Desativado de verdade (a ação não existe). Isento do 1.4.3, mas mantém-se legível. */
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Largura total e grupos responsivos */
+.button--full { width: 100%; }
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3);
+}
+@media (max-width: 30rem) {
+  .button-group { flex-direction: column; }
+  .button-group &gt; .button { width: 100%; }
+}
+
+/* Movimento reduzido: sem rotação nem transições */
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+  .button__spinner { animation: none; border-right-color: currentColor; border-style: dotted; }
+}
+
+/* Cores forçadas (Windows): o contorno transparente passa a visível; o foco usa a cor do sistema */
+@media (forced-colors: active) {
+  .button { border-color: ButtonText; }
+  .button:focus-visible { outline-color: Highlight; }
+  .button[aria-disabled=&quot;true&quot;], .button:disabled { color: GrayText; border-color: GrayText; }
+}
+
+/* Utilitário: texto só para leitores de ecrã */
+.visually-hidden:not(:focus):not(:active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}</code></pre>
+</div>
+</details>
+</section>
+<section aria-labelledby="historico">
+<h2 id="historico">Histórico</h2>
+<ul><li>22 dez. 2026 — Ficha migrada da página Doc do Figma (HandoffWeb_v3) para o Git, que passa a ser a fonte oficial. Acrescentadas variantes, estados, tamanho, tokens, Do's and Don'ts e comportamento responsivo. Contrastes passam a ser medidos automaticamente por tema.</li><li>22 dez. 2026 — Decisão do estado de carga: aria-disabled + role=&quot;status&quot; sempre; aria-busy só na zona atualizada.</li><li>Por validar: anúncios exatos com gravações de NVDA e VoiceOver; versão mobile (fase 2).</li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

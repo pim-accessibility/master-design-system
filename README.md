@@ -8,7 +8,7 @@ Base pessoal e reutilizável para começar qualquer projeto. Fonte oficial dos t
 
 Documentação: `docs/index.html`. A página `index.html` na raiz redireciona para lá, para funcionar no GitHub Pages.
 
-Repositório independente: não depende de nenhum projeto. A fonte Atkinson Hyperlegible Next (SIL OFL, licença em `assets/fonts/`) é usada pelo tema Terra.
+Repositório independente: não depende de nenhum projeto. A fonte Atkinson Hyperlegible Next (SIL OFL, licença em `assets/fonts/`) é usada pelo tema Modo escuro.
 
 ## Papel de cada ferramenta
 
@@ -29,7 +29,7 @@ Repositório independente: não depende de nenhum projeto. A fonte Atkinson Hype
 | `scripts/` | Build do CSS, validador de contraste e gerador da documentação (sem dependências) |
 | `dist/tokens.css` | Gerado. Um bloco `[data-theme]` por tema |
 | `docs/` | Gerado. Não editar à mão |
-| `assets/fonts/` | Fonte do tema Terra (SIL OFL) |
+| `assets/fonts/` | Fonte do tema Modo escuro (SIL OFL) |
 | `tests/` | Testes automáticos de acessibilidade e temas de teste que têm de falhar |
 
 ## Comandos

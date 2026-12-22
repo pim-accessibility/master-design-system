@@ -66,7 +66,7 @@ const themeRadios = () => radios("Tema dos exemplos", "tema", [defaultTheme, ...
 
 let allDocs = [];
 
-function page({ title, up, current, main, componente }) {
+function page({ title, up, current, main, componente, tab }) {
   return `<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -86,7 +86,11 @@ function page({ title, up, current, main, componente }) {
 <div class="doc-layout">
 <nav class="doc-sidebar" aria-labelledby="nav-componentes">
 <h2 id="nav-componentes">Componentes</h2>
-<ul>${allDocs.map((d) => `<li><a href="${up}componentes/${d.slug}/index.html"${componente === d.slug ? ' aria-current="true" class="is-current"' : ""}>${d.nome}</a></li>`).join("")}</ul>
+<ul>${allDocs.map((d) => {
+  const atual = componente === d.slug;
+  const sub = atual ? `<ul>${TABS.filter(([id]) => id !== "index").map(([id, l]) => `<li><a href="${up}componentes/${d.slug}/${id}.html"${tab === id ? ' aria-current="page"' : ""}>${l}</a></li>`).join("")}</ul>` : "";
+  return `<li${atual ? ' class="is-open"' : ""}><a href="${up}componentes/${d.slug}/index.html"${atual && tab === "index" ? ' aria-current="page"' : ""}>${d.nome}</a>${sub}</li>`;
+}).join("")}</ul>
 </nav>
 <main id="conteudo" tabindex="-1">
 ${main}
@@ -115,9 +119,7 @@ ${tab === "index" ? "" : `<li><a href="${tab}.html" aria-current="page">${label}
 <h1>${doc.nome}${tab === "index" ? "" : `<span class="doc-h1-sub">${label}</span>`}</h1>
 <p class="doc-lead">${doc.lead}</p>
 <ul class="doc-tags" aria-label="Estado da ficha"><li>${doc.nivel}</li><li>WCAG 2.2 AA</li><li>${doc.estado}</li><li>Revisto a ${doc.revisto}</li></ul>
-<nav class="doc-tabs" aria-label="Secções de ${doc.nome}"><ul>
-${TABS.map(([id, l]) => `<li><a href="${id}.html"${id === tab ? ' aria-current="page"' : ""}>${l}</a></li>`).join("\n")}
-</ul></nav>`;
+`;
 }
 const section = (id, title, body) => `<section aria-labelledby="${id}">\n<h2 id="${id}">${title}</h2>\n${body}\n</section>`;
 
@@ -161,8 +163,6 @@ ${details(`Código HTML<span class="visually-hidden">: ${esc(ex.titulo)}</span>`
   }).join("\n");
 
   const escalaHtml = read("components", doc.id, "examples", "escala-de-texto.html");
-  const js = read("components", doc.id, `${doc.id}.js`);
-  const css = read("components", doc.id, `${doc.id}.css`);
   const other = themes.find((t) => !t.default) ?? defaultTheme;
 
   const main = `${componentHeader(doc, "index")}
@@ -179,23 +179,23 @@ ${table("Estados do botão", ["Estado", "Como se obtém", "Aspeto"], doc.estados
 <h3>Tamanho</h3>
 <p>${doc.tamanhos}</p>`)}
 ${section("responsivo", "Comportamento responsivo", list(doc.responsivo))}
-${section("codigo", "Como usar no código", `${codeBlock("HTML", "ligar os ficheiros", `<link rel="stylesheet" href="master-design-system/dist/tokens.css">
+${section("codigo", "Como usar no código", `<p>Ligar o CSS dos tokens e do componente e, para o estado de carga, o script. O código completo está no repositório.</p>
+${codeBlock("HTML", "ligar os ficheiros", `<link rel="stylesheet" href="master-design-system/dist/tokens.css">
 <link rel="stylesheet" href="master-design-system/components/${doc.id}/${doc.id}.css">
 <script type="module" src="master-design-system/components/${doc.id}/${doc.id}.js"></script>
 
 <!-- Tema: por defeito ${defaultTheme.name}. Para outro tema: -->
 <html data-theme="${other.id}">`)}
-${details(`JavaScript (<code>${doc.id}.js</code>): estado de carga`, codeBlock("JavaScript", `${doc.id}.js`, js))}
-${details(`CSS completo (<code>${doc.id}.css</code>)`, codeBlock("CSS", `${doc.id}.css`, css))}`)}
+`)}
 ${section("historico", "Histórico", list(doc.historico.map(esc)))}`;
-  return page({ title: doc.nome, up: "../../", componente: doc.slug, main });
+  return page({ title: doc.nome, up: "../../", componente: doc.slug, tab: "index", main });
 }
 
 function rules(doc) {
   const main = `${componentHeader(doc, "regras")}
 ${section("quando", "Quando usar", list(doc.proposito))}
 ${section("fazer", "Fazer e evitar", table("Fazer e evitar", ["Fazer", "Evitar"], doc.fazerEvitar))}`;
-  return page({ title: `${doc.nome}: regras de uso`, up: "../../", componente: doc.slug, main });
+  return page({ title: `${doc.nome}: regras de uso`, up: "../../", componente: doc.slug, tab: "regras", main });
 }
 
 function accessibility(doc) {
@@ -237,7 +237,7 @@ ${contrastTables}
 ${table("Tokens do componente por tema", ["Token", "Referência", ...themes.map((t) => esc(t.name))], tokenRows)}`)}
 ${section("resumo", "Resumo: obrigatório e boa prática", table("Resumo", ["Requisito", "Obrigatório / Boa prática", "WCAG"], doc.resumo))}
 ${section("fontes", "Fontes", list(doc.fontes.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`)))}`;
-  return page({ title: `${doc.nome}: acessibilidade`, up: "../../", componente: doc.slug, main });
+  return page({ title: `${doc.nome}: acessibilidade`, up: "../../", componente: doc.slug, tab: "acessibilidade", main });
 }
 
 function tests(doc) {
@@ -269,7 +269,7 @@ ${section("estado", "Estado de acessibilidade", `${summary}
 </ul>`)}
 ${section("projeto", "Testar no seu projeto", "<p>Os testes do Design System não garantem que a página final é acessível: o contexto, o conteúdo e a combinação de componentes mudam o resultado. Repita os testes manuais e os condicionais em cada projeto.</p>")}
 ${section("lista", "Lista de verificação", `<ul>${doc.testesGrupos.map((g) => `<li><a href="#g-${g.id}">${g.titulo}</a></li>`).join("")}</ul>\n${groups}`)}`;
-  return page({ title: `${doc.nome}: testes de acessibilidade`, up: "../../", componente: doc.slug, main });
+  return page({ title: `${doc.nome}: testes de acessibilidade`, up: "../../", componente: doc.slug, tab: "testes", main });
 }
 
 function indexPage() {

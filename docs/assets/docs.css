@@ -72,17 +72,15 @@ main { min-width: 0; max-width: 60rem; }
 .doc-sidebar ul { list-style: none; padding: 0; margin: 0; }
 .doc-sidebar li { margin: 0; }
 .doc-sidebar a { display: block; padding: 0.5rem 0.75rem; min-height: 44px; border-left: 4px solid transparent; }
-.doc-sidebar a.is-current { border-left-color: currentColor; font-weight: 700; }
+.doc-sidebar li.is-open { border-left: 4px solid var(--ds-color-action-primary-background); }
+.doc-sidebar li.is-open > a { font-weight: 700; border-left: 0; }
+.doc-sidebar ul ul { margin: 0 0 0.5rem; }
+.doc-sidebar ul ul a { padding-left: 1.75rem; border-left: 0; }
+.doc-sidebar a[aria-current="page"] { font-weight: 700; color: var(--ds-color-text-default); text-decoration: none; }
 
 .doc-h1-sub { display: block; font-size: 1.25rem; font-weight: 400; color: var(--ds-color-text-muted); margin-top: 0.5rem; }
 
-/* Separadores: são links para páginas (não role="tab"); a página atual leva aria-current="page" */
-.doc-tabs { margin: 1.5rem 0 1rem; border-bottom: 1px solid var(--ds-color-neutral-300); }
-.doc-tabs ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; gap: 0.25rem 1.5rem; }
-.doc-tabs li { margin: 0; }
-.doc-tabs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.25rem; text-decoration: none; border-bottom: 4px solid transparent; margin-bottom: -1px; }
-.doc-tabs a:hover { text-decoration: underline; }
-.doc-tabs a[aria-current="page"] { color: var(--ds-color-text-default); font-weight: 700; border-bottom-color: var(--ds-color-action-primary-background); }
+
 
 .doc-breadcrumb ol { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; gap: 0.25rem; font-size: 0.9rem; }
 .doc-breadcrumb li + li { margin: 0; }
@@ -146,4 +144,4 @@ tbody th { font-weight: 600; }
   overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
 
-.doc-tabs + section > h2 { border-top: 0; padding-top: 0; }
+.doc-tags + section > h2 { border-top: 0; }

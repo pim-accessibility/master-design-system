@@ -17,7 +17,7 @@
 <div class="doc-layout">
 <nav class="doc-sidebar" aria-labelledby="nav-componentes">
 <h2 id="nav-componentes">Componentes</h2>
-<ul><li><a href="../../componentes/botao/index.html" aria-current="true" class="is-current">Botão</a></li></ul>
+<ul><li class="is-open"><a href="../../componentes/botao/index.html" aria-current="page">Botão</a><ul><li><a href="../../componentes/botao/regras.html">Regras de uso</a></li><li><a href="../../componentes/botao/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/botao/testes.html">Testes de acessibilidade</a></li></ul></li></ul>
 </nav>
 <main id="conteudo" tabindex="-1">
 <nav class="doc-breadcrumb" aria-label="Localização"><ol>
@@ -28,12 +28,7 @@
 <h1>Botão</h1>
 <p class="doc-lead">Lança uma ação na página atual: submeter, abrir um diálogo, expandir ou alternar. É o componente mais reutilizado: um erro aqui repete-se em todo o produto.</p>
 <ul class="doc-tags" aria-label="Estado da ficha"><li>Átomo</li><li>WCAG 2.2 AA</li><li>Piloto · em validação</li><li>Revisto a 22 dez. 2026</li></ul>
-<nav class="doc-tabs" aria-label="Secções de Botão"><ul>
-<li><a href="index.html" aria-current="page">Visão geral</a></li>
-<li><a href="regras.html">Regras de uso</a></li>
-<li><a href="acessibilidade.html">Acessibilidade</a></li>
-<li><a href="testes.html">Testes de acessibilidade</a></li>
-</ul></nav>
+
 <section aria-labelledby="exemplos">
 <h2 id="exemplos">Exemplos</h2>
 <fieldset class="doc-choice">
@@ -247,6 +242,7 @@
 </section>
 <section aria-labelledby="codigo">
 <h2 id="codigo">Como usar no código</h2>
+<p>Ligar o CSS dos tokens e do componente e, para o estado de carga, o script. O código completo está no repositório.</p>
 <div class="doc-code">
 <div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: ligar os ficheiros</span></button></div>
 <pre role="region" tabindex="0" aria-label="Código HTML: ligar os ficheiros"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/tokens.css&quot;&gt;
@@ -256,202 +252,7 @@
 &lt;!-- Tema: por defeito Neutro. Para outro tema: --&gt;
 &lt;html data-theme=&quot;escuro&quot;&gt;</code></pre>
 </div>
-<details class="doc-details"><summary>JavaScript (<code>button.js</code>): estado de carga</summary>
-<div class="doc-code">
-<div class="doc-code__bar"><span class="doc-code__lang">JavaScript</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: button.js</span></button></div>
-<pre role="region" tabindex="0" aria-label="Código JavaScript: button.js"><code>// Botão — comportamento do estado de carga. Sem dependências.
-// Regra (decidida a 22 dez. 2026):
-//  - aria-disabled=&quot;true&quot; no botão enquanto a ação corre: mantém o foco e impede o 2.º envio;
-//  - uma região role=&quot;status&quot; fora do botão anuncia «A pagar…» e o resultado (4.1.3);
-//  - aria-busy só na zona da página que o botão atualiza, e volta a &quot;false&quot; no fim;
-//  - nunca aria-busy no próprio botão.
 
-/**
- * Liga ou desliga o estado de carga.
- * @param {HTMLButtonElement} botao
- * @param {boolean} sim
- * @param {string} texto   Texto a anunciar (ex.: &quot;A pagar…&quot;) ou o resultado no fim.
- * @param {HTMLElement} [zona]  Zona que o botão atualiza (recebe aria-busy).
- */
-export function ocupado(botao, sim, texto, zona) {
-  botao.setAttribute(&quot;aria-disabled&quot;, String(sim));
-  botao.toggleAttribute(&quot;data-loading&quot;, sim);
-  const spinner = botao.querySelector(&quot;.button__spinner&quot;);
-  if (sim &amp;&amp; !spinner) {
-    const s = document.createElement(&quot;span&quot;);
-    s.className = &quot;button__spinner&quot;;
-    s.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
-    botao.prepend(s);
-  } else if (!sim &amp;&amp; spinner) {
-    spinner.remove();
-  }
-  const id = botao.getAttribute(&quot;aria-describedby&quot;);
-  const estado = id &amp;&amp; document.getElementById(id);
-  if (estado) estado.textContent = texto ?? &quot;&quot;;
-  if (zona) zona.setAttribute(&quot;aria-busy&quot;, String(sim));
-}
-
-// Enquanto aria-disabled=&quot;true&quot;, ignora cliques e envios implícitos (Enter num campo do formulário).
-document.addEventListener(
-  &quot;click&quot;,
-  (event) =&gt; {
-    const botao = event.target.closest?.('.button[aria-disabled=&quot;true&quot;]');
-    if (botao) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    }
-  },
-  true
-);</code></pre>
-</div>
-</details>
-<details class="doc-details"><summary>CSS completo (<code>button.css</code>)</summary>
-<div class="doc-code">
-<div class="doc-code__bar"><span class="doc-code__lang">CSS</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: button.css</span></button></div>
-<pre role="region" tabindex="0" aria-label="Código CSS: button.css"><code>/* Botão — Master Design System
-   Só usa variáveis --ds-button-* (tokens do componente). Nenhuma cor fixa.
-   Requer dist/tokens.css. Documentação: docs/componentes/botao.html */
-
-.button {
-  /* Base = variante secundária */
-  --_bg: var(--ds-button-secondary-background);
-  --_bg-hover: var(--ds-button-secondary-background-hover);
-  --_bg-active: var(--ds-button-secondary-background-hover);
-  --_fg: var(--ds-button-secondary-text);
-  --_border: var(--ds-button-secondary-border);
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--ds-button-shape-gap);
-  box-sizing: border-box;
-  /* 2.5.8 / 2.5.5: alvo de 48 px. min-height em vez de height: com texto a 200 % ou mais espaçamento (1.4.4, 1.4.12) o botão cresce. */
-  min-height: var(--ds-button-shape-min-height);
-  padding: 0.5em var(--ds-button-shape-padding-inline);
-  border: var(--ds-button-shape-border-width) solid var(--_border);
-  border-radius: var(--ds-button-shape-radius);
-  background: var(--_bg);
-  color: var(--_fg);
-  font-family: var(--ds-button-text-family);
-  font-size: var(--ds-button-text-size);
-  font-weight: var(--ds-button-text-weight);
-  line-height: 1.25;
-  text-align: center;
-  text-decoration: none; /* também serve &lt;a class=&quot;button&quot;&gt; para navegação */
-  white-space: normal;   /* 1.4.10: o texto quebra em vez de sair do ecrã */
-  overflow-wrap: anywhere;
-  cursor: pointer;
-  transition: background-color var(--ds-button-motion-duration) ease, color var(--ds-button-motion-duration) ease;
-}
-
-.button:hover { background: var(--_bg-hover); }
-.button:active { background: var(--_bg-active); }
-
-/* 2.4.7 / 1.4.11: anel de foco só com teclado, com afastamento, sobre o fundo da página */
-.button:focus-visible {
-  outline: var(--ds-button-focus-width) solid var(--ds-button-focus-ring);
-  outline-offset: var(--ds-button-focus-offset);
-}
-
-.button--primary {
-  --_bg: var(--ds-button-primary-background);
-  --_bg-hover: var(--ds-button-primary-background-hover);
-  --_bg-active: var(--ds-button-primary-background-active);
-  --_fg: var(--ds-button-primary-text);
-  --_border: transparent; /* transparente, mas existe: em cores forçadas passa a ser visível */
-}
-
-.button--danger {
-  --_bg: var(--ds-button-danger-background);
-  --_bg-hover: var(--ds-button-danger-background-hover);
-  --_bg-active: var(--ds-button-danger-background-active);
-  --_fg: var(--ds-button-danger-text);
-  --_border: transparent;
-}
-
-/* Só ícone: quadrado de 48 px; o nome vem do aria-label */
-.button--icon {
-  min-width: var(--ds-button-shape-min-width-icon);
-  padding-inline: 0;
-}
-.button svg {
-  width: 1.25em;
-  height: 1.25em;
-  flex: none;
-  fill: currentColor;
-}
-
-/* Alternar (aria-pressed): o estado não depende só da cor — aparece um visto */
-.button[aria-pressed=&quot;true&quot;] {
-  --_bg: var(--_bg-hover);
-}
-.button[aria-pressed=&quot;true&quot;]::before {
-  content: &quot;✓&quot;;
-  content: &quot;✓&quot; / &quot;&quot;; /* decorativo: o estado é anunciado por aria-pressed */
-}
-
-/* Indisponível durante a carga (aria-disabled mantém o foco). O script ignora a ativação. */
-.button[aria-disabled=&quot;true&quot;] {
-  cursor: not-allowed;
-}
-.button[aria-disabled=&quot;true&quot;]:hover { background: var(--_bg); }
-
-/* Indicador de carga: decorativo (o estado é anunciado na região role=&quot;status&quot;) */
-.button__spinner {
-  width: 1em;
-  height: 1em;
-  border: 0.15em solid currentColor;
-  border-right-color: transparent;
-  border-radius: 50%;
-  animation: button-spin 0.8s linear infinite;
-}
-@keyframes button-spin { to { transform: rotate(360deg); } }
-
-/* Desativado de verdade (a ação não existe). Isento do 1.4.3, mas mantém-se legível. */
-.button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-/* Largura total e grupos responsivos */
-.button--full { width: 100%; }
-.button-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ds-space-3);
-}
-@media (max-width: 30rem) {
-  .button-group { flex-direction: column; }
-  .button-group &gt; .button { width: 100%; }
-}
-
-/* Movimento reduzido: sem rotação nem transições */
-@media (prefers-reduced-motion: reduce) {
-  .button { transition: none; }
-  .button__spinner { animation: none; border-right-color: currentColor; border-style: dotted; }
-}
-
-/* Cores forçadas (Windows): o contorno transparente passa a visível; o foco usa a cor do sistema */
-@media (forced-colors: active) {
-  .button { border-color: ButtonText; }
-  .button:focus-visible { outline-color: Highlight; }
-  .button[aria-disabled=&quot;true&quot;], .button:disabled { color: GrayText; border-color: GrayText; }
-}
-
-/* Utilitário: texto só para leitores de ecrã */
-.visually-hidden:not(:focus):not(:active) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}</code></pre>
-</div>
-</details>
 </section>
 <section aria-labelledby="historico">
 <h2 id="historico">Histórico</h2>

@@ -17,7 +17,7 @@
 <div class="doc-layout">
 <nav class="doc-sidebar" aria-labelledby="nav-componentes">
 <h2 id="nav-componentes">Componentes</h2>
-<ul><li><a href="../../componentes/botao/index.html" aria-current="true" class="is-current">Botão</a></li></ul>
+<ul><li class="is-open"><a href="../../componentes/botao/index.html">Botão</a><ul><li><a href="../../componentes/botao/regras.html">Regras de uso</a></li><li><a href="../../componentes/botao/acessibilidade.html" aria-current="page">Acessibilidade</a></li><li><a href="../../componentes/botao/testes.html">Testes de acessibilidade</a></li></ul></li></ul>
 </nav>
 <main id="conteudo" tabindex="-1">
 <nav class="doc-breadcrumb" aria-label="Localização"><ol>
@@ -28,12 +28,7 @@
 <h1>Botão<span class="doc-h1-sub">Acessibilidade</span></h1>
 <p class="doc-lead">Lança uma ação na página atual: submeter, abrir um diálogo, expandir ou alternar. É o componente mais reutilizado: um erro aqui repete-se em todo o produto.</p>
 <ul class="doc-tags" aria-label="Estado da ficha"><li>Átomo</li><li>WCAG 2.2 AA</li><li>Piloto · em validação</li><li>Revisto a 22 dez. 2026</li></ul>
-<nav class="doc-tabs" aria-label="Secções de Botão"><ul>
-<li><a href="index.html">Visão geral</a></li>
-<li><a href="regras.html">Regras de uso</a></li>
-<li><a href="acessibilidade.html" aria-current="page">Acessibilidade</a></li>
-<li><a href="testes.html">Testes de acessibilidade</a></li>
-</ul></nav>
+
 <section aria-labelledby="semantica">
 <h2 id="semantica">Semântica</h2>
 <ul><li><strong>Nome:</strong> o texto visível. Se é ambíguo, completa-se com texto escondido depois do texto visível, para o nome começar pelo que se vê (2.5.3): <code>Ver detalhe&lt;span class="visually-hidden"&gt; da encomenda 1234&lt;/span&gt;</code>.</li><li><strong>Só ícone:</strong> <code>aria-label</code> com a palavra que o texto diria; o SVG com <code>aria-hidden="true"</code> e <code>focusable="false"</code>.</li><li><strong>Tipo:</strong> sempre <code>type="button"</code> quando não submete um formulário.</li><li><strong>Cabeçalhos fixos (2.4.11):</strong> <code>html { scroll-padding-top: var(--altura-cabecalho); }</code> para o botão com foco não ficar tapado.</li></ul>

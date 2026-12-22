@@ -3,5 +3,5 @@
 .breadcrumbs li { display: flex; align-items: center; gap: 0.25rem; }
 .breadcrumbs li + li::before { content: "›"; content: "›" / ""; color: var(--ds-breadcrumbs-color-separator); }
 .breadcrumbs a { color: var(--ds-breadcrumbs-color-link); text-underline-offset: 0.15em; }
-.breadcrumbs a[aria-current="page"] { color: var(--ds-breadcrumbs-color-current); font-weight: 700; }
+.breadcrumbs li[aria-current="page"] { color: var(--ds-breadcrumbs-color-current); font-weight: 700; } /* página atual: texto, sem link */
 .breadcrumbs a:focus-visible { outline: 2px solid var(--ds-color-focus-ring); outline-offset: 2px; }

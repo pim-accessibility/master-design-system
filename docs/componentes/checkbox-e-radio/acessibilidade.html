@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox e Radio: acessibilidade · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li class="is-open"><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a><ul><li><a href="../../componentes/checkbox-e-radio/regras.html">Regras de uso</a></li><li><a href="../../componentes/checkbox-e-radio/acessibilidade.html" aria-current="page">Acessibilidade</a></li><li><a href="../../componentes/checkbox-e-radio/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html">Checkbox e Radio</a></li>
+<li><a href="acessibilidade.html" aria-current="page">Acessibilidade</a></li>
+</ol></nav>
+<h1>Checkbox e Radio<span class="doc-h1-sub">Acessibilidade</span></h1>
+<p class="doc-lead">Caixa de verificação para escolher várias opções ou um sim/não; radio para escolher uma opção de um grupo.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Átomo</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="semantica">
+<h2 id="semantica">Semântica</h2>
+<ul><li><strong>Input nativo</strong> desenhado com <code>appearance: none</code>: continua a ser o elemento real (foco, estado, teclado). Nunca <code>display: none</code>.</li><li><strong>Etiqueta:</strong> <code>&lt;label for&gt;</code> ligado ao id.</li><li><strong>Grupo:</strong> radios partilham o name e ficam dentro de <code>&lt;fieldset&gt;</code> com <code>&lt;legend&gt;</code> (ver «Grupo de opções»).</li><li><strong>Erro:</strong> <code>aria-invalid="true"</code> e <code>aria-describedby</code> para a mensagem.</li><li><strong>Cores forçadas:</strong> o estado desenhado usa cores do sistema e continua visível.</li></ul>
+</section>
+
+<section aria-labelledby="teclado">
+<h2 id="teclado">Teclado</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-25">
+<table>
+<caption id="tabela-25" class="visually-hidden">Teclado</caption>
+<thead><tr><th scope="col">Tecla</th><th scope="col">O que acontece</th></tr></thead>
+<tbody><tr><th scope="row">Tab (caixa)</th><td>Chega à caixa.</td></tr>
+<tr><th scope="row">Espaço (caixa)</th><td>Marca e desmarca. Enter não marca.</td></tr>
+<tr><th scope="row">Tab (radio)</th><td>Entra no grupo pela opção marcada; Tab sai do grupo.</td></tr>
+<tr><th scope="row">Setas (radio)</th><td>Mudam e marcam a opção.</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="anuncio">
+<h2 id="anuncio">Anúncio no leitor de ecrã</h2>
+<p>As formulações variam por leitor e versão: confirmar com gravações.</p>
+<ul><li>Caixa: «Quero receber novidades por email, caixa de verificação, não marcada».</li><li>Radio: «Entrega em casa, botão de opção, marcado, 1 de 3».</li></ul>
+</section>
+<section aria-labelledby="wcag">
+<h2 id="wcag">Critérios WCAG 2.2</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-26">
+<table>
+<caption id="tabela-26" class="visually-hidden">Critérios WCAG 2.2 que se aplicam</caption>
+<thead><tr><th scope="col">Critério</th><th scope="col">Nível</th><th scope="col">O que exige neste componente</th><th scope="col">Como verificar</th></tr></thead>
+<tbody><tr><th scope="row">1.3.1 Informação e relações</th><td>A</td><td>Input nativo com <code>&lt;label&gt;</code>; radios num <code>&lt;fieldset&gt;</code> com <code>&lt;legend&gt;</code>.</td><td>Inspetor de acessibilidade.</td></tr>
+<tr><th scope="row">1.4.1 Utilização da cor</th><td>A</td><td>Marcado vs. não marcado distinguível sem cor (visto, ponto).</td><td>Escala de cinzentos.</td></tr>
+<tr><th scope="row">1.4.11 Contraste não textual</th><td>AA</td><td>Caixa, visto e foco ≥ 3:1.</td><td>Automático no CI.</td></tr>
+<tr><th scope="row">2.1.1 Teclado</th><td>A</td><td>Espaço marca; setas mudam o radio.</td><td>Só teclado.</td></tr>
+<tr><th scope="row">2.4.7 Foco visível</th><td>AA</td><td>Anel de foco na caixa.</td><td>Tab.</td></tr>
+<tr><th scope="row">2.5.8 Tamanho do alvo (mínimo)</th><td>AA</td><td>Caixa de 24 px; etiqueta incluída na área de clique.</td><td>Automático no CI (pisos).</td></tr>
+<tr><th scope="row">3.2.2 Ao introduzir dados</th><td>A</td><td>Marcar não muda de contexto.</td><td>Marcar e observar.</td></tr>
+<tr><th scope="row">3.3.1 Identificação do erro</th><td>A</td><td>Erro em texto, ligado por aria-describedby.</td><td>Submeter sem marcar.</td></tr>
+<tr><th scope="row">4.1.2 Nome, função, valor</th><td>A</td><td>Estado exposto pelo input nativo.</td><td>Leitor anuncia o estado.</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="cor">
+<h2 id="cor">Contraste e pisos (medidos automaticamente)</h2>
+<p>Medido em cada build a partir dos tokens, em todos os temas. O rácio é truncado, nunca arredondado para cima: 4,49:1 não passa. Se um par obrigatório falhar, o build falha e o tema não é publicado. O texto de um botão desativado está isento do 1.4.3, mas o DS mantém-no legível.</p>
+<h4>Modo escuro</h4>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-21">
+<table>
+<caption id="tabela-21" class="visually-hidden">Contraste medido · Modo escuro</caption>
+<thead><tr><th scope="col">Par a medir</th><th scope="col">Critério</th><th scope="col">Mínimo</th><th scope="col">Cores</th><th scope="col">Rácio</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Borda da caixa / fundo<br><span class="doc-muted">Não marcada</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#e9cdb4"></span>#e9cdb4<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>11,97:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Caixa marcada / fundo da página<br><span class="doc-muted">Marcada</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#f28c28"></span>#f28c28<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>7,39:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Visto ou ponto / fundo da caixa<br><span class="doc-muted">Marcada</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410<br><span class="doc-swatch" style="background:#f28c28"></span>#f28c28</td><td><strong>7,39:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto da etiqueta / fundo<br><span class="doc-muted">Normal</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>16,75:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Borda com erro / fundo<br><span class="doc-muted">Erro</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#ff9d8f"></span>#ff9d8f<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>9,05:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto do erro / fundo<br><span class="doc-muted">Erro</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#ff9d8f"></span>#ff9d8f<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>9,05:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Anel de foco / fundo da página<br><span class="doc-muted">Foco</span></th><td>1.4.11 · 2.4.7</td><td>3:1</td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>16,75:1</strong></td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-22">
+<table>
+<caption id="tabela-22" class="visually-hidden">Pisos de acessibilidade · Modo escuro</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Critério</th><th scope="col">Piso</th><th scope="col">Valor</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row"><code>checkbox.shape.size</code></th><td>2.5.8</td><td><code>a11y.target.minimum</code> = 24 px</td><td>24 px</td><td>✓ Passa</td></tr>
+<tr><th scope="row"><code>checkbox.focus.width</code></th><td>2.4.7</td><td><code>a11y.focus.width</code> = 2 px</td><td>2 px</td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<h4>Neutro</h4>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-23">
+<table>
+<caption id="tabela-23" class="visually-hidden">Contraste medido · Neutro</caption>
+<thead><tr><th scope="col">Par a medir</th><th scope="col">Critério</th><th scope="col">Mínimo</th><th scope="col">Cores</th><th scope="col">Rácio</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Borda da caixa / fundo<br><span class="doc-muted">Não marcada</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#59616c"></span>#59616c<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>6,26:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Caixa marcada / fundo da página<br><span class="doc-muted">Marcada</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>8,48:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Visto ou ponto / fundo da caixa<br><span class="doc-muted">Marcada</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff<br><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0</td><td><strong>8,48:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto da etiqueta / fundo<br><span class="doc-muted">Normal</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>17,80:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Borda com erro / fundo<br><span class="doc-muted">Erro</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#b3261e"></span>#b3261e<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>6,53:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto do erro / fundo<br><span class="doc-muted">Erro</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#b3261e"></span>#b3261e<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>6,53:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Anel de foco / fundo da página<br><span class="doc-muted">Foco</span></th><td>1.4.11 · 2.4.7</td><td>3:1</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>17,80:1</strong></td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-24">
+<table>
+<caption id="tabela-24" class="visually-hidden">Pisos de acessibilidade · Neutro</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Critério</th><th scope="col">Piso</th><th scope="col">Valor</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row"><code>checkbox.shape.size</code></th><td>2.5.8</td><td><code>a11y.target.minimum</code> = 24 px</td><td>24 px</td><td>✓ Passa</td></tr>
+<tr><th scope="row"><code>checkbox.focus.width</code></th><td>2.4.7</td><td><code>a11y.focus.width</code> = 2 px</td><td>2 px</td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<h3>Tokens usados</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-27">
+<table>
+<caption id="tabela-27" class="visually-hidden">Tokens do componente por tema</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Referência</th><th scope="col">Modo escuro</th><th scope="col">Neutro</th></tr></thead>
+<tbody><tr><th scope="row"><code>checkbox.color.border</code></th><td><code>color.control.border</code></td><td><span class="doc-swatch" style="background:#e9cdb4"></span>#e9cdb4</td><td><span class="doc-swatch" style="background:#59616c"></span>#59616c</td></tr>
+<tr><th scope="row"><code>checkbox.color.background</code></th><td><code>color.surface.page</code></td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td></tr>
+<tr><th scope="row"><code>checkbox.color.checked</code></th><td><code>color.control.checked</code></td><td><span class="doc-swatch" style="background:#f28c28"></span>#f28c28</td><td><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0</td></tr>
+<tr><th scope="row"><code>checkbox.color.on-checked</code></th><td><code>color.control.on-checked</code></td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td></tr>
+<tr><th scope="row"><code>checkbox.color.label</code></th><td><code>color.text.default</code></td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c</td></tr>
+<tr><th scope="row"><code>checkbox.color.error</code></th><td><code>color.control.error</code></td><td><span class="doc-swatch" style="background:#ff9d8f"></span>#ff9d8f</td><td><span class="doc-swatch" style="background:#b3261e"></span>#b3261e</td></tr>
+<tr><th scope="row"><code>checkbox.color.error-text</code></th><td><code>color.text.error</code></td><td><span class="doc-swatch" style="background:#ff9d8f"></span>#ff9d8f</td><td><span class="doc-swatch" style="background:#b3261e"></span>#b3261e</td></tr>
+<tr><th scope="row"><code>checkbox.shape.size</code></th><td><code>size.24</code></td><td><code>24px</code></td><td><code>24px</code></td></tr>
+<tr><th scope="row"><code>checkbox.shape.border-width</code></th><td><code>border.width.2</code></td><td><code>2px</code></td><td><code>2px</code></td></tr>
+<tr><th scope="row"><code>checkbox.shape.radius</code></th><td><code>radius.sm</code></td><td><code>4px</code></td><td><code>4px</code></td></tr>
+<tr><th scope="row"><code>checkbox.shape.gap</code></th><td><code>space.3</code></td><td><code>12px</code></td><td><code>12px</code></td></tr>
+<tr><th scope="row"><code>checkbox.shape.min-height</code></th><td><code>a11y.target.comfortable</code></td><td><code>48px</code></td><td><code>48px</code></td></tr>
+<tr><th scope="row"><code>checkbox.focus.ring</code></th><td><code>color.focus.ring</code></td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c</td></tr>
+<tr><th scope="row"><code>checkbox.focus.width</code></th><td><code>a11y.focus.width</code></td><td><code>2px</code></td><td><code>2px</code></td></tr>
+<tr><th scope="row"><code>checkbox.focus.offset</code></th><td><code>a11y.focus.offset</code></td><td><code>2px</code></td><td><code>2px</code></td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="resumo">
+<h2 id="resumo">Resumo: obrigatório e boa prática</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-28">
+<table>
+<caption id="tabela-28" class="visually-hidden">Resumo</caption>
+<thead><tr><th scope="col">Requisito</th><th scope="col">Obrigatório / Boa prática</th><th scope="col">WCAG</th></tr></thead>
+<tbody><tr><th scope="row">Input nativo com <code>&lt;label&gt;</code></th><td>Obrigatório</td><td>1.3.1 / 4.1.2</td></tr>
+<tr><th scope="row">Teclado: Espaço e setas</th><td>Obrigatório</td><td>2.1.1</td></tr>
+<tr><th scope="row">Contraste 3:1 da caixa e do estado</th><td>Obrigatório</td><td>1.4.11</td></tr>
+<tr><th scope="row">Sem mudança de contexto ao marcar</th><td>Obrigatório</td><td>3.2.2</td></tr>
+<tr><th scope="row">Erro ligado por aria-describedby</th><td>Obrigatório</td><td>3.3.1</td></tr>
+<tr><th scope="row">Opções em lista vertical</th><td>Boa prática</td><td>—</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="fontes">
+<h2 id="fontes">Fontes</h2>
+<ul><li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/">APG · Checkbox Pattern</a></li><li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/radio/">APG · Radio Group Pattern</a></li><li><a href="https://designsystem.digital.gov/components/checkbox/">USWDS · Checkbox</a></li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

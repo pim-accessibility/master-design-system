@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li class="is-open"><a href="../../componentes/link/index.html" aria-current="page">Link</a><ul><li><a href="../../componentes/link/regras.html">Regras de uso</a></li><li><a href="../../componentes/link/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/link/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Link</a></li>
+
+</ol></nav>
+<h1>Link</h1>
+<p class="doc-lead">Leva a outro sítio: uma página, uma âncora, um ficheiro ou uma app externa. Se executa uma ação, é um botão.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Átomo</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="exemplos">
+<h2 id="exemplos">Exemplos</h2>
+<fieldset class="doc-choice">
+<legend>Tema dos exemplos</legend>
+<label><input type="radio" name="tema" value="neutro" checked> Neutro</label>
+<label><input type="radio" name="tema" value="escuro"> Modo escuro</label>
+</fieldset>
+<div class="doc-example">
+<h3>Dentro de texto</h3>
+<p>Sempre sublinhado: a cor nunca é a única pista (1.4.1).</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/link/em-texto.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/link/em-texto.html" title="Exemplo: Dentro de texto" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Dentro de texto</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Dentro de texto</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Dentro de texto"><code>&lt;p&gt;Leia os &lt;a class=&quot;link&quot; href=&quot;#termos&quot;&gt;termos e condições&lt;/a&gt; antes de continuar.&lt;/p&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Abre numa nova janela</h3>
+<p>O aviso está no texto visível (técnica G201). Abrir novas janelas só quando for mesmo necessário (G200).</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/link/nova-janela.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/link/nova-janela.html" title="Exemplo: Abre numa nova janela" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Abre numa nova janela</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Abre numa nova janela</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Abre numa nova janela"><code>&lt;p&gt;&lt;a class=&quot;link&quot; href=&quot;https://www.w3.org/WAI/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Guia de acessibilidade do W3C (abre numa nova janela)&lt;/a&gt;&lt;/p&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Ficheiro</h3>
+<p>Atributo download, com o tipo e o tamanho no texto.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/link/ficheiro.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/link/ficheiro.html" title="Exemplo: Ficheiro" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Ficheiro</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Ficheiro</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Ficheiro"><code>&lt;p&gt;&lt;a class=&quot;link&quot; href=&quot;#relatorio&quot; download&gt;Descarregar relatório anual (PDF, 4,2 MB)&lt;/a&gt;&lt;/p&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Página atual</h3>
+<p>aria-current=&quot;page&quot; no link da página onde a pessoa está; destaque visual além da cor.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/link/pagina-atual.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/link/pagina-atual.html" title="Exemplo: Página atual" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Página atual</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Página atual</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Página atual"><code>&lt;nav aria-label=&quot;Conta&quot;&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a class=&quot;link&quot; href=&quot;#conta&quot; aria-current=&quot;page&quot;&gt;A minha conta&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;link&quot; href=&quot;#encomendas&quot;&gt;Encomendas&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+</div>
+</details>
+</div>
+<p class="doc-note">Exemplos ilustrativos e sem marca: as cores, a tipografia e os raios vêm dos tokens do tema escolhido.</p>
+</section>
+<section aria-labelledby="escala">
+<h2 id="escala">Escala de texto</h2>
+<ul><li>O link herda o tamanho do texto à volta: com texto a 200 %, cresce e quebra linha sem cortar.</li><li>O sublinhado acompanha o texto (<code>text-underline-offset</code> em em).</li></ul>
+<fieldset class="doc-choice">
+<legend>Tamanho do texto no exemplo</legend>
+<label><input type="radio" name="texto" value="100" checked> 100 %</label>
+<label><input type="radio" name="texto" value="150"> 150 %</label>
+<label><input type="radio" name="texto" value="200"> 200 %</label>
+</fieldset>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/link/em-texto.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/link/em-texto.html" title="Exemplo: Link: escala de texto" data-example-frame data-text-scale></iframe>
+</div>
+</section>
+<section aria-labelledby="variantes">
+<h2 id="variantes">Variantes, estados e tamanho</h2>
+<h3>Variantes</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-79">
+<table>
+<caption id="tabela-79" class="visually-hidden">Variantes: Link</caption>
+<thead><tr><th scope="col">Variante</th><th scope="col">Classe</th><th scope="col">Quando usar</th></tr></thead>
+<tbody><tr><th scope="row">Normal</th><td><code>a.link</code></td><td>Links em texto e listas.</td></tr>
+<tr><th scope="row">Página atual</th><td><code>aria-current="page"</code></td><td>Navegação: o link da página atual.</td></tr></tbody>
+</table>
+</div>
+<h3>Estados</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-80">
+<table>
+<caption id="tabela-80" class="visually-hidden">Estados: Link</caption>
+<thead><tr><th scope="col">Estado</th><th scope="col">Como se obtém</th><th scope="col">Aspeto</th></tr></thead>
+<tbody><tr><th scope="row">Normal</th><td>—</td><td>Cor do link e sublinhado de 1 px.</td></tr>
+<tr><th scope="row">Visitado</th><td><code>:visited</code></td><td>Cor de visitado.</td></tr>
+<tr><th scope="row">Hover</th><td><code>:hover</code></td><td>Sublinhado de 2 px.</td></tr>
+<tr><th scope="row">Foco</th><td><code>:focus-visible</code></td><td>Anel de 2 px com afastamento.</td></tr></tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="codigo">
+<h2 id="codigo">Como usar no código</h2>
+<p>Ligar o CSS dos tokens e do componente. O código completo está no repositório.</p>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: ligar os ficheiros</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: ligar os ficheiros"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/components.css&quot;&gt;
+
+&lt;!-- Tema: por defeito Neutro. Para outro tema: --&gt;
+&lt;html data-theme=&quot;escuro&quot;&gt;</code></pre>
+</div>
+</section>
+<section aria-labelledby="historico">
+<h2 id="historico">Histórico</h2>
+<ul><li>22 dez. 2026 — Ficha migrada da página Doc do Figma. Decisão: aviso de nova janela no texto visível (G201).</li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

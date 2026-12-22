@@ -1,3 +1,5 @@
+import { GRUPOS, testesAutomaticos } from "../../scripts/lib/testes.mjs";
+
 // Ficha do Botão: fonte oficial da documentação (migrada da página Doc do Figma, 22 dez. 2026).
 // O gerador (scripts/build-docs.mjs) junta este conteúdo com os exemplos, os tokens e o relatório de contraste.
 // Texto em HTML simples. Código dentro de <code> já vem escapado aqui.
@@ -12,6 +14,7 @@ export default {
   versao: "0.1.0",
   lead: "Lança uma ação na página atual: submeter, abrir um diálogo, expandir ou alternar. É o componente mais reutilizado: um erro aqui repete-se em todo o produto.",
 
+  medir: ".button",
   exemplos: [
     { id: "principal-e-secundario", titulo: "Principal e secundário", nota: "Uma ação principal por ecrã. Em ecrãs estreitos o grupo empilha e os botões ocupam a largura toda." },
     { id: "destrutivo", titulo: "Destrutivo", nota: "Para ações que apagam ou não se podem desfazer. Abre um diálogo de confirmação (aria-haspopup=\"dialog\")." },
@@ -67,12 +70,12 @@ export default {
     "<strong>Cabeçalhos fixos (2.4.11):</strong> <code>html { scroll-padding-top: var(--altura-cabecalho); }</code> para o botão com foco não ficar tapado.",
   ],
 
-  carga: [
+  tabelasExtra: [{ titulo: "Estado de carga: quando usar cada atributo", cabecalho: ["Atributo", "Onde e quando", "Porquê (W3C)"], linhas: [
     ["<code>aria-disabled=\"true\"</code>", "No próprio botão, enquanto a ação corre.", "Mantém o botão focável e anuncia «indisponível»; o script impede o segundo envio. Com <code>disabled</code>, o foco perdia-se."],
     ["<code>role=\"status\"</code> (região)", "Sempre: uma região fora do botão com «A pagar…» e, no fim, o resultado.", "Anuncia o estado sem mover o foco (4.1.3 Mensagens de estado)."],
     ["<code>aria-busy=\"true\"</code>", "Só na zona da página que o botão atualiza, e só enquanto muda. Voltar a <code>\"false\"</code> no fim.", "Indica conteúdo a ser modificado. Não serve para anunciar a carga do botão: o suporte dos leitores é irregular."],
     ["<code>aria-busy</code> no botão", "Não usar.", "Não dá informação útil sobre o botão; o anúncio vem da região <code>role=\"status\"</code>."],
-  ],
+  ] }],
 
   interacao: [
     ["Tab / Shift + Tab", "Chega ao botão pela ordem do código."],
@@ -117,30 +120,18 @@ export default {
     "<strong>Cores forçadas (Windows):</strong> o contorno passa a visível e o foco usa a cor do sistema.",
   ],
 
-  escala: [
+  escala: { exemplo: "escala-de-texto", texto: [
     "O tamanho do texto do botão está em <code>rem</code>: segue o tamanho de letra que a pessoa escolheu no navegador ou no sistema.",
     "A altura é mínima (48 px), não fixa: com texto maior o botão cresce e o texto quebra em várias linhas em vez de ser cortado.",
     "O ícone mede <code>1.25em</code>: cresce com o texto.",
     "Isto é diferente do zoom do navegador, que aumenta tudo (texto, espaçamentos e alvos). Os dois têm de funcionar: 1.4.4 (texto a 200 %) e 1.4.10 (reflow a 320 px, o mesmo que zoom a 400 %).",
-  ],
+  ] },
 
-  testesGrupos: [
-    { id: "gerais", titulo: "Testes gerais", como: "Corridos automaticamente em cada build: o validador mede os tokens e o axe-core analisa as páginas dos exemplos em todos os temas." },
-    { id: "escala", titulo: "Testes de ampliação e escala de texto", como: "Automático: reflow a 320 px, texto a 200 % e espaçamento do texto. Manual: zoom do navegador a 200 % e 400 % (Ctrl ou Cmd e +) e tamanho de letra do sistema no máximo." },
-    { id: "teclado", titulo: "Testes de teclado", como: "Sem rato: Tab e Shift + Tab para navegar, Enter e Espaço para ativar. Confirmar a ordem, o foco visível e que nada fica tapado." },
-    { id: "leitor", titulo: "Testes com leitor de ecrã", como: "NVDA com Firefox ou Chrome (Windows) e VoiceOver com Safari (macOS e iOS). Navegar até ao botão com Tab e com o cursor de leitura; ativar e ouvir o que é anunciado." },
-  ],
+  testesGrupos: GRUPOS,
 
   testes: [
-    { grupo: "gerais", nome: "Contraste do texto", descricao: "O texto tem pelo menos 4,5:1 com o fundo em todas as variantes, estados e temas.", nivel: "AA", sc: "1.4.3", estado: "auto" },
-    { grupo: "gerais", nome: "Contraste do contorno e do foco", descricao: "O contorno do secundário e o anel de foco têm pelo menos 3:1 com o fundo da página.", nivel: "AA", sc: "1.4.11", estado: "auto" },
-    { grupo: "gerais", nome: "Tamanho do alvo", descricao: "O alvo nunca fica abaixo de 24 × 24 px em nenhum tema (o DS usa 48 px).", nivel: "AA", sc: "2.5.8", estado: "auto" },
-    { grupo: "gerais", nome: "Sem erros axe-core", descricao: "Nenhuma violação das regras WCAG 2.2 A e AA do axe-core nos exemplos, em todos os temas.", nivel: "A/AA", sc: "4.1.2", estado: "auto" },
+    ...testesAutomaticos({ contraste: "O texto tem pelo menos 4,5:1 com o fundo em todas as variantes, estados e temas; o contorno do secundário tem pelo menos 3:1.", alvo: true }),
     { grupo: "gerais", nome: "Estado não depende só da cor", descricao: "O estado premido mostra um visto; o desativado e a carga têm outra pista além da cor.", nivel: "A", sc: "1.4.1", estado: "manual" },
-    { grupo: "escala", nome: "Reflow a 320 px", descricao: "Sem deslocamento horizontal; os botões em grupo empilham.", nivel: "AA", sc: "1.4.10", estado: "auto" },
-    { grupo: "escala", nome: "Texto a 200 %", descricao: "Com o texto a 200 %, o texto dos botões não é cortado.", nivel: "AA", sc: "1.4.4", estado: "auto" },
-    { grupo: "escala", nome: "Espaçamento do texto", descricao: "Com mais entrelinha e espaçamento entre letras e palavras, nada se perde.", nivel: "AA", sc: "1.4.12", estado: "auto" },
-    { grupo: "escala", nome: "Zoom do navegador a 400 %", descricao: "Com zoom a 400 %, todos os botões continuam visíveis e utilizáveis.", nivel: "AA", sc: "1.4.10", estado: "manual" },
     { grupo: "teclado", nome: "Ordem do foco", descricao: "O botão recebe o foco pela ordem do código.", nivel: "A", sc: "2.4.3", estado: "manual" },
     { grupo: "teclado", nome: "Ativar com o teclado", descricao: "Enter e Espaço ativam o botão.", nivel: "A", sc: "2.1.1", estado: "manual" },
     { grupo: "teclado", nome: "Foco visível", descricao: "O anel de foco aparece ao navegar com o teclado, em todos os temas.", nivel: "AA", sc: "2.4.7", estado: "manual" },

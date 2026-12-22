@@ -30,3 +30,13 @@ for (const theme of [defaultTheme, ...themes.filter((t) => t.id !== defaultTheme
 mkdirSync(join(ROOT, "dist"), { recursive: true });
 writeFileSync(join(ROOT, "dist", "tokens.css"), css);
 console.log(`✓ dist/tokens.css: ${themes.length} temas (${themes.map((t) => t.name).join(", ")}); por defeito: ${defaultTheme.name}.`);
+
+// CSS de todos os componentes num só ficheiro (utilitários primeiro), para as páginas de exemplo e para projetos.
+import { readdirSync, readFileSync, existsSync } from "node:fs";
+const parts = [join(ROOT, "css", "utilities.css")];
+for (const c of readdirSync(join(ROOT, "components")).sort()) {
+  const f = join(ROOT, "components", c, `${c}.css`);
+  if (existsSync(f)) parts.push(f);
+}
+writeFileSync(join(ROOT, "dist", "components.css"), `/* Gerado por scripts/build-tokens.mjs — não editar à mão. Fonte: css/utilities.css e components/<nome>/<nome>.css. */\n\n` + parts.map((f) => readFileSync(f, "utf8")).join("\n"));
+console.log(`✓ dist/components.css: ${parts.length - 1} componentes.`);

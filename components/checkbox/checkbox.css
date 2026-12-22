@@ -1,0 +1,71 @@
+/* Caixa de verificação e Radio — input nativo, desenhado por cima com appearance: none.
+   O input continua a ser o elemento real (foco, estado, teclado). */
+.checkbox, .radio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 var(--ds-checkbox-shape-gap);
+  min-height: var(--ds-checkbox-shape-min-height);
+  padding-block: 0.75rem;
+  box-sizing: border-box;
+  color: var(--ds-checkbox-color-label);
+}
+.checkbox input, .radio input {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: var(--ds-checkbox-shape-size);
+  height: var(--ds-checkbox-shape-size);
+  margin: 0;
+  border: var(--ds-checkbox-shape-border-width) solid var(--ds-checkbox-color-border);
+  border-radius: var(--ds-checkbox-shape-radius);
+  background: var(--ds-checkbox-color-background);
+  cursor: pointer;
+}
+.radio input { border-radius: 50%; }
+.checkbox label, .radio label { flex: 1 1 0; min-width: 0; cursor: pointer; line-height: 1.5rem; }
+
+/* Marcada: fundo cheio + visto (forma, não só cor) */
+.checkbox input:checked, .checkbox input:indeterminate { background: var(--ds-checkbox-color-checked); border-color: var(--ds-checkbox-color-checked); }
+.checkbox input:checked::before {
+  content: "";
+  width: 0.375rem; height: 0.75rem;
+  border: solid var(--ds-checkbox-color-on-checked);
+  border-width: 0 0.1875rem 0.1875rem 0;
+  transform: translateY(-0.0625rem) rotate(45deg);
+}
+.checkbox input:indeterminate::before {
+  content: ""; width: 0.75rem; height: 0.1875rem; background: var(--ds-checkbox-color-on-checked);
+}
+.radio input:checked { border-color: var(--ds-checkbox-color-checked); }
+.radio input:checked::before {
+  content: ""; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--ds-checkbox-color-checked);
+}
+
+.checkbox input:focus-visible, .radio input:focus-visible {
+  outline: var(--ds-checkbox-focus-width) solid var(--ds-checkbox-focus-ring);
+  outline-offset: var(--ds-checkbox-focus-offset);
+}
+.checkbox input:disabled, .radio input:disabled { cursor: not-allowed; opacity: 0.6; }
+.checkbox input:disabled + label, .radio input:disabled + label { cursor: not-allowed; opacity: 0.75; }
+
+/* Erro: borda e texto do erro; a mensagem diz o problema (3.3.1) */
+.checkbox--error input, .radio--error input { border-color: var(--ds-checkbox-color-error); }
+.error-message {
+  flex-basis: 100%;
+  margin: 0.5rem 0 0;
+  padding-left: calc(var(--ds-checkbox-shape-size) + var(--ds-checkbox-shape-gap));
+  color: var(--ds-checkbox-color-error-text);
+  font-weight: 700;
+}
+
+/* Cores forçadas: o estado desenhado continua visível */
+@media (forced-colors: active) {
+  .checkbox input, .radio input { border-color: CanvasText; }
+  .checkbox input:checked, .checkbox input:indeterminate { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
+  .checkbox input:checked::before { border-color: HighlightText; }
+  .checkbox input:indeterminate::before { background: HighlightText; }
+  .radio input:checked::before { forced-color-adjust: none; background: CanvasText; }
+  .checkbox input:focus-visible, .radio input:focus-visible { outline-color: Highlight; }
+}

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox e Radio · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li class="is-open"><a href="../../componentes/checkbox-e-radio/index.html" aria-current="page">Checkbox e Radio</a><ul><li><a href="../../componentes/checkbox-e-radio/regras.html">Regras de uso</a></li><li><a href="../../componentes/checkbox-e-radio/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/checkbox-e-radio/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Checkbox e Radio</a></li>
+
+</ol></nav>
+<h1>Checkbox e Radio</h1>
+<p class="doc-lead">Caixa de verificação para escolher várias opções ou um sim/não; radio para escolher uma opção de um grupo.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Átomo</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="exemplos">
+<h2 id="exemplos">Exemplos</h2>
+<fieldset class="doc-choice">
+<legend>Tema dos exemplos</legend>
+<label><input type="radio" name="tema" value="neutro" checked> Neutro</label>
+<label><input type="radio" name="tema" value="escuro"> Modo escuro</label>
+</fieldset>
+<div class="doc-example">
+<h3>Caixa de verificação</h3>
+<p>Input nativo com &lt;label&gt;: o texto é o nome e a área de clique.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/checkbox-e-radio/caixa.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/checkbox-e-radio/caixa.html" title="Exemplo: Caixa de verificação" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Caixa de verificação</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Caixa de verificação</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Caixa de verificação"><code>&lt;div class=&quot;checkbox&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; id=&quot;novidades&quot; name=&quot;novidades&quot;&gt;
+  &lt;label for=&quot;novidades&quot;&gt;Quero receber novidades por email&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Radio num grupo</h3>
+<p>Dentro de &lt;fieldset&gt; com &lt;legend&gt;. Setas mudam a opção.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/checkbox-e-radio/radio.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/checkbox-e-radio/radio.html" title="Exemplo: Radio num grupo" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Radio num grupo</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Radio num grupo</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Radio num grupo"><code>&lt;fieldset&gt;
+  &lt;legend&gt;Como quer receber a encomenda?&lt;/legend&gt;
+  &lt;div class=&quot;radio&quot;&gt;
+    &lt;input type=&quot;radio&quot; id=&quot;entrega-casa&quot; name=&quot;entrega&quot; value=&quot;casa&quot; checked&gt;
+    &lt;label for=&quot;entrega-casa&quot;&gt;Entrega em casa&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;radio&quot;&gt;
+    &lt;input type=&quot;radio&quot; id=&quot;entrega-loja&quot; name=&quot;entrega&quot; value=&quot;loja&quot;&gt;
+    &lt;label for=&quot;entrega-loja&quot;&gt;Levantar na loja&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;radio&quot;&gt;
+    &lt;input type=&quot;radio&quot; id=&quot;entrega-ponto&quot; name=&quot;entrega&quot; value=&quot;ponto&quot;&gt;
+    &lt;label for=&quot;entrega-ponto&quot;&gt;Ponto de recolha&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Com erro</h3>
+<p>O erro diz o problema em texto e está ligado por aria-describedby.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/checkbox-e-radio/erro.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/checkbox-e-radio/erro.html" title="Exemplo: Com erro" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Com erro</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Com erro</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Com erro"><code>&lt;div class=&quot;checkbox checkbox--error&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; id=&quot;termos&quot; name=&quot;termos&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;termos-erro&quot;&gt;
+  &lt;label for=&quot;termos&quot;&gt;Aceito os termos e condições&lt;/label&gt;
+  &lt;p id=&quot;termos-erro&quot; class=&quot;error-message&quot;&gt;Erro: tem de aceitar os termos para continuar.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Estado misto</h3>
+<p>«Selecionar todas» quando só algumas estão marcadas: input.indeterminate = true por script.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/checkbox-e-radio/misto.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/checkbox-e-radio/misto.html" title="Exemplo: Estado misto" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Estado misto</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Estado misto</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Estado misto"><code>&lt;div class=&quot;checkbox&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; id=&quot;todas&quot; data-indeterminate&gt;
+  &lt;label for=&quot;todas&quot;&gt;Selecionar todas as contas&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</details>
+</div>
+<p class="doc-note">Exemplos ilustrativos e sem marca: as cores, a tipografia e os raios vêm dos tokens do tema escolhido.</p>
+</section>
+<section aria-labelledby="escala">
+<h2 id="escala">Escala de texto</h2>
+<ul><li>A caixa tem 24 px e a etiqueta em rem: com texto a 200 %, a etiqueta quebra linha ao lado da caixa, sem cortar.</li></ul>
+<fieldset class="doc-choice">
+<legend>Tamanho do texto no exemplo</legend>
+<label><input type="radio" name="texto" value="100" checked> 100 %</label>
+<label><input type="radio" name="texto" value="150"> 150 %</label>
+<label><input type="radio" name="texto" value="200"> 200 %</label>
+</fieldset>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/checkbox-e-radio/radio.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/checkbox-e-radio/radio.html" title="Exemplo: Checkbox e Radio: escala de texto" data-example-frame data-text-scale></iframe>
+</div>
+</section>
+<section aria-labelledby="variantes">
+<h2 id="variantes">Variantes, estados e tamanho</h2>
+<h3>Variantes</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-18">
+<table>
+<caption id="tabela-18" class="visually-hidden">Variantes: Checkbox e Radio</caption>
+<thead><tr><th scope="col">Variante</th><th scope="col">Classe</th><th scope="col">Quando usar</th></tr></thead>
+<tbody><tr><th scope="row">Caixa de verificação</th><td><code>.checkbox</code></td><td>Várias escolhas ou sim/não.</td></tr>
+<tr><th scope="row">Radio</th><td><code>.radio</code></td><td>Uma escolha num grupo.</td></tr>
+<tr><th scope="row">Com erro</th><td><code>.checkbox--error</code> / <code>.radio--error</code></td><td>Validação falhou.</td></tr></tbody>
+</table>
+</div>
+<h3>Estados</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-19">
+<table>
+<caption id="tabela-19" class="visually-hidden">Estados: Checkbox e Radio</caption>
+<thead><tr><th scope="col">Estado</th><th scope="col">Como se obtém</th><th scope="col">Aspeto</th></tr></thead>
+<tbody><tr><th scope="row">Não marcada</th><td>—</td><td>Borda de 2 px.</td></tr>
+<tr><th scope="row">Marcada</th><td><code>:checked</code></td><td>Caixa: fundo cheio e visto. Radio: ponto.</td></tr>
+<tr><th scope="row">Mista</th><td><code>:indeterminate</code></td><td>Traço horizontal.</td></tr>
+<tr><th scope="row">Foco</th><td><code>:focus-visible</code></td><td>Anel de 2 px.</td></tr>
+<tr><th scope="row">Erro</th><td><code>aria-invalid="true"</code></td><td>Borda de erro e mensagem.</td></tr>
+<tr><th scope="row">Indisponível</th><td><code>disabled</code></td><td>Opacidade reduzida.</td></tr></tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="codigo">
+<h2 id="codigo">Como usar no código</h2>
+<p>Ligar o CSS dos tokens e do componente. O código completo está no repositório.</p>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: ligar os ficheiros</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: ligar os ficheiros"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/components.css&quot;&gt;
+
+&lt;!-- Tema: por defeito Neutro. Para outro tema: --&gt;
+&lt;html data-theme=&quot;escuro&quot;&gt;</code></pre>
+</div>
+</section>
+<section aria-labelledby="historico">
+<h2 id="historico">Histórico</h2>
+<ul><li>22 dez. 2026 — Ficha migrada da página Doc do Figma.</li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{
+  "$description": "Tokens da Insígnia.",
+  "badge": {
+    "color": {
+      "neutral": {
+        "$type": "color",
+        "background": {
+          "$value": "{color.status.neutral.background}"
+        },
+        "text": {
+          "$value": "{color.status.neutral.text}"
+        }
+      },
+      "success": {
+        "$type": "color",
+        "background": {
+          "$value": "{color.status.success.background}"
+        },
+        "text": {
+          "$value": "{color.status.success.text}"
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "background": {
+          "$value": "{color.status.warning.background}"
+        },
+        "text": {
+          "$value": "{color.status.warning.text}"
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "background": {
+          "$value": "{color.status.danger.background}"
+        },
+        "text": {
+          "$value": "{color.status.danger.text}"
+        }
+      },
+      "info": {
+        "$type": "color",
+        "background": {
+          "$value": "{color.status.info.background}"
+        },
+        "text": {
+          "$value": "{color.status.info.text}"
+        }
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "radius": {
+        "$value": "{radius.sm}"
+      },
+      "padding-inline": {
+        "$value": "{space.2}"
+      },
+      "border-width": {
+        "$value": "{border.width.1}"
+      }
+    },
+    "text": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.100}"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.semibold}"
+      }
+    }
+  }
+}

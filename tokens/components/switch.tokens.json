@@ -1,0 +1,55 @@
+{
+  "$description": "Tokens do Interruptor.",
+  "switch": {
+    "color": {
+      "$type": "color",
+      "track-off": {
+        "$value": "{color.control.track-off}"
+      },
+      "track-on": {
+        "$value": "{color.control.checked}"
+      },
+      "thumb": {
+        "$value": "{color.control.thumb}"
+      },
+      "label": {
+        "$value": "{color.text.default}"
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "width": {
+        "$value": "{size.48}"
+      },
+      "height": {
+        "$value": "{size.24}"
+      },
+      "gap": {
+        "$value": "{space.3}"
+      },
+      "min-height": {
+        "$value": "{a11y.target.comfortable}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.focus.ring}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.offset}"
+      }
+    },
+    "motion": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{duration.fast}"
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "$description": "Pares de contraste da Insígnia.",
+  "floors": [
+    {
+      "token": "badge.text.size",
+      "atLeast": "a11y.text.min-size",
+      "sc": "1.4.4"
+    }
+  ],
+  "pairs": [
+    {
+      "fg": "badge.color.neutral.text",
+      "bg": "badge.color.neutral.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto / fundo da insígnia",
+      "estado": "Neutra",
+      "obrigatorio": true
+    },
+    {
+      "fg": "badge.color.success.text",
+      "bg": "badge.color.success.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto / fundo da insígnia",
+      "estado": "Sucesso",
+      "obrigatorio": true
+    },
+    {
+      "fg": "badge.color.warning.text",
+      "bg": "badge.color.warning.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto / fundo da insígnia",
+      "estado": "Aviso",
+      "obrigatorio": true
+    },
+    {
+      "fg": "badge.color.danger.text",
+      "bg": "badge.color.danger.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto / fundo da insígnia",
+      "estado": "Perigo",
+      "obrigatorio": true
+    },
+    {
+      "fg": "badge.color.info.text",
+      "bg": "badge.color.info.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto / fundo da insígnia",
+      "estado": "Informação",
+      "obrigatorio": true
+    }
+  ]
+}

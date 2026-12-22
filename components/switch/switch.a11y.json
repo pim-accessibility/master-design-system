@@ -1,0 +1,71 @@
+{
+  "$description": "Pares de contraste do Interruptor.",
+  "floors": [
+    {
+      "token": "switch.shape.height",
+      "atLeast": "a11y.target.minimum",
+      "sc": "2.5.8"
+    },
+    {
+      "token": "switch.focus.width",
+      "atLeast": "a11y.focus.width",
+      "sc": "2.4.7"
+    }
+  ],
+  "pairs": [
+    {
+      "fg": "switch.color.track-off",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Pista / fundo da página",
+      "estado": "Desligado",
+      "obrigatorio": true
+    },
+    {
+      "fg": "switch.color.track-on",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Pista / fundo da página",
+      "estado": "Ligado",
+      "obrigatorio": true
+    },
+    {
+      "fg": "switch.color.thumb",
+      "bg": "switch.color.track-off",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Círculo / pista",
+      "estado": "Desligado",
+      "obrigatorio": true
+    },
+    {
+      "fg": "switch.color.thumb",
+      "bg": "switch.color.track-on",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Círculo / pista",
+      "estado": "Ligado",
+      "obrigatorio": true
+    },
+    {
+      "fg": "switch.color.label",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto da etiqueta / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "switch.focus.ring",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11 · 2.4.7",
+      "par": "Anel de foco / fundo da página",
+      "estado": "Foco",
+      "obrigatorio": true
+    }
+  ]
+}

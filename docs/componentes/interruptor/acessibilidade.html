@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interruptor: acessibilidade · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li class="is-open"><a href="../../componentes/interruptor/index.html">Interruptor</a><ul><li><a href="../../componentes/interruptor/regras.html">Regras de uso</a></li><li><a href="../../componentes/interruptor/acessibilidade.html" aria-current="page">Acessibilidade</a></li><li><a href="../../componentes/interruptor/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html">Interruptor</a></li>
+<li><a href="acessibilidade.html" aria-current="page">Acessibilidade</a></li>
+</ol></nav>
+<h1>Interruptor<span class="doc-h1-sub">Acessibilidade</span></h1>
+<p class="doc-lead">Liga ou desliga uma definição com efeito imediato, sem botão «Guardar».</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Átomo</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="semantica">
+<h2 id="semantica">Semântica</h2>
+<ul><li><strong>Input nativo:</strong> <code>&lt;input type="checkbox" role="switch"&gt;</code>; o estado vem de checked, sem aria-checked.</li><li><strong>Etiqueta:</strong> <code>&lt;label for&gt;</code> antes do input, para a ordem de leitura seguir a visual.</li><li><strong>Alternativa:</strong> <code>&lt;button role="switch" aria-checked&gt;</code> só se não for possível usar o input (exige gerir o teclado).</li><li><strong>Movimento reduzido:</strong> o círculo muda de lado sem deslizar.</li></ul>
+</section>
+
+<section aria-labelledby="teclado">
+<h2 id="teclado">Teclado</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-70">
+<table>
+<caption id="tabela-70" class="visually-hidden">Teclado</caption>
+<thead><tr><th scope="col">Tecla</th><th scope="col">O que acontece</th></tr></thead>
+<tbody><tr><th scope="row">Tab</th><td>Chega ao interruptor.</td></tr>
+<tr><th scope="row">Espaço</th><td>Alterna. Com <code>&lt;button role="switch"&gt;</code>, Enter também alterna.</td></tr>
+<tr><th scope="row">Clique na etiqueta</th><td>Alterna.</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="anuncio">
+<h2 id="anuncio">Anúncio no leitor de ecrã</h2>
+<p>As formulações variam por leitor e versão: confirmar com gravações.</p>
+<ul><li>«Notificações por email, interruptor, ligado».</li></ul>
+</section>
+<section aria-labelledby="wcag">
+<h2 id="wcag">Critérios WCAG 2.2</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-71">
+<table>
+<caption id="tabela-71" class="visually-hidden">Critérios WCAG 2.2 que se aplicam</caption>
+<thead><tr><th scope="col">Critério</th><th scope="col">Nível</th><th scope="col">O que exige neste componente</th><th scope="col">Como verificar</th></tr></thead>
+<tbody><tr><th scope="row">1.4.1 Utilização da cor</th><td>A</td><td>Estado distinguível sem cor (posição do círculo e visto).</td><td>Escala de cinzentos.</td></tr>
+<tr><th scope="row">1.4.11 Contraste não textual</th><td>AA</td><td>Pista e círculo ≥ 3:1 nos dois estados; foco ≥ 3:1.</td><td>Automático no CI.</td></tr>
+<tr><th scope="row">2.1.1 Teclado</th><td>A</td><td>Espaço alterna.</td><td>Só teclado.</td></tr>
+<tr><th scope="row">2.4.7 Foco visível</th><td>AA</td><td>Anel à volta da pista.</td><td>Tab.</td></tr>
+<tr><th scope="row">2.5.8 Tamanho do alvo (mínimo)</th><td>AA</td><td>Alvo ≥ 24 × 24 px.</td><td>Automático no CI (pisos).</td></tr>
+<tr><th scope="row">4.1.2 Nome, função, valor</th><td>A</td><td>Função «interruptor» e estado ligado/desligado.</td><td>Leitor anuncia.</td></tr>
+<tr><th scope="row">4.1.3 Mensagens de estado</th><td>AA</td><td>Se muda outro dado, anunciar em aria-live="polite".</td><td>Alternar e ouvir.</td></tr>
+<tr><th scope="row">2.3.3 Animação de interações</th><td>AAA</td><td>Recomendado: sem animação com movimento reduzido. Cumprido.</td><td>Ativar movimento reduzido.</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="cor">
+<h2 id="cor">Contraste e pisos (medidos automaticamente)</h2>
+<p>Medido em cada build a partir dos tokens, em todos os temas. O rácio é truncado, nunca arredondado para cima: 4,49:1 não passa. Se um par obrigatório falhar, o build falha e o tema não é publicado. O texto de um botão desativado está isento do 1.4.3, mas o DS mantém-no legível.</p>
+<h4>Modo escuro</h4>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-66">
+<table>
+<caption id="tabela-66" class="visually-hidden">Contraste medido · Modo escuro</caption>
+<thead><tr><th scope="col">Par a medir</th><th scope="col">Critério</th><th scope="col">Mínimo</th><th scope="col">Cores</th><th scope="col">Rácio</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Pista / fundo da página<br><span class="doc-muted">Desligado</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#e9cdb4"></span>#e9cdb4<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>11,97:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Pista / fundo da página<br><span class="doc-muted">Ligado</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#f28c28"></span>#f28c28<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>7,39:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Círculo / pista<br><span class="doc-muted">Desligado</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410<br><span class="doc-swatch" style="background:#e9cdb4"></span>#e9cdb4</td><td><strong>11,97:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Círculo / pista<br><span class="doc-muted">Ligado</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410<br><span class="doc-swatch" style="background:#f28c28"></span>#f28c28</td><td><strong>7,39:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto da etiqueta / fundo<br><span class="doc-muted">Normal</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>16,75:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Anel de foco / fundo da página<br><span class="doc-muted">Foco</span></th><td>1.4.11 · 2.4.7</td><td>3:1</td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>16,75:1</strong></td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-67">
+<table>
+<caption id="tabela-67" class="visually-hidden">Pisos de acessibilidade · Modo escuro</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Critério</th><th scope="col">Piso</th><th scope="col">Valor</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row"><code>switch.shape.height</code></th><td>2.5.8</td><td><code>a11y.target.minimum</code> = 24 px</td><td>24 px</td><td>✓ Passa</td></tr>
+<tr><th scope="row"><code>switch.focus.width</code></th><td>2.4.7</td><td><code>a11y.focus.width</code> = 2 px</td><td>2 px</td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<h4>Neutro</h4>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-68">
+<table>
+<caption id="tabela-68" class="visually-hidden">Contraste medido · Neutro</caption>
+<thead><tr><th scope="col">Par a medir</th><th scope="col">Critério</th><th scope="col">Mínimo</th><th scope="col">Cores</th><th scope="col">Rácio</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Pista / fundo da página<br><span class="doc-muted">Desligado</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#59616c"></span>#59616c<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>6,26:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Pista / fundo da página<br><span class="doc-muted">Ligado</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>8,48:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Círculo / pista<br><span class="doc-muted">Desligado</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff<br><span class="doc-swatch" style="background:#59616c"></span>#59616c</td><td><strong>6,26:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Círculo / pista<br><span class="doc-muted">Ligado</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff<br><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0</td><td><strong>8,48:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto da etiqueta / fundo<br><span class="doc-muted">Normal</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>17,80:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Anel de foco / fundo da página<br><span class="doc-muted">Foco</span></th><td>1.4.11 · 2.4.7</td><td>3:1</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>17,80:1</strong></td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-69">
+<table>
+<caption id="tabela-69" class="visually-hidden">Pisos de acessibilidade · Neutro</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Critério</th><th scope="col">Piso</th><th scope="col">Valor</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row"><code>switch.shape.height</code></th><td>2.5.8</td><td><code>a11y.target.minimum</code> = 24 px</td><td>24 px</td><td>✓ Passa</td></tr>
+<tr><th scope="row"><code>switch.focus.width</code></th><td>2.4.7</td><td><code>a11y.focus.width</code> = 2 px</td><td>2 px</td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<h3>Tokens usados</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-72">
+<table>
+<caption id="tabela-72" class="visually-hidden">Tokens do componente por tema</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Referência</th><th scope="col">Modo escuro</th><th scope="col">Neutro</th></tr></thead>
+<tbody><tr><th scope="row"><code>switch.color.track-off</code></th><td><code>color.control.track-off</code></td><td><span class="doc-swatch" style="background:#e9cdb4"></span>#e9cdb4</td><td><span class="doc-swatch" style="background:#59616c"></span>#59616c</td></tr>
+<tr><th scope="row"><code>switch.color.track-on</code></th><td><code>color.control.checked</code></td><td><span class="doc-swatch" style="background:#f28c28"></span>#f28c28</td><td><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0</td></tr>
+<tr><th scope="row"><code>switch.color.thumb</code></th><td><code>color.control.thumb</code></td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td></tr>
+<tr><th scope="row"><code>switch.color.label</code></th><td><code>color.text.default</code></td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c</td></tr>
+<tr><th scope="row"><code>switch.shape.width</code></th><td><code>size.48</code></td><td><code>48px</code></td><td><code>48px</code></td></tr>
+<tr><th scope="row"><code>switch.shape.height</code></th><td><code>size.24</code></td><td><code>24px</code></td><td><code>24px</code></td></tr>
+<tr><th scope="row"><code>switch.shape.gap</code></th><td><code>space.3</code></td><td><code>12px</code></td><td><code>12px</code></td></tr>
+<tr><th scope="row"><code>switch.shape.min-height</code></th><td><code>a11y.target.comfortable</code></td><td><code>48px</code></td><td><code>48px</code></td></tr>
+<tr><th scope="row"><code>switch.focus.ring</code></th><td><code>color.focus.ring</code></td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c</td></tr>
+<tr><th scope="row"><code>switch.focus.width</code></th><td><code>a11y.focus.width</code></td><td><code>2px</code></td><td><code>2px</code></td></tr>
+<tr><th scope="row"><code>switch.focus.offset</code></th><td><code>a11y.focus.offset</code></td><td><code>2px</code></td><td><code>2px</code></td></tr>
+<tr><th scope="row"><code>switch.motion.duration</code></th><td><code>duration.fast</code></td><td><code>150ms</code></td><td><code>150ms</code></td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="resumo">
+<h2 id="resumo">Resumo: obrigatório e boa prática</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-73">
+<table>
+<caption id="tabela-73" class="visually-hidden">Resumo</caption>
+<thead><tr><th scope="col">Requisito</th><th scope="col">Obrigatório / Boa prática</th><th scope="col">WCAG</th></tr></thead>
+<tbody><tr><th scope="row">Input nativo com role="switch" e etiqueta</th><td>Obrigatório</td><td>4.1.2</td></tr>
+<tr><th scope="row">Teclado: Espaço</th><td>Obrigatório</td><td>2.1.1</td></tr>
+<tr><th scope="row">Estado não só por cor</th><td>Obrigatório</td><td>1.4.1</td></tr>
+<tr><th scope="row">Contraste 3:1</th><td>Obrigatório</td><td>1.4.11</td></tr>
+<tr><th scope="row">Sem animação com movimento reduzido</th><td>Boa prática</td><td>2.3.3 (AAA)</td></tr>
+<tr><th scope="row">Texto diz o que ativa</th><td>Boa prática</td><td>—</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="fontes">
+<h2 id="fontes">Fontes</h2>
+<ul><li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/switch/">APG · Switch Pattern</a></li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

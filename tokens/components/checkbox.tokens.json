@@ -1,0 +1,61 @@
+{
+  "$description": "Tokens da Caixa de verificação e do Radio.",
+  "checkbox": {
+    "color": {
+      "$type": "color",
+      "border": {
+        "$value": "{color.control.border}"
+      },
+      "background": {
+        "$value": "{color.surface.page}"
+      },
+      "checked": {
+        "$value": "{color.control.checked}"
+      },
+      "on-checked": {
+        "$value": "{color.control.on-checked}"
+      },
+      "label": {
+        "$value": "{color.text.default}"
+      },
+      "error": {
+        "$value": "{color.control.error}"
+      },
+      "error-text": {
+        "$value": "{color.text.error}"
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "size": {
+        "$value": "{size.24}"
+      },
+      "border-width": {
+        "$value": "{border.width.2}"
+      },
+      "radius": {
+        "$value": "{radius.sm}"
+      },
+      "gap": {
+        "$value": "{space.3}"
+      },
+      "min-height": {
+        "$value": "{a11y.target.comfortable}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.focus.ring}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.offset}"
+      }
+    }
+  }
+}

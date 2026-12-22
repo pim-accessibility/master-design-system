@@ -26,6 +26,9 @@
       },
       "on-action": {
         "$value": "{color.brown.900}"
+      },
+      "error": {
+        "$value": "{color.coral.300}"
       }
     },
     "action": {
@@ -72,6 +75,87 @@
     "focus": {
       "ring": {
         "$value": "{color.brown.50}"
+      }
+    },
+    "link": {
+      "default": {
+        "$value": "{color.orange.300}"
+      },
+      "visited": {
+        "$value": "{color.lilac.300}"
+      },
+      "hover": {
+        "$value": "{color.brown.50}"
+      }
+    },
+    "control": {
+      "border": {
+        "$value": "{color.brown.200}"
+      },
+      "checked": {
+        "$value": "{color.orange.400}"
+      },
+      "on-checked": {
+        "$value": "{color.brown.900}"
+      },
+      "track-off": {
+        "$value": "{color.brown.200}"
+      },
+      "thumb": {
+        "$value": "{color.brown.900}"
+      },
+      "error": {
+        "$value": "{color.coral.300}"
+      }
+    },
+    "status": {
+      "neutral": {
+        "background": {
+          "$value": "{color.brown.800}"
+        },
+        "text": {
+          "$value": "{color.brown.50}"
+        }
+      },
+      "success": {
+        "background": {
+          "$value": "{color.green.900}"
+        },
+        "text": {
+          "$value": "{color.green.50}"
+        }
+      },
+      "warning": {
+        "background": {
+          "$value": "{color.amber.800}"
+        },
+        "text": {
+          "$value": "{color.amber.50}"
+        }
+      },
+      "danger": {
+        "background": {
+          "$value": "{color.red.950}"
+        },
+        "text": {
+          "$value": "{color.red.50}"
+        }
+      },
+      "info": {
+        "background": {
+          "$value": "{color.blue.950}"
+        },
+        "text": {
+          "$value": "{color.blue.50}"
+        }
+      }
+    },
+    "inverse": {
+      "background": {
+        "$value": "{color.brown.50}"
+      },
+      "text": {
+        "$value": "{color.brown.900}"
       }
     }
   },

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interruptor: regras de uso · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li class="is-open"><a href="../../componentes/interruptor/index.html">Interruptor</a><ul><li><a href="../../componentes/interruptor/regras.html" aria-current="page">Regras de uso</a></li><li><a href="../../componentes/interruptor/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/interruptor/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html">Interruptor</a></li>
+<li><a href="regras.html" aria-current="page">Regras de uso</a></li>
+</ol></nav>
+<h1>Interruptor<span class="doc-h1-sub">Regras de uso</span></h1>
+<p class="doc-lead">Liga ou desliga uma definição com efeito imediato, sem botão «Guardar».</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Átomo</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="quando">
+<h2 id="quando">Quando usar</h2>
+<ul><li><strong>Quando usar:</strong> definições que têm efeito logo, sem «Guardar» («Notificações», «Modo escuro»).</li><li><strong>Quando usar outra coisa:</strong> se a escolha só conta ao enviar um formulário, use uma caixa de verificação («Checkbox e Radio»).</li><li><strong>Texto:</strong> diz o que ativa, não o estado («Notificações por email», não «Notificações ativadas»).</li></ul>
+</section>
+<section aria-labelledby="fazer">
+<h2 id="fazer">Fazer e evitar</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-65">
+<table>
+<caption id="tabela-65" class="visually-hidden">Fazer e evitar</caption>
+<thead><tr><th scope="col">Fazer</th><th scope="col">Evitar</th></tr></thead>
+<tbody><tr><th scope="row">Efeito imediato.</th><td>Interruptor num formulário com botão «Enviar».</td></tr>
+<tr><th scope="row">Etiqueta que diz o que ativa.</th><td>Etiqueta que diz o estado («Ativado»).</td></tr>
+<tr><th scope="row">Anunciar mudanças noutra parte da página (aria-live).</th><td>Mudar um total sem anunciar.</td></tr></tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

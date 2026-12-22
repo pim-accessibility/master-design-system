@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link de salto · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li class="is-open"><a href="../../componentes/link-de-salto/index.html" aria-current="page">Link de salto</a><ul><li><a href="../../componentes/link-de-salto/regras.html">Regras de uso</a></li><li><a href="../../componentes/link-de-salto/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/link-de-salto/testes.html">Testes de acessibilidade</a></li></ul></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Link de salto</a></li>
+
+</ol></nav>
+<h1>Link de salto</h1>
+<p class="doc-lead">Primeiro link da página: aparece ao primeiro Tab e leva diretamente ao conteúdo principal, saltando o cabeçalho e a navegação.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Átomo</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="exemplos">
+<h2 id="exemplos">Exemplos</h2>
+<fieldset class="doc-choice">
+<legend>Tema dos exemplos</legend>
+<label><input type="radio" name="tema" value="neutro" checked> Neutro</label>
+<label><input type="radio" name="tema" value="escuro"> Modo escuro</label>
+</fieldset>
+<div class="doc-example">
+<h3>Link de salto</h3>
+<p>Clique dentro do exemplo e prima Tab: o link aparece. Enter leva o foco para o conteúdo.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/link-de-salto/link-de-salto.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/link-de-salto/link-de-salto.html" title="Exemplo: Link de salto" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Link de salto</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Link de salto</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Link de salto"><code>&lt;a class=&quot;skip-link&quot; href=&quot;#conteudo-exemplo&quot;&gt;Saltar para o conteúdo&lt;/a&gt;
+&lt;header&gt;&lt;p&gt;Cabeçalho com logótipo e navegação&lt;/p&gt;&lt;/header&gt;
+&lt;div id=&quot;conteudo-exemplo&quot; tabindex=&quot;-1&quot;&gt;
+  &lt;p&gt;Conteúdo principal. Prima Tab dentro deste exemplo para ver o link de salto.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</details>
+</div>
+<p class="doc-note">Exemplos ilustrativos e sem marca: as cores, a tipografia e os raios vêm dos tokens do tema escolhido.</p>
+</section>
+
+
+
+<section aria-labelledby="codigo">
+<h2 id="codigo">Como usar no código</h2>
+<p>Ligar o CSS dos tokens e do componente. O código completo está no repositório.</p>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: ligar os ficheiros</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: ligar os ficheiros"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/components.css&quot;&gt;
+
+&lt;!-- Tema: por defeito Neutro. Para outro tema: --&gt;
+&lt;html data-theme=&quot;escuro&quot;&gt;</code></pre>
+</div>
+</section>
+<section aria-labelledby="historico">
+<h2 id="historico">Histórico</h2>
+<ul><li>22 dez. 2026 — Ficha migrada da página Doc do Figma. Terminologia uniformizada: «link» (antes «ligação»).</li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

@@ -22,3 +22,7 @@ body {
   src: url("../../assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");
   font-weight: 600 700; font-display: swap;
 }
+.exemplo fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.exemplo legend { font-weight: 700; font-size: 1.125rem; margin-bottom: 0.25rem; padding: 0; }
+.exemplo ul { margin: 0; padding-left: 1.25rem; }
+.exemplo header { padding: 1rem; border: 1px dashed var(--ds-color-text-muted); }

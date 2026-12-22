@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ícone: acessibilidade · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li class="is-open"><a href="../../componentes/icone/index.html">Ícone</a><ul><li><a href="../../componentes/icone/regras.html">Regras de uso</a></li><li><a href="../../componentes/icone/acessibilidade.html" aria-current="page">Acessibilidade</a></li><li><a href="../../componentes/icone/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html">Ícone</a></li>
+<li><a href="acessibilidade.html" aria-current="page">Acessibilidade</a></li>
+</ol></nav>
+<h1>Ícone<span class="doc-h1-sub">Acessibilidade</span></h1>
+<p class="doc-lead">Decorativo por defeito: o significado está no texto do componente que o contém. Só é informativo quando transmite algo que não está escrito.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Átomo</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="semantica">
+<h2 id="semantica">Semântica</h2>
+<ul><li><strong>Decorativo:</strong> <code>aria-hidden="true"</code> retira o SVG da árvore de acessibilidade; <code>focusable="false"</code> evita que versões antigas do Edge e do IE o ponham na ordem de tabulação.</li><li><strong>Informativo:</strong> <code>&lt;svg role="img" aria-label="Atenção"&gt;</code>.</li><li><strong>Cor:</strong> <code>fill: currentColor</code>; em cores forçadas segue a cor do sistema.</li></ul>
+</section>
+
+<section aria-labelledby="teclado">
+<h2 id="teclado">Teclado</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-40">
+<table>
+<caption id="tabela-40" class="visually-hidden">Teclado</caption>
+<thead><tr><th scope="col">Tecla</th><th scope="col">O que acontece</th></tr></thead>
+<tbody><tr><th scope="row">Tab</th><td>Não para no ícone: sem foco nem interação próprios. A interação é do componente que o contém.</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="anuncio">
+<h2 id="anuncio">Anúncio no leitor de ecrã</h2>
+<p>As formulações variam por leitor e versão: confirmar com gravações.</p>
+<ul><li>Decorativo: nada. O leitor lê só o texto do componente («Pesquisar, botão»).</li><li>Informativo: «Atenção, imagem».</li></ul>
+</section>
+<section aria-labelledby="wcag">
+<h2 id="wcag">Critérios WCAG 2.2</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-41">
+<table>
+<caption id="tabela-41" class="visually-hidden">Critérios WCAG 2.2 que se aplicam</caption>
+<thead><tr><th scope="col">Critério</th><th scope="col">Nível</th><th scope="col">O que exige neste componente</th><th scope="col">Como verificar</th></tr></thead>
+<tbody><tr><th scope="row">1.1.1 Conteúdo não textual</th><td>A</td><td>Decorativo escondido (aria-hidden); informativo com texto alternativo.</td><td>Leitor de ecrã com setas: não para no decorativo.</td></tr>
+<tr><th scope="row">1.4.1 Utilização da cor</th><td>A</td><td>O ícone nunca é a única forma de dar informação; a cor do ícone também não.</td><td>Escala de cinzentos.</td></tr>
+<tr><th scope="row">1.4.11 Contraste não textual</th><td>AA</td><td>Se o ícone é a única forma de identificar um controlo, ≥ 3:1 com o fundo.</td><td>Automático no CI.</td></tr>
+<tr><th scope="row">4.1.2 Nome, função, valor</th><td>A</td><td>O nome está no componente que contém o ícone.</td><td>Inspetor de acessibilidade.</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="cor">
+<h2 id="cor">Contraste e pisos (medidos automaticamente)</h2>
+<p>Medido em cada build a partir dos tokens, em todos os temas. O rácio é truncado, nunca arredondado para cima: 4,49:1 não passa. Se um par obrigatório falhar, o build falha e o tema não é publicado. O texto de um botão desativado está isento do 1.4.3, mas o DS mantém-no legível.</p>
+<h4>Modo escuro</h4>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-36">
+<table>
+<caption id="tabela-36" class="visually-hidden">Contraste medido · Modo escuro</caption>
+<thead><tr><th scope="col">Par a medir</th><th scope="col">Critério</th><th scope="col">Mínimo</th><th scope="col">Cores</th><th scope="col">Rácio</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Ícone que identifica um controlo / fundo<br><span class="doc-muted">Cor por defeito</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>16,75:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Ícone secundário / fundo<br><span class="doc-muted">Cor atenuada</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#e9cdb4"></span>#e9cdb4<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>11,97:1</strong></td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-37">
+<table>
+<caption id="tabela-37" class="visually-hidden">Pisos de acessibilidade · Modo escuro</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Critério</th><th scope="col">Piso</th><th scope="col">Valor</th><th scope="col">Resultado</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<h4>Neutro</h4>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-38">
+<table>
+<caption id="tabela-38" class="visually-hidden">Contraste medido · Neutro</caption>
+<thead><tr><th scope="col">Par a medir</th><th scope="col">Critério</th><th scope="col">Mínimo</th><th scope="col">Cores</th><th scope="col">Rácio</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Ícone que identifica um controlo / fundo<br><span class="doc-muted">Cor por defeito</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>17,80:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Ícone secundário / fundo<br><span class="doc-muted">Cor atenuada</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#3d444e"></span>#3d444e<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>9,83:1</strong></td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-39">
+<table>
+<caption id="tabela-39" class="visually-hidden">Pisos de acessibilidade · Neutro</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Critério</th><th scope="col">Piso</th><th scope="col">Valor</th><th scope="col">Resultado</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<h3>Tokens usados</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-42">
+<table>
+<caption id="tabela-42" class="visually-hidden">Tokens do componente por tema</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Referência</th><th scope="col">Modo escuro</th><th scope="col">Neutro</th></tr></thead>
+<tbody><tr><th scope="row"><code>icon.color.default</code></th><td><code>color.text.default</code></td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c</td></tr>
+<tr><th scope="row"><code>icon.color.muted</code></th><td><code>color.text.muted</code></td><td><span class="doc-swatch" style="background:#e9cdb4"></span>#e9cdb4</td><td><span class="doc-swatch" style="background:#3d444e"></span>#3d444e</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="resumo">
+<h2 id="resumo">Resumo: obrigatório e boa prática</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-43">
+<table>
+<caption id="tabela-43" class="visually-hidden">Resumo</caption>
+<thead><tr><th scope="col">Requisito</th><th scope="col">Obrigatório / Boa prática</th><th scope="col">WCAG</th></tr></thead>
+<tbody><tr><th scope="row"><code>aria-hidden="true"</code> em ícones decorativos</th><td>Obrigatório</td><td>1.1.1</td></tr>
+<tr><th scope="row">Texto alternativo em ícones informativos</th><td>Obrigatório</td><td>1.1.1</td></tr>
+<tr><th scope="row"><code>focusable="false"</code> no SVG</th><td>Boa prática</td><td>—</td></tr>
+<tr><th scope="row">Contraste 3:1 quando o ícone identifica o controlo</th><td>Obrigatório</td><td>1.4.11</td></tr>
+<tr><th scope="row">O nome está no componente que contém o ícone</th><td>Obrigatório</td><td>4.1.2</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="fontes">
+<h2 id="fontes">Fontes</h2>
+<ul><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html">Understanding 1.1.1 Non-text Content</a></li><li><a href="https://www.w3.org/WAI/tutorials/images/decorative/">W3C · Decorative images</a></li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

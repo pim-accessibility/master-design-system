@@ -31,3 +31,18 @@ if (exemplo === "carga") {
   // Os outros exemplos não submetem nada.
   document.querySelectorAll('button[type="submit"]').forEach((b) => b.addEventListener("click", (e) => e.preventDefault()));
 }
+
+if (exemplo === "misto") {
+  // Estado misto só existe por script.
+  document.querySelector("[data-indeterminate]").indeterminate = true;
+}
+
+if (exemplo === "com-anuncio") {
+  const s = document.getElementById("iva");
+  const preco = document.getElementById("preco");
+  const regiao = document.getElementById("iva-estado");
+  s.addEventListener("change", () => {
+    preco.textContent = s.checked ? "123,00 € com IVA" : "100,00 € sem IVA";
+    regiao.textContent = `Total: ${preco.textContent}`;
+  });
+}

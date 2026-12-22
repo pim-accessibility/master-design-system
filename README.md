@@ -26,11 +26,13 @@ Repositório independente: não depende de nenhum projeto. A fonte Atkinson Hype
 | `tokens/themes/` | Um ficheiro por tema, só com tokens semânticos (`color.*`, `shape.*`, `typography.*`) |
 | `tokens/components/` | Tokens de cada componente; só referenciam semânticos ou pisos |
 | `components/<nome>/` | CSS, JS, exemplos (`examples/*.html`), ficha (`*.doc.mjs`) e regras de contraste (`*.a11y.json`) |
+| `css/utilities.css` | Utilitários partilhados (`.visually-hidden`) |
+| `dist/components.css` | Gerado. CSS de todos os componentes num só ficheiro |
 | `scripts/` | Build do CSS, validador de contraste e gerador da documentação (sem dependências) |
 | `dist/tokens.css` | Gerado. Um bloco `[data-theme]` por tema |
 | `docs/` | Gerado. Não editar à mão |
 | `assets/fonts/` | Fonte do tema Modo escuro (SIL OFL) |
-| `tests/` | Testes automáticos de acessibilidade e temas de teste que têm de falhar |
+| `tests/` | Testes automáticos de acessibilidade (o teste do validador cria temas inválidos em cada execução) |
 
 ## Comandos
 

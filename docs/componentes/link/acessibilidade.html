@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link: acessibilidade · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li class="is-open"><a href="../../componentes/link/index.html">Link</a><ul><li><a href="../../componentes/link/regras.html">Regras de uso</a></li><li><a href="../../componentes/link/acessibilidade.html" aria-current="page">Acessibilidade</a></li><li><a href="../../componentes/link/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html">Link</a></li>
+<li><a href="acessibilidade.html" aria-current="page">Acessibilidade</a></li>
+</ol></nav>
+<h1>Link<span class="doc-h1-sub">Acessibilidade</span></h1>
+<p class="doc-lead">Leva a outro sítio: uma página, uma âncora, um ficheiro ou uma app externa. Se executa uma ação, é um botão.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Átomo</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="semantica">
+<h2 id="semantica">Semântica</h2>
+<ul><li><strong>Elemento:</strong> <code>&lt;a href&gt;</code>. Sem href não é um link.</li><li><strong>Nova janela:</strong> <code>target="_blank" rel="noopener noreferrer"</code> e o aviso no texto visível.</li><li><strong>aria-label:</strong> se usar, tem de conter o texto visível, de preferência no início (2.5.3).</li><li><strong>Email e telefone:</strong> <code>mailto:</code> e <code>tel:</code>, sem nova janela. Um ícone sozinho precisa de nome («Enviar email»).</li><li><strong>Logótipo:</strong> o alt descreve a função («[Empresa], ir para a página inicial»).</li><li><strong>Link «desativado»:</strong> <code>&lt;a href&gt;</code> não aceita disabled. Se for inevitável, <code>&lt;a role="link" aria-disabled="true"&gt;</code> sem href. Antes, pondere esconder ou explicar.</li><li><strong>Nunca</strong> <code>aria-hidden="true"</code> no próprio link.</li></ul>
+</section>
+
+<section aria-labelledby="teclado">
+<h2 id="teclado">Teclado</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-86">
+<table>
+<caption id="tabela-86" class="visually-hidden">Teclado</caption>
+<thead><tr><th scope="col">Tecla</th><th scope="col">O que acontece</th></tr></thead>
+<tbody><tr><th scope="row">Tab / Shift + Tab</th><td>Chega ao link pela ordem lógica (2.4.3). Sem tabindex positivo.</td></tr>
+<tr><th scope="row">Enter</th><td>Ativa o link. O Espaço não ativa links.</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="anuncio">
+<h2 id="anuncio">Anúncio no leitor de ecrã</h2>
+<p>As formulações variam por leitor e versão: confirmar com gravações.</p>
+<ul><li>«[texto], link». O NVDA diz «visitado» nos links já visitados.</li><li>Página atual: «A minha conta, link, página atual».</li></ul>
+</section>
+<section aria-labelledby="wcag">
+<h2 id="wcag">Critérios WCAG 2.2</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-87">
+<table>
+<caption id="tabela-87" class="visually-hidden">Critérios WCAG 2.2 que se aplicam</caption>
+<thead><tr><th scope="col">Critério</th><th scope="col">Nível</th><th scope="col">O que exige neste componente</th><th scope="col">Como verificar</th></tr></thead>
+<tbody><tr><th scope="row">1.4.1 Utilização da cor</th><td>A</td><td>Sublinhado sempre; a cor não é a única pista.</td><td>Escala de cinzentos.</td></tr>
+<tr><th scope="row">1.4.3 Contraste (mínimo)</th><td>AA</td><td>Texto ≥ 4,5:1 em todos os estados.</td><td>Automático no CI.</td></tr>
+<tr><th scope="row">1.4.4 Redimensionar texto</th><td>AA</td><td>Com texto a 200 %, o link não fica cortado.</td><td>Automático no CI.</td></tr>
+<tr><th scope="row">1.4.11 Contraste não textual</th><td>AA</td><td>Foco ≥ 3:1.</td><td>Automático no CI.</td></tr>
+<tr><th scope="row">2.1.1 Teclado</th><td>A</td><td>Foco com Tab, ativação com Enter.</td><td>Só teclado.</td></tr>
+<tr><th scope="row">2.4.4 Finalidade do link (em contexto)</th><td>A</td><td>Destino claro pelo texto ou contexto.</td><td>Lista de links (NVDA + F7).</td></tr>
+<tr><th scope="row">2.4.7 Foco visível</th><td>AA</td><td>Anel de foco visível.</td><td>Tab.</td></tr>
+<tr><th scope="row">2.5.3 Rótulo no nome</th><td>A</td><td>aria-label contém o texto visível, no início.</td><td>Inspetor de acessibilidade.</td></tr>
+<tr><th scope="row">2.5.8 Tamanho do alvo (mínimo)</th><td>AA</td><td>24 × 24 px ou espaçamento; links dentro de texto estão isentos.</td><td>Medir.</td></tr>
+<tr><th scope="row">3.2.4 Identificação consistente</th><td>AA</td><td>Mesmo texto para o mesmo destino.</td><td>Rever a lista de links.</td></tr>
+<tr><th scope="row">4.1.2 Nome, função, valor</th><td>A</td><td><code>&lt;a href&gt;</code> para links.</td><td>Leitor anuncia «link».</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="cor">
+<h2 id="cor">Contraste e pisos (medidos automaticamente)</h2>
+<p>Medido em cada build a partir dos tokens, em todos os temas. O rácio é truncado, nunca arredondado para cima: 4,49:1 não passa. Se um par obrigatório falhar, o build falha e o tema não é publicado. O texto de um botão desativado está isento do 1.4.3, mas o DS mantém-no legível.</p>
+<h4>Modo escuro</h4>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-82">
+<table>
+<caption id="tabela-82" class="visually-hidden">Contraste medido · Modo escuro</caption>
+<thead><tr><th scope="col">Par a medir</th><th scope="col">Critério</th><th scope="col">Mínimo</th><th scope="col">Cores</th><th scope="col">Rácio</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Texto do link / fundo<br><span class="doc-muted">Normal</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#f7a95e"></span>#f7a95e<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>9,32:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto do link / fundo<br><span class="doc-muted">Visitado</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#d4b8ff"></span>#d4b8ff<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>10,45:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto do link / fundo<br><span class="doc-muted">Hover</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>16,75:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Anel de foco / fundo da página<br><span class="doc-muted">Foco</span></th><td>1.4.11 · 2.4.7</td><td>3:1</td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>16,75:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Cor do link / texto à volta<br><span class="doc-muted">Só se o link não tiver sublinhado (o DS sublinha sempre)</span></th><td>1.4.1 (G183)</td><td>3:1</td><td><span class="doc-swatch" style="background:#f7a95e"></span>#f7a95e<br><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea</td><td><strong>1,79:1</strong></td><td>! Aviso (informativo)</td></tr></tbody>
+</table>
+</div>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-83">
+<table>
+<caption id="tabela-83" class="visually-hidden">Pisos de acessibilidade · Modo escuro</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Critério</th><th scope="col">Piso</th><th scope="col">Valor</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row"><code>link.focus.width</code></th><td>2.4.7</td><td><code>a11y.focus.width</code> = 2 px</td><td>2 px</td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<h4>Neutro</h4>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-84">
+<table>
+<caption id="tabela-84" class="visually-hidden">Contraste medido · Neutro</caption>
+<thead><tr><th scope="col">Par a medir</th><th scope="col">Critério</th><th scope="col">Mínimo</th><th scope="col">Cores</th><th scope="col">Rácio</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Texto do link / fundo<br><span class="doc-muted">Normal</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>8,48:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto do link / fundo<br><span class="doc-muted">Visitado</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#5b2d91"></span>#5b2d91<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>9,42:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto do link / fundo<br><span class="doc-muted">Hover</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#0d2563"></span>#0d2563<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>14,36:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Anel de foco / fundo da página<br><span class="doc-muted">Foco</span></th><td>1.4.11 · 2.4.7</td><td>3:1</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>17,80:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Cor do link / texto à volta<br><span class="doc-muted">Só se o link não tiver sublinhado (o DS sublinha sempre)</span></th><td>1.4.1 (G183)</td><td>3:1</td><td><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0<br><span class="doc-swatch" style="background:#15181c"></span>#15181c</td><td><strong>2,09:1</strong></td><td>! Aviso (informativo)</td></tr></tbody>
+</table>
+</div>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-85">
+<table>
+<caption id="tabela-85" class="visually-hidden">Pisos de acessibilidade · Neutro</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Critério</th><th scope="col">Piso</th><th scope="col">Valor</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row"><code>link.focus.width</code></th><td>2.4.7</td><td><code>a11y.focus.width</code> = 2 px</td><td>2 px</td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<h3>Tokens usados</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-88">
+<table>
+<caption id="tabela-88" class="visually-hidden">Tokens do componente por tema</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Referência</th><th scope="col">Modo escuro</th><th scope="col">Neutro</th></tr></thead>
+<tbody><tr><th scope="row"><code>link.color.default</code></th><td><code>color.link.default</code></td><td><span class="doc-swatch" style="background:#f7a95e"></span>#f7a95e</td><td><span class="doc-swatch" style="background:#1a43b0"></span>#1a43b0</td></tr>
+<tr><th scope="row"><code>link.color.visited</code></th><td><code>color.link.visited</code></td><td><span class="doc-swatch" style="background:#d4b8ff"></span>#d4b8ff</td><td><span class="doc-swatch" style="background:#5b2d91"></span>#5b2d91</td></tr>
+<tr><th scope="row"><code>link.color.hover</code></th><td><code>color.link.hover</code></td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea</td><td><span class="doc-swatch" style="background:#0d2563"></span>#0d2563</td></tr>
+<tr><th scope="row"><code>link.underline.thickness</code></th><td><code>border.width.1</code></td><td><code>1px</code></td><td><code>1px</code></td></tr>
+<tr><th scope="row"><code>link.underline.thickness-hover</code></th><td><code>border.width.2</code></td><td><code>2px</code></td><td><code>2px</code></td></tr>
+<tr><th scope="row"><code>link.focus.ring</code></th><td><code>color.focus.ring</code></td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c</td></tr>
+<tr><th scope="row"><code>link.focus.width</code></th><td><code>a11y.focus.width</code></td><td><code>2px</code></td><td><code>2px</code></td></tr>
+<tr><th scope="row"><code>link.focus.offset</code></th><td><code>a11y.focus.offset</code></td><td><code>2px</code></td><td><code>2px</code></td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="resumo">
+<h2 id="resumo">Resumo: obrigatório e boa prática</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-89">
+<table>
+<caption id="tabela-89" class="visually-hidden">Resumo</caption>
+<thead><tr><th scope="col">Requisito</th><th scope="col">Obrigatório / Boa prática</th><th scope="col">WCAG</th></tr></thead>
+<tbody><tr><th scope="row"><code>&lt;a href&gt;</code> para links</th><td>Obrigatório</td><td>4.1.2</td></tr>
+<tr><th scope="row">Finalidade clara pelo texto ou contexto</th><td>Obrigatório</td><td>2.4.4</td></tr>
+<tr><th scope="row">Mesmo texto para o mesmo destino</th><td>Obrigatório</td><td>3.2.4</td></tr>
+<tr><th scope="row">Nome acessível contém o texto visível</th><td>Obrigatório</td><td>2.5.3</td></tr>
+<tr><th scope="row">Não distinguir só pela cor</th><td>Obrigatório</td><td>1.4.1</td></tr>
+<tr><th scope="row">Contraste 4,5:1; foco 3:1</th><td>Obrigatório</td><td>1.4.3 / 1.4.11</td></tr>
+<tr><th scope="row">Avisar nova janela e indicar tipo de ficheiro</th><td>Boa prática</td><td>— (G201)</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="fontes">
+<h2 id="fontes">Fontes</h2>
+<ul><li><a href="https://www.w3.org/WAI/WCAG22/Techniques/general/G201">G201 (W3C): avisar antes de abrir nova janela</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html">Understanding 2.4.4 Link Purpose (In Context)</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html">Understanding 2.5.3 Label in Name</a></li><li><a href="https://www.scottohara.me/blog/2021/05/28/disabled-links.html">Scott O'Hara · Disabling a link</a></li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

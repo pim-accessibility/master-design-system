@@ -1,0 +1,40 @@
+{
+  "$description": "Tokens do Link.",
+  "link": {
+    "color": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.link.default}"
+      },
+      "visited": {
+        "$value": "{color.link.visited}"
+      },
+      "hover": {
+        "$value": "{color.link.hover}"
+      }
+    },
+    "underline": {
+      "$type": "dimension",
+      "thickness": {
+        "$value": "{border.width.1}"
+      },
+      "thickness-hover": {
+        "$value": "{border.width.2}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.focus.ring}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.offset}"
+      }
+    }
+  }
+}

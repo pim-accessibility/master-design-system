@@ -1,0 +1,10 @@
+/* Ícone — decorativo por defeito. Herda a cor do texto (currentColor), também em cores forçadas. */
+.icon {
+  display: inline-block;
+  width: 1.5em;   /* em: cresce com o texto */
+  height: 1.5em;
+  flex: none;
+  vertical-align: -0.35em;
+  fill: currentColor;
+}
+.icon--muted { color: var(--ds-icon-color-muted); }

@@ -1,0 +1,21 @@
+/* Insígnia — o estado está no texto; a cor só reforça (1.4.1). */
+.badge {
+  --_bg: var(--ds-badge-color-neutral-background);
+  --_fg: var(--ds-badge-color-neutral-text);
+  display: inline-block;
+  padding: 0.25em var(--ds-badge-shape-padding-inline);
+  border: var(--ds-badge-shape-border-width) solid var(--_fg);
+  border-radius: var(--ds-badge-shape-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-size: var(--ds-badge-text-size);
+  font-weight: var(--ds-badge-text-weight);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.badge--success { --_bg: var(--ds-badge-color-success-background); --_fg: var(--ds-badge-color-success-text); }
+.badge--warning { --_bg: var(--ds-badge-color-warning-background); --_fg: var(--ds-badge-color-warning-text); }
+.badge--danger  { --_bg: var(--ds-badge-color-danger-background);  --_fg: var(--ds-badge-color-danger-text); }
+.badge--info    { --_bg: var(--ds-badge-color-info-background);    --_fg: var(--ds-badge-color-info-text); }
+/* Em cores forçadas, a borda mantém a forma visível. */
+@media (forced-colors: active) { .badge { border-color: CanvasText; } }

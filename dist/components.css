@@ -1,0 +1,363 @@
+/* Gerado por scripts/build-tokens.mjs — não editar à mão. Fonte: css/utilities.css e components/<nome>/<nome>.css. */
+
+/* Utilitários partilhados por todos os componentes. */
+
+/* Texto só para leitores de ecrã */
+.visually-hidden:not(:focus):not(:active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Insígnia — o estado está no texto; a cor só reforça (1.4.1). */
+.badge {
+  --_bg: var(--ds-badge-color-neutral-background);
+  --_fg: var(--ds-badge-color-neutral-text);
+  display: inline-block;
+  padding: 0.25em var(--ds-badge-shape-padding-inline);
+  border: var(--ds-badge-shape-border-width) solid var(--_fg);
+  border-radius: var(--ds-badge-shape-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-size: var(--ds-badge-text-size);
+  font-weight: var(--ds-badge-text-weight);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.badge--success { --_bg: var(--ds-badge-color-success-background); --_fg: var(--ds-badge-color-success-text); }
+.badge--warning { --_bg: var(--ds-badge-color-warning-background); --_fg: var(--ds-badge-color-warning-text); }
+.badge--danger  { --_bg: var(--ds-badge-color-danger-background);  --_fg: var(--ds-badge-color-danger-text); }
+.badge--info    { --_bg: var(--ds-badge-color-info-background);    --_fg: var(--ds-badge-color-info-text); }
+/* Em cores forçadas, a borda mantém a forma visível. */
+@media (forced-colors: active) { .badge { border-color: CanvasText; } }
+
+/* Botão — Master Design System
+   Só usa variáveis --ds-button-* (tokens do componente). Nenhuma cor fixa.
+   Requer dist/tokens.css. Documentação: docs/componentes/botao.html */
+
+.button {
+  /* Base = variante secundária */
+  --_bg: var(--ds-button-secondary-background);
+  --_bg-hover: var(--ds-button-secondary-background-hover);
+  --_bg-active: var(--ds-button-secondary-background-hover);
+  --_fg: var(--ds-button-secondary-text);
+  --_border: var(--ds-button-secondary-border);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-button-shape-gap);
+  box-sizing: border-box;
+  /* 2.5.8 / 2.5.5: alvo de 48 px. min-height em vez de height: com texto a 200 % ou mais espaçamento (1.4.4, 1.4.12) o botão cresce. */
+  min-height: var(--ds-button-shape-min-height);
+  padding: 0.5em var(--ds-button-shape-padding-inline);
+  border: var(--ds-button-shape-border-width) solid var(--_border);
+  border-radius: var(--ds-button-shape-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--ds-button-text-family);
+  font-size: var(--ds-button-text-size);
+  font-weight: var(--ds-button-text-weight);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none; /* também serve <a class="button"> para navegação */
+  white-space: normal;   /* 1.4.10: o texto quebra em vez de sair do ecrã */
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color var(--ds-button-motion-duration) ease, color var(--ds-button-motion-duration) ease;
+}
+
+.button:hover { background: var(--_bg-hover); }
+.button:active { background: var(--_bg-active); }
+
+/* 2.4.7 / 1.4.11: anel de foco só com teclado, com afastamento, sobre o fundo da página */
+.button:focus-visible {
+  outline: var(--ds-button-focus-width) solid var(--ds-button-focus-ring);
+  outline-offset: var(--ds-button-focus-offset);
+}
+
+.button--primary {
+  --_bg: var(--ds-button-primary-background);
+  --_bg-hover: var(--ds-button-primary-background-hover);
+  --_bg-active: var(--ds-button-primary-background-active);
+  --_fg: var(--ds-button-primary-text);
+  --_border: transparent; /* transparente, mas existe: em cores forçadas passa a ser visível */
+}
+
+.button--danger {
+  --_bg: var(--ds-button-danger-background);
+  --_bg-hover: var(--ds-button-danger-background-hover);
+  --_bg-active: var(--ds-button-danger-background-active);
+  --_fg: var(--ds-button-danger-text);
+  --_border: transparent;
+}
+
+/* Só ícone: quadrado de 48 px; o nome vem do aria-label */
+.button--icon {
+  min-width: var(--ds-button-shape-min-width-icon);
+  padding-inline: 0;
+}
+.button svg {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: currentColor;
+}
+
+/* Alternar (aria-pressed): o estado não depende só da cor — aparece um visto */
+.button[aria-pressed="true"] {
+  --_bg: var(--_bg-hover);
+}
+.button[aria-pressed="true"]::before {
+  content: "✓";
+  content: "✓" / ""; /* decorativo: o estado é anunciado por aria-pressed */
+}
+
+/* Indisponível durante a carga (aria-disabled mantém o foco). O script ignora a ativação. */
+.button[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+.button[aria-disabled="true"]:hover { background: var(--_bg); }
+
+/* Indicador de carga: decorativo (o estado é anunciado na região role="status") */
+.button__spinner {
+  width: 1em;
+  height: 1em;
+  border: 0.15em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: button-spin 0.8s linear infinite;
+}
+@keyframes button-spin { to { transform: rotate(360deg); } }
+
+/* Desativado de verdade (a ação não existe). Isento do 1.4.3, mas mantém-se legível. */
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Largura total e grupos responsivos */
+.button--full { width: 100%; }
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3);
+}
+@media (max-width: 30rem) {
+  .button-group { flex-direction: column; }
+  .button-group > .button { width: 100%; }
+}
+
+/* Movimento reduzido: sem rotação nem transições */
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+  .button__spinner { animation: none; border-right-color: currentColor; border-style: dotted; }
+}
+
+/* Cores forçadas (Windows): o contorno transparente passa a visível; o foco usa a cor do sistema */
+@media (forced-colors: active) {
+  .button { border-color: ButtonText; }
+  .button:focus-visible { outline-color: Highlight; }
+  .button[aria-disabled="true"], .button:disabled { color: GrayText; border-color: GrayText; }
+}
+
+/* Caixa de verificação e Radio — input nativo, desenhado por cima com appearance: none.
+   O input continua a ser o elemento real (foco, estado, teclado). */
+.checkbox, .radio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 var(--ds-checkbox-shape-gap);
+  min-height: var(--ds-checkbox-shape-min-height);
+  padding-block: 0.75rem;
+  box-sizing: border-box;
+  color: var(--ds-checkbox-color-label);
+}
+.checkbox input, .radio input {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: var(--ds-checkbox-shape-size);
+  height: var(--ds-checkbox-shape-size);
+  margin: 0;
+  border: var(--ds-checkbox-shape-border-width) solid var(--ds-checkbox-color-border);
+  border-radius: var(--ds-checkbox-shape-radius);
+  background: var(--ds-checkbox-color-background);
+  cursor: pointer;
+}
+.radio input { border-radius: 50%; }
+.checkbox label, .radio label { flex: 1 1 0; min-width: 0; cursor: pointer; line-height: 1.5rem; }
+
+/* Marcada: fundo cheio + visto (forma, não só cor) */
+.checkbox input:checked, .checkbox input:indeterminate { background: var(--ds-checkbox-color-checked); border-color: var(--ds-checkbox-color-checked); }
+.checkbox input:checked::before {
+  content: "";
+  width: 0.375rem; height: 0.75rem;
+  border: solid var(--ds-checkbox-color-on-checked);
+  border-width: 0 0.1875rem 0.1875rem 0;
+  transform: translateY(-0.0625rem) rotate(45deg);
+}
+.checkbox input:indeterminate::before {
+  content: ""; width: 0.75rem; height: 0.1875rem; background: var(--ds-checkbox-color-on-checked);
+}
+.radio input:checked { border-color: var(--ds-checkbox-color-checked); }
+.radio input:checked::before {
+  content: ""; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--ds-checkbox-color-checked);
+}
+
+.checkbox input:focus-visible, .radio input:focus-visible {
+  outline: var(--ds-checkbox-focus-width) solid var(--ds-checkbox-focus-ring);
+  outline-offset: var(--ds-checkbox-focus-offset);
+}
+.checkbox input:disabled, .radio input:disabled { cursor: not-allowed; opacity: 0.6; }
+.checkbox input:disabled + label, .radio input:disabled + label { cursor: not-allowed; opacity: 0.75; }
+
+/* Erro: borda e texto do erro; a mensagem diz o problema (3.3.1) */
+.checkbox--error input, .radio--error input { border-color: var(--ds-checkbox-color-error); }
+.error-message {
+  flex-basis: 100%;
+  margin: 0.5rem 0 0;
+  padding-left: calc(var(--ds-checkbox-shape-size) + var(--ds-checkbox-shape-gap));
+  color: var(--ds-checkbox-color-error-text);
+  font-weight: 700;
+}
+
+/* Cores forçadas: o estado desenhado continua visível */
+@media (forced-colors: active) {
+  .checkbox input, .radio input { border-color: CanvasText; }
+  .checkbox input:checked, .checkbox input:indeterminate { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
+  .checkbox input:checked::before { border-color: HighlightText; }
+  .checkbox input:indeterminate::before { background: HighlightText; }
+  .radio input:checked::before { forced-color-adjust: none; background: CanvasText; }
+  .checkbox input:focus-visible, .radio input:focus-visible { outline-color: Highlight; }
+}
+
+/* Ícone — decorativo por defeito. Herda a cor do texto (currentColor), também em cores forçadas. */
+.icon {
+  display: inline-block;
+  width: 1.5em;   /* em: cresce com o texto */
+  height: 1.5em;
+  flex: none;
+  vertical-align: -0.35em;
+  fill: currentColor;
+}
+.icon--muted { color: var(--ds-icon-color-muted); }
+
+/* Link — sublinhado sempre (1.4.1): a cor nunca é a única pista. */
+.link {
+  color: var(--ds-link-color-default);
+  text-decoration: underline;
+  text-decoration-thickness: var(--ds-link-underline-thickness);
+  text-underline-offset: 0.15em;
+}
+.link:visited { color: var(--ds-link-color-visited); }
+.link:hover {
+  color: var(--ds-link-color-hover);
+  text-decoration-thickness: var(--ds-link-underline-thickness-hover);
+}
+.link:focus-visible {
+  outline: var(--ds-link-focus-width) solid var(--ds-link-focus-ring);
+  outline-offset: var(--ds-link-focus-offset);
+}
+/* Página atual (aria-current="page") */
+.link[aria-current="page"] { font-weight: 700; text-decoration-thickness: var(--ds-link-underline-thickness-hover); }
+@media (forced-colors: active) {
+  .link:focus-visible { outline-color: Highlight; }
+}
+
+/* Link de salto — escondido até receber foco; nunca display:none nem visibility:hidden. */
+.skip-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-skip-link-shape-min-height);
+  padding: 0 var(--ds-skip-link-shape-padding);
+  background: var(--ds-skip-link-color-background);
+  color: var(--ds-skip-link-color-text);
+  font-weight: 700;
+  text-decoration: underline;
+  transform: translateY(-120%);
+}
+.skip-link:focus {
+  transform: none;
+  outline: var(--ds-skip-link-focus-width) solid var(--ds-skip-link-focus-ring);
+  outline-offset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skip-link { transition: transform 0.15s ease; }
+}
+/* O destino com tabindex="-1" não precisa de anel de foco visível. */
+[tabindex="-1"]:focus { outline: none; }
+
+/* Interruptor — <input type="checkbox" role="switch">, desenhado com appearance: none.
+   O estado lê-se pela posição do círculo e pelo visto, não só pela cor (1.4.1). */
+.switch {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-switch-shape-gap);
+  min-height: var(--ds-switch-shape-min-height);
+  color: var(--ds-switch-color-label);
+}
+.switch input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: var(--ds-switch-shape-width);
+  height: var(--ds-switch-shape-height);
+  margin: 0;
+  border-radius: 999px;
+  background: var(--ds-switch-color-track-off);
+  cursor: pointer;
+  
+}
+.switch input::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(var(--ds-switch-shape-height) - 6px);
+  height: calc(var(--ds-switch-shape-height) - 6px);
+  border-radius: 50%;
+  background: var(--ds-switch-color-thumb);
+  transition: transform var(--ds-switch-motion-duration) ease;
+}
+.switch input:checked { background: var(--ds-switch-color-track-on); }
+.switch input:checked::before { transform: translateX(calc(var(--ds-switch-shape-width) - var(--ds-switch-shape-height))); }
+/* Visto dentro do círculo quando ligado */
+.switch input:checked::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 10px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--ds-switch-color-track-on);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.switch input:focus-visible {
+  outline: var(--ds-switch-focus-width) solid var(--ds-switch-focus-ring);
+  outline-offset: var(--ds-switch-focus-offset);
+}
+.switch label { cursor: pointer; flex: 1 1 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .switch input::before { transition: none; }
+}
+@media (forced-colors: active) {
+  .switch input { border: 1px solid CanvasText; }
+  .switch input::before { forced-color-adjust: none; background: CanvasText; }
+  .switch input:checked { forced-color-adjust: none; background: Highlight; }
+  .switch input:checked::after { border-color: Highlight; }
+  .switch input:focus-visible { outline-color: Highlight; }
+}

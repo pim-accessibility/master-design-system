@@ -1,0 +1,62 @@
+/* Interruptor — <input type="checkbox" role="switch">, desenhado com appearance: none.
+   O estado lê-se pela posição do círculo e pelo visto, não só pela cor (1.4.1). */
+.switch {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-switch-shape-gap);
+  min-height: var(--ds-switch-shape-min-height);
+  color: var(--ds-switch-color-label);
+}
+.switch input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: var(--ds-switch-shape-width);
+  height: var(--ds-switch-shape-height);
+  margin: 0;
+  border-radius: 999px;
+  background: var(--ds-switch-color-track-off);
+  cursor: pointer;
+  
+}
+.switch input::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(var(--ds-switch-shape-height) - 6px);
+  height: calc(var(--ds-switch-shape-height) - 6px);
+  border-radius: 50%;
+  background: var(--ds-switch-color-thumb);
+  transition: transform var(--ds-switch-motion-duration) ease;
+}
+.switch input:checked { background: var(--ds-switch-color-track-on); }
+.switch input:checked::before { transform: translateX(calc(var(--ds-switch-shape-width) - var(--ds-switch-shape-height))); }
+/* Visto dentro do círculo quando ligado */
+.switch input:checked::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 10px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--ds-switch-color-track-on);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.switch input:focus-visible {
+  outline: var(--ds-switch-focus-width) solid var(--ds-switch-focus-ring);
+  outline-offset: var(--ds-switch-focus-offset);
+}
+.switch label { cursor: pointer; flex: 1 1 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .switch input::before { transition: none; }
+}
+@media (forced-colors: active) {
+  .switch input { border: 1px solid CanvasText; }
+  .switch input::before { forced-color-adjust: none; background: CanvasText; }
+  .switch input:checked { forced-color-adjust: none; background: Highlight; }
+  .switch input:checked::after { border-color: Highlight; }
+  .switch input:focus-visible { outline-color: Highlight; }
+}

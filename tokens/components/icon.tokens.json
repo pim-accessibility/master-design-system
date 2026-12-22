@@ -1,0 +1,14 @@
+{
+  "$description": "Tokens do Ícone.",
+  "icon": {
+    "color": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.text.default}"
+      },
+      "muted": {
+        "$value": "{color.text.muted}"
+      }
+    }
+  }
+}

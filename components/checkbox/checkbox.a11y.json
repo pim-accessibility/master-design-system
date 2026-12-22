@@ -1,0 +1,80 @@
+{
+  "$description": "Pares de contraste da Caixa de verificação e do Radio.",
+  "floors": [
+    {
+      "token": "checkbox.shape.size",
+      "atLeast": "a11y.target.minimum",
+      "sc": "2.5.8"
+    },
+    {
+      "token": "checkbox.focus.width",
+      "atLeast": "a11y.focus.width",
+      "sc": "2.4.7"
+    }
+  ],
+  "pairs": [
+    {
+      "fg": "checkbox.color.border",
+      "bg": "checkbox.color.background",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Borda da caixa / fundo",
+      "estado": "Não marcada",
+      "obrigatorio": true
+    },
+    {
+      "fg": "checkbox.color.checked",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Caixa marcada / fundo da página",
+      "estado": "Marcada",
+      "obrigatorio": true
+    },
+    {
+      "fg": "checkbox.color.on-checked",
+      "bg": "checkbox.color.checked",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Visto ou ponto / fundo da caixa",
+      "estado": "Marcada",
+      "obrigatorio": true
+    },
+    {
+      "fg": "checkbox.color.label",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto da etiqueta / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "checkbox.color.error",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Borda com erro / fundo",
+      "estado": "Erro",
+      "obrigatorio": true
+    },
+    {
+      "fg": "checkbox.color.error-text",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto do erro / fundo",
+      "estado": "Erro",
+      "obrigatorio": true
+    },
+    {
+      "fg": "checkbox.focus.ring",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11 · 2.4.7",
+      "par": "Anel de foco / fundo da página",
+      "estado": "Foco",
+      "obrigatorio": true
+    }
+  ]
+}

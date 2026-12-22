@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import { listThemes, loadTheme, resolve } from "../scripts/lib/tokens.mjs";
+import { pathToFileURL } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
@@ -33,6 +34,12 @@ const expectedPage = Object.fromEntries(themeList.map((t) => [t.id, resolve(load
 const toHex = (rgb) => "#" + rgb.match(/\d+/g).slice(0, 3).map((n) => Number(n).toString(16).padStart(2, "0")).join("");
 const docPages = ["index.html"];
 const examples = [];
+// Seletor dos elementos com texto a verificar (1.4.4 e 1.4.12), por componente: campo «medir» da ficha.
+const medir = {};
+for (const c of await readdir(join(ROOT, "components"))) {
+  const f = join(ROOT, "components", c, `${c}.doc.mjs`);
+  try { const d = (await import(pathToFileURL(f))).default; medir[d.slug] = d.medir ?? "p"; } catch { /* sem ficha */ }
+}
 for (const c of await readdir(join(ROOT, "docs", "componentes"))) {
   for (const f of await readdir(join(ROOT, "docs", "componentes", c))) docPages.push(`componentes/${c}/${f}`);
   for (const f of await readdir(join(ROOT, "docs", "exemplos", c))) examples.push(`exemplos/${c}/${f}`);
@@ -40,8 +47,8 @@ for (const c of await readdir(join(ROOT, "docs", "componentes"))) {
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const TEXT_SPACING = "*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}";
-const clipped = () =>
-  [...document.querySelectorAll(".button")]
+const clipped = (sel) =>
+  [...document.querySelectorAll(sel)]
     .filter((b) => b.offsetParent && (b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1))
     .map((b) => b.textContent.trim() || b.getAttribute("aria-label"));
 
@@ -85,19 +92,20 @@ for (const file of examples) {
     for (const width of [1280, 320]) {
       const label = `${file} · ${theme} · ${width}px`;
       await visit(`${base}${file}?tema=${theme}`, width, async (page) => {
-        const h = await page.$eval(".button", (b) => getComputedStyle(b).minHeight);
-        check(h === "48px", `${label} · tokens aplicados`, h === "48px" ? "" : `(min-height ${h})`);
+        const css = await page.evaluate(() => [...document.styleSheets].map((x) => { try { return x.cssRules.length; } catch { return 0; } }));
+        check(css.length >= 3 && css.every((n) => n > 0), `${label} · CSS carregado`, `(${css.join(", ")} regras)`);
         const bg = toHex(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor));
         check(bg === expectedPage[theme], `${label} · tema aplicado`, bg === expectedPage[theme] ? "" : `(fundo ${bg}, esperado ${expectedPage[theme]})`);
         await axe(page, label);
         if (width === 320) await reflow(page, label);
         await page.addStyleTag({ content: "html{font-size:200%!important}" });
-        const big = await page.evaluate(clipped);
+        const sel = medir[file.split("/")[1]];
+        const big = await page.evaluate(clipped, sel);
         check(big.length === 0, `${label} · texto a 200 %`, big.join(", "));
         if (width === 320) await reflow(page, `${label} · texto a 200 %`);
         await page.reload();
         await page.addStyleTag({ content: TEXT_SPACING });
-        const spaced = await page.evaluate(clipped);
+        const spaced = await page.evaluate(clipped, sel);
         check(spaced.length === 0, `${label} · espaçamento do texto`, spaced.join(", "));
       });
     }

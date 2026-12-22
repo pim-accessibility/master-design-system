@@ -1,0 +1,57 @@
+{
+  "$description": "Pares de contraste do Link.",
+  "floors": [
+    {
+      "token": "link.focus.width",
+      "atLeast": "a11y.focus.width",
+      "sc": "2.4.7"
+    }
+  ],
+  "pairs": [
+    {
+      "fg": "link.color.default",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto do link / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "link.color.visited",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto do link / fundo",
+      "estado": "Visitado",
+      "obrigatorio": true
+    },
+    {
+      "fg": "link.color.hover",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto do link / fundo",
+      "estado": "Hover",
+      "obrigatorio": true
+    },
+    {
+      "fg": "link.focus.ring",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11 · 2.4.7",
+      "par": "Anel de foco / fundo da página",
+      "estado": "Foco",
+      "obrigatorio": true
+    },
+    {
+      "fg": "link.color.default",
+      "bg": "color.text.default",
+      "min": 3,
+      "sc": "1.4.1 (G183)",
+      "par": "Cor do link / texto à volta",
+      "estado": "Só se o link não tiver sublinhado (o DS sublinha sempre)",
+      "obrigatorio": false
+    }
+  ]
+}

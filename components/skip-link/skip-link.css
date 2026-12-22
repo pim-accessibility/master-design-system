@@ -1,0 +1,26 @@
+/* Link de salto — escondido até receber foco; nunca display:none nem visibility:hidden. */
+.skip-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-skip-link-shape-min-height);
+  padding: 0 var(--ds-skip-link-shape-padding);
+  background: var(--ds-skip-link-color-background);
+  color: var(--ds-skip-link-color-text);
+  font-weight: 700;
+  text-decoration: underline;
+  transform: translateY(-120%);
+}
+.skip-link:focus {
+  transform: none;
+  outline: var(--ds-skip-link-focus-width) solid var(--ds-skip-link-focus-ring);
+  outline-offset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skip-link { transition: transform 0.15s ease; }
+}
+/* O destino com tabindex="-1" não precisa de anel de foco visível. */
+[tabindex="-1"]:focus { outline: none; }

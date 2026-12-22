@@ -4,6 +4,85 @@
       "id": "escuro",
       "nome": "Modo escuro",
       "componentes": {
+        "badge": {
+          "pares": [
+            {
+              "fg": "badge.color.neutral.text",
+              "bg": "badge.color.neutral.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo da insígnia",
+              "estado": "Neutra",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#3a2a20",
+              "ratio": 12.65,
+              "passa": true
+            },
+            {
+              "fg": "badge.color.success.text",
+              "bg": "badge.color.success.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo da insígnia",
+              "estado": "Sucesso",
+              "obrigatorio": true,
+              "fgHex": "#d9f5e3",
+              "bgHex": "#1f4d33",
+              "ratio": 8.35,
+              "passa": true
+            },
+            {
+              "fg": "badge.color.warning.text",
+              "bg": "badge.color.warning.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo da insígnia",
+              "estado": "Aviso",
+              "obrigatorio": true,
+              "fgHex": "#ffe9b8",
+              "bgHex": "#5a3d00",
+              "ratio": 8.37,
+              "passa": true
+            },
+            {
+              "fg": "badge.color.danger.text",
+              "bg": "badge.color.danger.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo da insígnia",
+              "estado": "Perigo",
+              "obrigatorio": true,
+              "fgHex": "#ffd9d4",
+              "bgHex": "#5c1a14",
+              "ratio": 9.99,
+              "passa": true
+            },
+            {
+              "fg": "badge.color.info.text",
+              "bg": "badge.color.info.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo da insígnia",
+              "estado": "Informação",
+              "obrigatorio": true,
+              "fgHex": "#dbe6ff",
+              "bgHex": "#1d3460",
+              "ratio": 9.79,
+              "passa": true
+            }
+          ],
+          "pisos": [
+            {
+              "token": "badge.text.size",
+              "atLeast": "a11y.text.min-size",
+              "sc": "1.4.4",
+              "valorPx": 16,
+              "pisoPx": 16,
+              "passa": true
+            }
+          ]
+        },
         "button": {
           "pares": [
             {
@@ -184,6 +263,369 @@
               "passa": true
             }
           ]
+        },
+        "checkbox": {
+          "pares": [
+            {
+              "fg": "checkbox.color.border",
+              "bg": "checkbox.color.background",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Borda da caixa / fundo",
+              "estado": "Não marcada",
+              "obrigatorio": true,
+              "fgHex": "#e9cdb4",
+              "bgHex": "#1c1410",
+              "ratio": 11.97,
+              "passa": true
+            },
+            {
+              "fg": "checkbox.color.checked",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Caixa marcada / fundo da página",
+              "estado": "Marcada",
+              "obrigatorio": true,
+              "fgHex": "#f28c28",
+              "bgHex": "#1c1410",
+              "ratio": 7.39,
+              "passa": true
+            },
+            {
+              "fg": "checkbox.color.on-checked",
+              "bg": "checkbox.color.checked",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Visto ou ponto / fundo da caixa",
+              "estado": "Marcada",
+              "obrigatorio": true,
+              "fgHex": "#1c1410",
+              "bgHex": "#f28c28",
+              "ratio": 7.39,
+              "passa": true
+            },
+            {
+              "fg": "checkbox.color.label",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto da etiqueta / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            },
+            {
+              "fg": "checkbox.color.error",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Borda com erro / fundo",
+              "estado": "Erro",
+              "obrigatorio": true,
+              "fgHex": "#ff9d8f",
+              "bgHex": "#1c1410",
+              "ratio": 9.05,
+              "passa": true
+            },
+            {
+              "fg": "checkbox.color.error-text",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto do erro / fundo",
+              "estado": "Erro",
+              "obrigatorio": true,
+              "fgHex": "#ff9d8f",
+              "bgHex": "#1c1410",
+              "ratio": 9.05,
+              "passa": true
+            },
+            {
+              "fg": "checkbox.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Foco",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            }
+          ],
+          "pisos": [
+            {
+              "token": "checkbox.shape.size",
+              "atLeast": "a11y.target.minimum",
+              "sc": "2.5.8",
+              "valorPx": 24,
+              "pisoPx": 24,
+              "passa": true
+            },
+            {
+              "token": "checkbox.focus.width",
+              "atLeast": "a11y.focus.width",
+              "sc": "2.4.7",
+              "valorPx": 2,
+              "pisoPx": 2,
+              "passa": true
+            }
+          ]
+        },
+        "icon": {
+          "pares": [
+            {
+              "fg": "icon.color.default",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Ícone que identifica um controlo / fundo",
+              "estado": "Cor por defeito",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            },
+            {
+              "fg": "icon.color.muted",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Ícone secundário / fundo",
+              "estado": "Cor atenuada",
+              "obrigatorio": true,
+              "fgHex": "#e9cdb4",
+              "bgHex": "#1c1410",
+              "ratio": 11.97,
+              "passa": true
+            }
+          ],
+          "pisos": []
+        },
+        "link": {
+          "pares": [
+            {
+              "fg": "link.color.default",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto do link / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#f7a95e",
+              "bgHex": "#1c1410",
+              "ratio": 9.32,
+              "passa": true
+            },
+            {
+              "fg": "link.color.visited",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto do link / fundo",
+              "estado": "Visitado",
+              "obrigatorio": true,
+              "fgHex": "#d4b8ff",
+              "bgHex": "#1c1410",
+              "ratio": 10.45,
+              "passa": true
+            },
+            {
+              "fg": "link.color.hover",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto do link / fundo",
+              "estado": "Hover",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            },
+            {
+              "fg": "link.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Foco",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            },
+            {
+              "fg": "link.color.default",
+              "bg": "color.text.default",
+              "min": 3,
+              "sc": "1.4.1 (G183)",
+              "par": "Cor do link / texto à volta",
+              "estado": "Só se o link não tiver sublinhado (o DS sublinha sempre)",
+              "obrigatorio": false,
+              "fgHex": "#f7a95e",
+              "bgHex": "#fff4ea",
+              "ratio": 1.79,
+              "passa": false
+            }
+          ],
+          "pisos": [
+            {
+              "token": "link.focus.width",
+              "atLeast": "a11y.focus.width",
+              "sc": "2.4.7",
+              "valorPx": 2,
+              "pisoPx": 2,
+              "passa": true
+            }
+          ]
+        },
+        "skip-link": {
+          "pares": [
+            {
+              "fg": "skip-link.color.text",
+              "bg": "skip-link.color.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo do link de salto",
+              "estado": "Com foco (o único estado visível)",
+              "obrigatorio": true,
+              "fgHex": "#1c1410",
+              "bgHex": "#fff4ea",
+              "ratio": 16.75,
+              "passa": true
+            },
+            {
+              "fg": "skip-link.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Com foco",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            }
+          ],
+          "pisos": [
+            {
+              "token": "skip-link.shape.min-height",
+              "atLeast": "a11y.target.minimum",
+              "sc": "2.5.8",
+              "valorPx": 48,
+              "pisoPx": 24,
+              "passa": true
+            }
+          ]
+        },
+        "switch": {
+          "pares": [
+            {
+              "fg": "switch.color.track-off",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Pista / fundo da página",
+              "estado": "Desligado",
+              "obrigatorio": true,
+              "fgHex": "#e9cdb4",
+              "bgHex": "#1c1410",
+              "ratio": 11.97,
+              "passa": true
+            },
+            {
+              "fg": "switch.color.track-on",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Pista / fundo da página",
+              "estado": "Ligado",
+              "obrigatorio": true,
+              "fgHex": "#f28c28",
+              "bgHex": "#1c1410",
+              "ratio": 7.39,
+              "passa": true
+            },
+            {
+              "fg": "switch.color.thumb",
+              "bg": "switch.color.track-off",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Círculo / pista",
+              "estado": "Desligado",
+              "obrigatorio": true,
+              "fgHex": "#1c1410",
+              "bgHex": "#e9cdb4",
+              "ratio": 11.97,
+              "passa": true
+            },
+            {
+              "fg": "switch.color.thumb",
+              "bg": "switch.color.track-on",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Círculo / pista",
+              "estado": "Ligado",
+              "obrigatorio": true,
+              "fgHex": "#1c1410",
+              "bgHex": "#f28c28",
+              "ratio": 7.39,
+              "passa": true
+            },
+            {
+              "fg": "switch.color.label",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto da etiqueta / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            },
+            {
+              "fg": "switch.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Foco",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            }
+          ],
+          "pisos": [
+            {
+              "token": "switch.shape.height",
+              "atLeast": "a11y.target.minimum",
+              "sc": "2.5.8",
+              "valorPx": 24,
+              "pisoPx": 24,
+              "passa": true
+            },
+            {
+              "token": "switch.focus.width",
+              "atLeast": "a11y.focus.width",
+              "sc": "2.4.7",
+              "valorPx": 2,
+              "pisoPx": 2,
+              "passa": true
+            }
+          ]
         }
       }
     },
@@ -191,6 +633,85 @@
       "id": "neutro",
       "nome": "Neutro",
       "componentes": {
+        "badge": {
+          "pares": [
+            {
+              "fg": "badge.color.neutral.text",
+              "bg": "badge.color.neutral.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo da insígnia",
+              "estado": "Neutra",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#eceef1",
+              "ratio": 15.31,
+              "passa": true
+            },
+            {
+              "fg": "badge.color.success.text",
+              "bg": "badge.color.success.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo da insígnia",
+              "estado": "Sucesso",
+              "obrigatorio": true,
+              "fgHex": "#1b5e34",
+              "bgHex": "#e3f4e8",
+              "ratio": 6.81,
+              "passa": true
+            },
+            {
+              "fg": "badge.color.warning.text",
+              "bg": "badge.color.warning.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo da insígnia",
+              "estado": "Aviso",
+              "obrigatorio": true,
+              "fgHex": "#6b4400",
+              "bgHex": "#fff1d6",
+              "ratio": 7.66,
+              "passa": true
+            },
+            {
+              "fg": "badge.color.danger.text",
+              "bg": "badge.color.danger.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo da insígnia",
+              "estado": "Perigo",
+              "obrigatorio": true,
+              "fgHex": "#8c1d18",
+              "bgHex": "#fde7e6",
+              "ratio": 7.7,
+              "passa": true
+            },
+            {
+              "fg": "badge.color.info.text",
+              "bg": "badge.color.info.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo da insígnia",
+              "estado": "Informação",
+              "obrigatorio": true,
+              "fgHex": "#13348c",
+              "bgHex": "#e3eafc",
+              "ratio": 9.19,
+              "passa": true
+            }
+          ],
+          "pisos": [
+            {
+              "token": "badge.text.size",
+              "atLeast": "a11y.text.min-size",
+              "sc": "1.4.4",
+              "valorPx": 16,
+              "pisoPx": 16,
+              "passa": true
+            }
+          ]
+        },
         "button": {
           "pares": [
             {
@@ -368,6 +889,369 @@
               "sc": "1.4.4",
               "valorPx": 16,
               "pisoPx": 16,
+              "passa": true
+            }
+          ]
+        },
+        "checkbox": {
+          "pares": [
+            {
+              "fg": "checkbox.color.border",
+              "bg": "checkbox.color.background",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Borda da caixa / fundo",
+              "estado": "Não marcada",
+              "obrigatorio": true,
+              "fgHex": "#59616c",
+              "bgHex": "#ffffff",
+              "ratio": 6.26,
+              "passa": true
+            },
+            {
+              "fg": "checkbox.color.checked",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Caixa marcada / fundo da página",
+              "estado": "Marcada",
+              "obrigatorio": true,
+              "fgHex": "#1a43b0",
+              "bgHex": "#ffffff",
+              "ratio": 8.48,
+              "passa": true
+            },
+            {
+              "fg": "checkbox.color.on-checked",
+              "bg": "checkbox.color.checked",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Visto ou ponto / fundo da caixa",
+              "estado": "Marcada",
+              "obrigatorio": true,
+              "fgHex": "#ffffff",
+              "bgHex": "#1a43b0",
+              "ratio": 8.48,
+              "passa": true
+            },
+            {
+              "fg": "checkbox.color.label",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto da etiqueta / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            },
+            {
+              "fg": "checkbox.color.error",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Borda com erro / fundo",
+              "estado": "Erro",
+              "obrigatorio": true,
+              "fgHex": "#b3261e",
+              "bgHex": "#ffffff",
+              "ratio": 6.53,
+              "passa": true
+            },
+            {
+              "fg": "checkbox.color.error-text",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto do erro / fundo",
+              "estado": "Erro",
+              "obrigatorio": true,
+              "fgHex": "#b3261e",
+              "bgHex": "#ffffff",
+              "ratio": 6.53,
+              "passa": true
+            },
+            {
+              "fg": "checkbox.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Foco",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            }
+          ],
+          "pisos": [
+            {
+              "token": "checkbox.shape.size",
+              "atLeast": "a11y.target.minimum",
+              "sc": "2.5.8",
+              "valorPx": 24,
+              "pisoPx": 24,
+              "passa": true
+            },
+            {
+              "token": "checkbox.focus.width",
+              "atLeast": "a11y.focus.width",
+              "sc": "2.4.7",
+              "valorPx": 2,
+              "pisoPx": 2,
+              "passa": true
+            }
+          ]
+        },
+        "icon": {
+          "pares": [
+            {
+              "fg": "icon.color.default",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Ícone que identifica um controlo / fundo",
+              "estado": "Cor por defeito",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            },
+            {
+              "fg": "icon.color.muted",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Ícone secundário / fundo",
+              "estado": "Cor atenuada",
+              "obrigatorio": true,
+              "fgHex": "#3d444e",
+              "bgHex": "#ffffff",
+              "ratio": 9.83,
+              "passa": true
+            }
+          ],
+          "pisos": []
+        },
+        "link": {
+          "pares": [
+            {
+              "fg": "link.color.default",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto do link / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#1a43b0",
+              "bgHex": "#ffffff",
+              "ratio": 8.48,
+              "passa": true
+            },
+            {
+              "fg": "link.color.visited",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto do link / fundo",
+              "estado": "Visitado",
+              "obrigatorio": true,
+              "fgHex": "#5b2d91",
+              "bgHex": "#ffffff",
+              "ratio": 9.42,
+              "passa": true
+            },
+            {
+              "fg": "link.color.hover",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto do link / fundo",
+              "estado": "Hover",
+              "obrigatorio": true,
+              "fgHex": "#0d2563",
+              "bgHex": "#ffffff",
+              "ratio": 14.36,
+              "passa": true
+            },
+            {
+              "fg": "link.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Foco",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            },
+            {
+              "fg": "link.color.default",
+              "bg": "color.text.default",
+              "min": 3,
+              "sc": "1.4.1 (G183)",
+              "par": "Cor do link / texto à volta",
+              "estado": "Só se o link não tiver sublinhado (o DS sublinha sempre)",
+              "obrigatorio": false,
+              "fgHex": "#1a43b0",
+              "bgHex": "#15181c",
+              "ratio": 2.09,
+              "passa": false
+            }
+          ],
+          "pisos": [
+            {
+              "token": "link.focus.width",
+              "atLeast": "a11y.focus.width",
+              "sc": "2.4.7",
+              "valorPx": 2,
+              "pisoPx": 2,
+              "passa": true
+            }
+          ]
+        },
+        "skip-link": {
+          "pares": [
+            {
+              "fg": "skip-link.color.text",
+              "bg": "skip-link.color.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto / fundo do link de salto",
+              "estado": "Com foco (o único estado visível)",
+              "obrigatorio": true,
+              "fgHex": "#ffffff",
+              "bgHex": "#15181c",
+              "ratio": 17.8,
+              "passa": true
+            },
+            {
+              "fg": "skip-link.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Com foco",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            }
+          ],
+          "pisos": [
+            {
+              "token": "skip-link.shape.min-height",
+              "atLeast": "a11y.target.minimum",
+              "sc": "2.5.8",
+              "valorPx": 48,
+              "pisoPx": 24,
+              "passa": true
+            }
+          ]
+        },
+        "switch": {
+          "pares": [
+            {
+              "fg": "switch.color.track-off",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Pista / fundo da página",
+              "estado": "Desligado",
+              "obrigatorio": true,
+              "fgHex": "#59616c",
+              "bgHex": "#ffffff",
+              "ratio": 6.26,
+              "passa": true
+            },
+            {
+              "fg": "switch.color.track-on",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Pista / fundo da página",
+              "estado": "Ligado",
+              "obrigatorio": true,
+              "fgHex": "#1a43b0",
+              "bgHex": "#ffffff",
+              "ratio": 8.48,
+              "passa": true
+            },
+            {
+              "fg": "switch.color.thumb",
+              "bg": "switch.color.track-off",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Círculo / pista",
+              "estado": "Desligado",
+              "obrigatorio": true,
+              "fgHex": "#ffffff",
+              "bgHex": "#59616c",
+              "ratio": 6.26,
+              "passa": true
+            },
+            {
+              "fg": "switch.color.thumb",
+              "bg": "switch.color.track-on",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Círculo / pista",
+              "estado": "Ligado",
+              "obrigatorio": true,
+              "fgHex": "#ffffff",
+              "bgHex": "#1a43b0",
+              "ratio": 8.48,
+              "passa": true
+            },
+            {
+              "fg": "switch.color.label",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto da etiqueta / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            },
+            {
+              "fg": "switch.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Foco",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            }
+          ],
+          "pisos": [
+            {
+              "token": "switch.shape.height",
+              "atLeast": "a11y.target.minimum",
+              "sc": "2.5.8",
+              "valorPx": 24,
+              "pisoPx": 24,
+              "passa": true
+            },
+            {
+              "token": "switch.focus.width",
+              "atLeast": "a11y.focus.width",
+              "sc": "2.4.7",
+              "valorPx": 2,
+              "pisoPx": 2,
               "passa": true
             }
           ]

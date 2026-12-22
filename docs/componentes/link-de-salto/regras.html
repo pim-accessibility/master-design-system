@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link de salto: regras de uso · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li class="is-open"><a href="../../componentes/link-de-salto/index.html">Link de salto</a><ul><li><a href="../../componentes/link-de-salto/regras.html" aria-current="page">Regras de uso</a></li><li><a href="../../componentes/link-de-salto/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/link-de-salto/testes.html">Testes de acessibilidade</a></li></ul></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html">Link de salto</a></li>
+<li><a href="regras.html" aria-current="page">Regras de uso</a></li>
+</ol></nav>
+<h1>Link de salto<span class="doc-h1-sub">Regras de uso</span></h1>
+<p class="doc-lead">Primeiro link da página: aparece ao primeiro Tab e leva diretamente ao conteúdo principal, saltando o cabeçalho e a navegação.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Átomo</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="quando">
+<h2 id="quando">Quando usar</h2>
+<ul><li><strong>Quando usar:</strong> em todas as páginas com cabeçalho e navegação repetidos antes do conteúdo.</li><li><strong>Porquê sempre:</strong> a 2.4.1 também se cumpre com landmarks e cabeçalhos, mas o link de salto é o único mecanismo que serve a quem usa só teclado sem leitor de ecrã.</li><li>Regras gerais de links: ver «Link».</li></ul>
+</section>
+<section aria-labelledby="fazer">
+<h2 id="fazer">Fazer e evitar</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-95">
+<table>
+<caption id="tabela-95" class="visually-hidden">Fazer e evitar</caption>
+<thead><tr><th scope="col">Fazer</th><th scope="col">Evitar</th></tr></thead>
+<tbody><tr><th scope="row">Primeiro elemento do <code>&lt;body&gt;</code>.</th><td>Depois do logótipo ou do menu.</td></tr>
+<tr><th scope="row">Escondido com transform até receber foco.</th><td><code>display: none</code> ou <code>visibility: hidden</code> (sai da ordem de tabulação).</td></tr>
+<tr><th scope="row">Destino <code>&lt;main id="conteudo" tabindex="-1"&gt;</code>.</th><td>Destino sem tabindex: em alguns navegadores o foco não chega.</td></tr></tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

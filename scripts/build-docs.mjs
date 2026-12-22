@@ -85,12 +85,13 @@ function page({ title, up, current, main, componente, tab }) {
 </header>
 <div class="doc-layout">
 <nav class="doc-sidebar" aria-labelledby="nav-componentes">
-<h2 id="nav-componentes">Componentes</h2>
-<ul>${allDocs.map((d) => {
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+${NIVEIS.filter((n) => allDocs.some((d) => d.nivel === n)).map((n) => `<h3>${n}s</h3>
+<ul>${allDocs.filter((d) => d.nivel === n).map((d) => {
   const atual = componente === d.slug;
   const sub = atual ? `<ul>${TABS.filter(([id]) => id !== "index").map(([id, l]) => `<li><a href="${up}componentes/${d.slug}/${id}.html"${tab === id ? ' aria-current="page"' : ""}>${l}</a></li>`).join("")}</ul>` : "";
   return `<li${atual ? ' class="is-open"' : ""}><a href="${up}componentes/${d.slug}/index.html"${atual && tab === "index" ? ' aria-current="page"' : ""}>${d.nome}</a>${sub}</li>`;
-}).join("")}</ul>
+}).join("")}</ul>`).join("\n")}
 </nav>
 <main id="conteudo" tabindex="-1">
 ${main}
@@ -103,6 +104,7 @@ ${main}
 `;
 }
 
+const NIVEIS = ["Átomo", "Molécula", "Organismo"];
 const TABS = [
   ["index", "Visão geral"],
   ["regras", "Regras de uso"],
@@ -132,7 +134,7 @@ function examplePage(doc, ex, html) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exemplo: ${esc(ex.titulo)} · ${doc.nome} · Master Design System</title>
 <link rel="stylesheet" href="../../../dist/tokens.css">
-<link rel="stylesheet" href="../../../components/${doc.id}/${doc.id}.css">
+<link rel="stylesheet" href="../../../dist/components.css">
 <link rel="stylesheet" href="../../assets/exemplo.css">
 <script>
   // Tema e escala de texto pelo endereço (?tema=…&texto=…), aplicados antes de desenhar a página.
@@ -168,31 +170,30 @@ ${details(`Código HTML<span class="visually-hidden">: ${esc(ex.titulo)}</span>`
 </div>`;
   }).join("\n");
 
-  const escalaHtml = read("components", doc.id, "examples", "escala-de-texto.html");
   const other = themes.find((t) => !t.default) ?? defaultTheme;
+  const hasJs = existsSync(join(ROOT, "components", doc.id, `${doc.id}.js`));
+  const escala = doc.escala
+    ? section("escala", "Escala de texto", `${list(doc.escala.texto)}
+${radios("Tamanho do texto no exemplo", "texto", [["100", "100 %"], ["150", "150 %"], ["200", "200 %"]], "100")}
+${exampleFrame(doc, doc.escala.exemplo, `${doc.nome}: escala de texto`, " data-text-scale")}`)
+    : "";
+  const anatomia = [
+    doc.variantes ? `<h3>Variantes</h3>\n${table(`Variantes: ${doc.nome}`, ["Variante", "Classe", "Quando usar"], doc.variantes)}${doc.variantesNota ? `\n<p>${doc.variantesNota}</p>` : ""}` : "",
+    doc.estados ? `<h3>Estados</h3>\n${table(`Estados: ${doc.nome}`, ["Estado", "Como se obtém", "Aspeto"], doc.estados)}` : "",
+    doc.tamanhos ? `<h3>Tamanho</h3>\n<p>${doc.tamanhos}</p>` : "",
+  ].filter(Boolean).join("\n");
 
   const main = `${componentHeader(doc, "index")}
 ${section("exemplos", "Exemplos", `${themeRadios()}\n${examples}\n<p class="doc-note">Exemplos ilustrativos e sem marca: as cores, a tipografia e os raios vêm dos tokens do tema escolhido.</p>`)}
-${section("escala", "Escala de texto", `${list(doc.escala)}
-${radios("Tamanho do texto no exemplo", "texto", [["100", "100 %"], ["150", "150 %"], ["200", "200 %"]], "100")}
-${exampleFrame(doc, "escala-de-texto", "Escala de texto", ' data-text-scale')}
-${details("Código HTML<span class=\"visually-hidden\">: escala de texto</span>", codeBlock("HTML", "escala de texto", escalaHtml))}`)}
-${section("variantes", "Variantes, estados e tamanho", `<h3>Variantes</h3>
-${table("Variantes do botão", ["Variante", "Classe", "Quando usar"], doc.variantes)}
-<p>${doc.variantesNota}</p>
-<h3>Estados</h3>
-${table("Estados do botão", ["Estado", "Como se obtém", "Aspeto"], doc.estados)}
-<h3>Tamanho</h3>
-<p>${doc.tamanhos}</p>`)}
-${section("responsivo", "Comportamento responsivo", list(doc.responsivo))}
-${section("codigo", "Como usar no código", `<p>Ligar o CSS dos tokens e do componente e, para o estado de carga, o script. O código completo está no repositório.</p>
+${escala}
+${anatomia ? section("variantes", "Variantes, estados e tamanho", anatomia) : ""}
+${doc.responsivo ? section("responsivo", "Comportamento responsivo", list(doc.responsivo)) : ""}
+${section("codigo", "Como usar no código", `<p>Ligar o CSS dos tokens e do componente${hasJs ? " e o script" : ""}. O código completo está no repositório.</p>
 ${codeBlock("HTML", "ligar os ficheiros", `<link rel="stylesheet" href="master-design-system/dist/tokens.css">
-<link rel="stylesheet" href="master-design-system/components/${doc.id}/${doc.id}.css">
-<script type="module" src="master-design-system/components/${doc.id}/${doc.id}.js"></script>
+<link rel="stylesheet" href="master-design-system/dist/components.css">${hasJs ? `\n<script type="module" src="master-design-system/components/${doc.id}/${doc.id}.js"></script>` : ""}
 
 <!-- Tema: por defeito ${defaultTheme.name}. Para outro tema: -->
-<html data-theme="${other.id}">`)}
-`)}
+<html data-theme="${other.id}">`)}`)}
 ${section("historico", "Histórico", list(doc.historico.map(esc)))}`;
   return page({ title: doc.nome, up: "../../", componente: doc.slug, tab: "index", main });
 }
@@ -233,7 +234,7 @@ ${table(`Pisos de acessibilidade · ${esc(t.nome)}`, ["Token", "Critério", "Pis
 
   const main = `${componentHeader(doc, "acessibilidade")}
 ${section("semantica", "Semântica", list(doc.codigoNotas))}
-${section("carga", "Estado de carga: quando usar cada atributo", table("Estado de carga", ["Atributo", "Onde e quando", "Porquê (W3C)"], doc.carga))}
+${(doc.tabelasExtra ?? []).map((t, i) => section(`extra-${i}`, t.titulo, table(t.titulo, t.cabecalho, t.linhas))).join("\n")}
 ${section("teclado", "Teclado", table("Teclado", ["Tecla", "O que acontece"], doc.interacao))}
 ${section("anuncio", "Anúncio no leitor de ecrã", `<p>As formulações variam por leitor e versão: confirmar com gravações.</p>\n${list(doc.anuncio)}`)}
 ${section("wcag", "Critérios WCAG 2.2", table("Critérios WCAG 2.2 que se aplicam", ["Critério", "Nível", "O que exige neste componente", "Como verificar"], doc.wcag))}
@@ -283,7 +284,7 @@ function indexPage() {
   const floors = Object.keys(core).filter((n) => n.startsWith("a11y.")).map((n) => [`<code>${n}</code>`, `<code>${toCss(core[n].$type, resolve(core, n))}</code>`, esc(core[n].$description ?? "")]);
   const main = `<h1>Master Design System</h1>
 <p class="doc-lead">Base reutilizável para começar qualquer projeto: um Core de tokens e regras de acessibilidade e componentes Web em HTML, CSS e ARIA. Cada projeto cria o seu tema; os componentes, a documentação e as validações são feitos uma vez.</p>
-${section("componentes", "Componentes", `<ul class="doc-cards">${allDocs.map((d) => `<li><h3><a href="componentes/${d.slug}/index.html">${d.nome}</a></h3><p>${d.lead}</p><p class="doc-muted">${d.nivel} · ${d.estado}</p></li>`).join("")}</ul>`)}
+${NIVEIS.filter((n) => allDocs.some((d) => d.nivel === n)).map((n) => section(`nivel-${n}`, `${n}s`, `<ul class="doc-cards">${allDocs.filter((d) => d.nivel === n).map((d) => `<li><h3><a href="componentes/${d.slug}/index.html">${d.nome}</a></h3><p>${d.lead}</p><p class="doc-muted">${d.estado}</p></li>`).join("")}</ul>`)).join("\n")}
 ${section("temas", "Temas", `<p>Cada tema só define tokens semânticos. Não pode redefinir primitivos nem os pisos de acessibilidade, e só é publicado se todos os pares de contraste passarem.</p>
 ${table("Temas disponíveis", ["Tema", "Descrição", "Esquema"], themes.map((t) => [esc(t.name) + (t.default ? " (por defeito)" : ""), esc(t.description), t.colorScheme === "dark" ? "Escuro" : "Claro"]))}`)}
 ${section("pisos", "Pisos de acessibilidade", `<p>Valores mínimos do Core. Nenhum tema os pode baixar; o validador falha se algum componente ficar abaixo.</p>
@@ -296,10 +297,13 @@ for (const c of readdirSync(join(ROOT, "components"))) {
   const file = join(ROOT, "components", c, `${c}.doc.mjs`);
   if (existsSync(file)) allDocs.push((await import(pathToFileURL(file))).default);
 }
+allDocs.sort((a, b) => NIVEIS.indexOf(a.nivel) - NIVEIS.indexOf(b.nivel) || a.nome.localeCompare(b.nome, "pt"));
 for (const dir of ["componentes", "exemplos"]) rmSync(join(ROOT, "docs", dir), { recursive: true, force: true });
 for (const d of allDocs) {
-  for (const id of [...d.exemplos.map((e) => e.id), "escala-de-texto"]) {
-    const ex = d.exemplos.find((e) => e.id === id) ?? { id, titulo: "Escala de texto" };
+  const ids = d.exemplos.map((e) => e.id);
+  if (d.escala && !ids.includes(d.escala.exemplo)) ids.push(d.escala.exemplo);
+  for (const id of ids) {
+    const ex = d.exemplos.find((e) => e.id === id) ?? { id, titulo: `${d.nome}: escala de texto` };
     write(`exemplos/${d.slug}/${id}.html`, examplePage(d, ex, read("components", d.id, "examples", `${id}.html`)));
   }
   write(`componentes/${d.slug}/index.html`, overview(d));

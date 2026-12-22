@@ -16,8 +16,9 @@
 </header>
 <div class="doc-layout">
 <nav class="doc-sidebar" aria-labelledby="nav-componentes">
-<h2 id="nav-componentes">Componentes</h2>
-<ul><li class="is-open"><a href="../../componentes/botao/index.html" aria-current="page">Botão</a><ul><li><a href="../../componentes/botao/regras.html">Regras de uso</a></li><li><a href="../../componentes/botao/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/botao/testes.html">Testes de acessibilidade</a></li></ul></li></ul>
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li class="is-open"><a href="../../componentes/botao/index.html" aria-current="page">Botão</a><ul><li><a href="../../componentes/botao/regras.html">Regras de uso</a></li><li><a href="../../componentes/botao/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/botao/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
 </nav>
 <main id="conteudo" tabindex="-1">
 <nav class="doc-breadcrumb" aria-label="Localização"><ol>
@@ -189,27 +190,15 @@
 </fieldset>
 <div class="doc-frame">
 <p class="doc-frame__open"><a href="../../exemplos/botao/escala-de-texto.html" target="_blank">Abrir este exemplo num novo separador</a></p>
-<iframe src="../../exemplos/botao/escala-de-texto.html" title="Exemplo: Escala de texto" data-example-frame data-text-scale></iframe>
+<iframe src="../../exemplos/botao/escala-de-texto.html" title="Exemplo: Botão: escala de texto" data-example-frame data-text-scale></iframe>
 </div>
-<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: escala de texto</span></summary>
-<div class="doc-code">
-<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: escala de texto</span></button></div>
-<pre role="region" tabindex="0" aria-label="Código HTML: escala de texto"><code>&lt;div class=&quot;button-group&quot;&gt;
-  &lt;button type=&quot;button&quot; class=&quot;button button--primary&quot;&gt;Continuar&lt;/button&gt;
-  &lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;Guardar rascunho&lt;/button&gt;
-  &lt;button type=&quot;button&quot; class=&quot;button button--icon&quot; aria-label=&quot;Pesquisar&quot;&gt;
-    &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.42 1.4-5.39-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z&quot;/&gt;&lt;/svg&gt;
-  &lt;/button&gt;
-&lt;/div&gt;</code></pre>
-</div>
-</details>
 </section>
 <section aria-labelledby="variantes">
 <h2 id="variantes">Variantes, estados e tamanho</h2>
 <h3>Variantes</h3>
 <div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-1">
 <table>
-<caption id="tabela-1" class="visually-hidden">Variantes do botão</caption>
+<caption id="tabela-1" class="visually-hidden">Variantes: Botão</caption>
 <thead><tr><th scope="col">Variante</th><th scope="col">Classe</th><th scope="col">Quando usar</th></tr></thead>
 <tbody><tr><th scope="row">Principal</th><td><code>.button.button--primary</code></td><td>A ação principal do ecrã.</td></tr>
 <tr><th scope="row">Secundário</th><td><code>.button</code></td><td>Ações alternativas. É a variante por defeito.</td></tr>
@@ -222,7 +211,7 @@
 <h3>Estados</h3>
 <div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-2">
 <table>
-<caption id="tabela-2" class="visually-hidden">Estados do botão</caption>
+<caption id="tabela-2" class="visually-hidden">Estados: Botão</caption>
 <thead><tr><th scope="col">Estado</th><th scope="col">Como se obtém</th><th scope="col">Aspeto</th></tr></thead>
 <tbody><tr><th scope="row">Normal</th><td>—</td><td>Cores base da variante.</td></tr>
 <tr><th scope="row">Hover</th><td><code>:hover</code></td><td>Fundo mais escuro (tema claro) ou mais claro (tema escuro).</td></tr>
@@ -242,17 +231,16 @@
 </section>
 <section aria-labelledby="codigo">
 <h2 id="codigo">Como usar no código</h2>
-<p>Ligar o CSS dos tokens e do componente e, para o estado de carga, o script. O código completo está no repositório.</p>
+<p>Ligar o CSS dos tokens e do componente e o script. O código completo está no repositório.</p>
 <div class="doc-code">
 <div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: ligar os ficheiros</span></button></div>
 <pre role="region" tabindex="0" aria-label="Código HTML: ligar os ficheiros"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/tokens.css&quot;&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/components/button/button.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/components.css&quot;&gt;
 &lt;script type=&quot;module&quot; src=&quot;master-design-system/components/button/button.js&quot;&gt;&lt;/script&gt;
 
 &lt;!-- Tema: por defeito Neutro. Para outro tema: --&gt;
 &lt;html data-theme=&quot;escuro&quot;&gt;</code></pre>
 </div>
-
 </section>
 <section aria-labelledby="historico">
 <h2 id="historico">Histórico</h2>

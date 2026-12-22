@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="neutro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo: Link de salto · Link de salto · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../../dist/components.css">
+<link rel="stylesheet" href="../../assets/exemplo.css">
+<script>
+  // Tema e escala de texto pelo endereço (?tema=…&texto=…), aplicados antes de desenhar a página.
+  const p = new URLSearchParams(location.search);
+  if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
+  if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
+</script>
+<script type="module" src="../../assets/exemplo.js"></script>
+</head>
+<body data-example="link-de-salto">
+<main class="exemplo">
+<h1 class="visually-hidden">Exemplo: Link de salto</h1>
+<a class="skip-link" href="#conteudo-exemplo">Saltar para o conteúdo</a>
+<header><p>Cabeçalho com logótipo e navegação</p></header>
+<div id="conteudo-exemplo" tabindex="-1">
+  <p>Conteúdo principal. Prima Tab dentro deste exemplo para ver o link de salto.</p>
+</div>
+</main>
+</body>
+</html>

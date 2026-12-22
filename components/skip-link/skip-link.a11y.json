@@ -1,0 +1,30 @@
+{
+  "$description": "Pares de contraste do Link de salto.",
+  "floors": [
+    {
+      "token": "skip-link.shape.min-height",
+      "atLeast": "a11y.target.minimum",
+      "sc": "2.5.8"
+    }
+  ],
+  "pairs": [
+    {
+      "fg": "skip-link.color.text",
+      "bg": "skip-link.color.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto / fundo do link de salto",
+      "estado": "Com foco (o único estado visível)",
+      "obrigatorio": true
+    },
+    {
+      "fg": "skip-link.focus.ring",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11 · 2.4.7",
+      "par": "Anel de foco / fundo da página",
+      "estado": "Com foco",
+      "obrigatorio": true
+    }
+  ]
+}

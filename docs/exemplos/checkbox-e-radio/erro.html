@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="neutro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo: Com erro · Checkbox e Radio · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../../dist/components.css">
+<link rel="stylesheet" href="../../assets/exemplo.css">
+<script>
+  // Tema e escala de texto pelo endereço (?tema=…&texto=…), aplicados antes de desenhar a página.
+  const p = new URLSearchParams(location.search);
+  if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
+  if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
+</script>
+<script type="module" src="../../assets/exemplo.js"></script>
+</head>
+<body data-example="erro">
+<main class="exemplo">
+<h1 class="visually-hidden">Exemplo: Com erro</h1>
+<div class="checkbox checkbox--error">
+  <input type="checkbox" id="termos" name="termos" aria-invalid="true" aria-describedby="termos-erro">
+  <label for="termos">Aceito os termos e condições</label>
+  <p id="termos-erro" class="error-message">Erro: tem de aceitar os termos para continuar.</p>
+</div>
+</main>
+</body>
+</html>

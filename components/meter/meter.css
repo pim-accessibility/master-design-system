@@ -1,6 +1,7 @@
 /* Medidor — <meter> nativo com aspeto próprio; o valor também em texto. */
 .meter { display: grid; gap: 0.25rem; max-width: 24rem; color: var(--ds-meter-color-text); }
-.meter label, .meter__label { font-weight: 700; }
+.meter label, .meter__label { font-weight: 700; overflow-wrap: anywhere; }
+.meter__value { overflow-wrap: anywhere; }
 .meter meter {
   appearance: none; width: 100%; height: var(--ds-meter-shape-height);
   border: 1px solid var(--ds-meter-color-track-border); border-radius: 999px; background: var(--ds-meter-color-track); overflow: hidden;

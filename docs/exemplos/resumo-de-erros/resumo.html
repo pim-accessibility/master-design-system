@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="neutro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo: Ao enviar com 2 erros · Resumo de erros · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../../dist/components.css">
+<link rel="stylesheet" href="../../assets/exemplo.css">
+<script>
+  // Tema e escala de texto pelo endereço (?tema=…&texto=…), aplicados antes de desenhar a página.
+  const p = new URLSearchParams(location.search);
+  if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
+  if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
+</script>
+<script type="module" src="../../../components/error-summary/error-summary.js"></script>
+<script type="module" src="../../assets/exemplo.js"></script>
+</head>
+<body data-example="resumo" data-component="error-summary">
+<main class="exemplo">
+<h1 class="visually-hidden">Exemplo: Ao enviar com 2 erros</h1>
+<form novalidate data-error-summary-demo>
+  <div class="error-summary" tabindex="-1" aria-labelledby="erros-titulo" hidden>
+    <h2 id="erros-titulo">Corrija 2 erros antes de continuar</h2>
+    <ul>
+      <li><a href="#nome">Escreva o seu nome</a></li>
+      <li><a href="#email-resumo">Escreva um email com este formato: nome@dominio.pt</a></li>
+    </ul>
+  </div>
+  <div class="field">
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome" autocomplete="name">
+  </div>
+  <div class="field">
+    <label for="email-resumo">Email</label>
+    <input id="email-resumo" name="email" type="email" autocomplete="email" value="nome.dominio.pt">
+  </div>
+  <button type="submit" class="button button--primary">Continuar</button>
+</form>
+</main>
+</body>
+</html>

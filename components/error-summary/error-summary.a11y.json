@@ -1,0 +1,42 @@
+{
+  "$description": "Pares de contraste do Resumo de erros.",
+  "floors": [],
+  "pairs": [
+    {
+      "fg": "error-summary.color.border",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Borda / fundo da página",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "error-summary.color.title",
+      "bg": "error-summary.color.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Título / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "error-summary.color.link",
+      "bg": "error-summary.color.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Links dos erros / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "error-summary.focus.ring",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11 · 2.4.7",
+      "par": "Anel de foco / fundo da página",
+      "estado": "Foco",
+      "obrigatorio": true
+    }
+  ]
+}

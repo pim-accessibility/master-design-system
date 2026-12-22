@@ -1,0 +1,14 @@
+/* Resumo de erros — recebe o foco ao enviar com 2+ erros; cada link leva ao campo. */
+.error-summary {
+  max-width: 40rem;
+  padding: var(--ds-error-summary-shape-padding);
+  border: var(--ds-error-summary-shape-border-width) solid var(--ds-error-summary-color-border);
+  background: var(--ds-error-summary-color-background);
+  color: var(--ds-error-summary-color-title);
+}
+.error-summary:focus { outline: var(--ds-error-summary-focus-width) solid var(--ds-error-summary-focus-ring); outline-offset: var(--ds-error-summary-focus-offset); }
+.error-summary h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+.error-summary ul { margin: 0; padding-left: 1.25rem; }
+.error-summary a { color: var(--ds-error-summary-color-link); font-weight: 700; }
+.error-summary a:focus-visible { outline: var(--ds-error-summary-focus-width) solid var(--ds-error-summary-focus-ring); outline-offset: 2px; }
+@media (forced-colors: active) { .error-summary { border-color: CanvasText; } }

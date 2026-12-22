@@ -377,6 +377,241 @@
             }
           ]
         },
+        "error-summary": {
+          "pares": [
+            {
+              "fg": "error-summary.color.border",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Borda / fundo da página",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#ff9d8f",
+              "bgHex": "#1c1410",
+              "ratio": 9.05,
+              "passa": true
+            },
+            {
+              "fg": "error-summary.color.title",
+              "bg": "error-summary.color.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Título / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            },
+            {
+              "fg": "error-summary.color.link",
+              "bg": "error-summary.color.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Links dos erros / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#ff9d8f",
+              "bgHex": "#1c1410",
+              "ratio": 9.05,
+              "passa": true
+            },
+            {
+              "fg": "error-summary.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Foco",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            }
+          ],
+          "pisos": []
+        },
+        "field": {
+          "pares": [
+            {
+              "fg": "field.color.border",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Limite do campo / fundo da página",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#e9cdb4",
+              "bgHex": "#1c1410",
+              "ratio": 11.97,
+              "passa": true
+            },
+            {
+              "fg": "field.color.text",
+              "bg": "field.color.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Valor / fundo do campo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            },
+            {
+              "fg": "field.color.text",
+              "bg": "field.color.readonly-background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Valor / fundo do campo",
+              "estado": "Só de leitura",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#3a2a20",
+              "ratio": 12.65,
+              "passa": true
+            },
+            {
+              "fg": "field.color.label",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Etiqueta / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            },
+            {
+              "fg": "field.color.hint",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Ajuda / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#e9cdb4",
+              "bgHex": "#1c1410",
+              "ratio": 11.97,
+              "passa": true
+            },
+            {
+              "fg": "field.color.error",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Limite com erro / fundo",
+              "estado": "Erro",
+              "obrigatorio": true,
+              "fgHex": "#ff9d8f",
+              "bgHex": "#1c1410",
+              "ratio": 9.05,
+              "passa": true
+            },
+            {
+              "fg": "field.color.error-text",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto do erro / fundo",
+              "estado": "Erro",
+              "obrigatorio": true,
+              "fgHex": "#ff9d8f",
+              "bgHex": "#1c1410",
+              "ratio": 9.05,
+              "passa": true
+            },
+            {
+              "fg": "field.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Foco",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            }
+          ],
+          "pisos": [
+            {
+              "token": "field.shape.min-height",
+              "atLeast": "a11y.target.minimum",
+              "sc": "2.5.8",
+              "valorPx": 48,
+              "pisoPx": 24,
+              "passa": true
+            },
+            {
+              "token": "field.text.size",
+              "atLeast": "a11y.text.min-size",
+              "sc": "1.4.4",
+              "valorPx": 16,
+              "pisoPx": 16,
+              "passa": true
+            },
+            {
+              "token": "field.focus.width",
+              "atLeast": "a11y.focus.width",
+              "sc": "2.4.7",
+              "valorPx": 2,
+              "pisoPx": 2,
+              "passa": true
+            }
+          ]
+        },
+        "fieldset": {
+          "pares": [
+            {
+              "fg": "fieldset.color.legend",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Pergunta (legend) / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            },
+            {
+              "fg": "fieldset.color.error",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Barra de erro / fundo",
+              "estado": "Erro",
+              "obrigatorio": true,
+              "fgHex": "#ff9d8f",
+              "bgHex": "#1c1410",
+              "ratio": 9.05,
+              "passa": true
+            },
+            {
+              "fg": "fieldset.color.error-text",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto do erro / fundo",
+              "estado": "Erro",
+              "obrigatorio": true,
+              "fgHex": "#ff9d8f",
+              "bgHex": "#1c1410",
+              "ratio": 9.05,
+              "passa": true
+            }
+          ],
+          "pisos": []
+        },
         "icon": {
           "pares": [
             {
@@ -486,6 +721,147 @@
               "passa": true
             }
           ]
+        },
+        "option-card": {
+          "pares": [
+            {
+              "fg": "option-card.color.border",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Borda do cartão / fundo da página",
+              "estado": "Não selecionado",
+              "obrigatorio": true,
+              "fgHex": "#e9cdb4",
+              "bgHex": "#1c1410",
+              "ratio": 11.97,
+              "passa": true
+            },
+            {
+              "fg": "option-card.color.border-selected",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Borda do cartão / fundo da página",
+              "estado": "Selecionado",
+              "obrigatorio": true,
+              "fgHex": "#f28c28",
+              "bgHex": "#1c1410",
+              "ratio": 7.39,
+              "passa": true
+            },
+            {
+              "fg": "option-card.color.title",
+              "bg": "option-card.color.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Título e preço / fundo do cartão",
+              "estado": "Não selecionado",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            },
+            {
+              "fg": "option-card.color.title",
+              "bg": "option-card.color.background-selected",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Título e preço / fundo do cartão",
+              "estado": "Selecionado",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#3a2a20",
+              "ratio": 12.65,
+              "passa": true
+            },
+            {
+              "fg": "option-card.color.text",
+              "bg": "option-card.color.background-selected",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Descrição / fundo do cartão",
+              "estado": "Selecionado",
+              "obrigatorio": true,
+              "fgHex": "#e9cdb4",
+              "bgHex": "#3a2a20",
+              "ratio": 9.04,
+              "passa": true
+            },
+            {
+              "fg": "option-card.color.border-selected",
+              "bg": "option-card.color.background-selected",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Círculo marcado / fundo do cartão",
+              "estado": "Selecionado",
+              "obrigatorio": true,
+              "fgHex": "#f28c28",
+              "bgHex": "#3a2a20",
+              "ratio": 5.58,
+              "passa": true
+            },
+            {
+              "fg": "option-card.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Foco",
+              "obrigatorio": true,
+              "fgHex": "#fff4ea",
+              "bgHex": "#1c1410",
+              "ratio": 16.75,
+              "passa": true
+            }
+          ],
+          "pisos": [
+            {
+              "token": "option-card.focus.width",
+              "atLeast": "a11y.focus.width",
+              "sc": "2.4.7",
+              "valorPx": 2,
+              "pisoPx": 2,
+              "passa": true
+            }
+          ]
+        },
+        "otp": {
+          "pares": [
+            {
+              "fg": "field.color.border",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Limite do campo / fundo da página",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#e9cdb4",
+              "bgHex": "#1c1410",
+              "ratio": 11.97,
+              "passa": true
+            }
+          ],
+          "pisos": []
+        },
+        "password": {
+          "pares": [
+            {
+              "fg": "field.color.hint",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto dos requisitos / fundo",
+              "estado": "Cumpre e em falta",
+              "obrigatorio": true,
+              "fgHex": "#e9cdb4",
+              "bgHex": "#1c1410",
+              "ratio": 11.97,
+              "passa": true
+            }
+          ],
+          "pisos": []
         },
         "skip-link": {
           "pares": [
@@ -1006,6 +1382,241 @@
             }
           ]
         },
+        "error-summary": {
+          "pares": [
+            {
+              "fg": "error-summary.color.border",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Borda / fundo da página",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#b3261e",
+              "bgHex": "#ffffff",
+              "ratio": 6.53,
+              "passa": true
+            },
+            {
+              "fg": "error-summary.color.title",
+              "bg": "error-summary.color.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Título / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            },
+            {
+              "fg": "error-summary.color.link",
+              "bg": "error-summary.color.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Links dos erros / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#b3261e",
+              "bgHex": "#ffffff",
+              "ratio": 6.53,
+              "passa": true
+            },
+            {
+              "fg": "error-summary.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Foco",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            }
+          ],
+          "pisos": []
+        },
+        "field": {
+          "pares": [
+            {
+              "fg": "field.color.border",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Limite do campo / fundo da página",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#59616c",
+              "bgHex": "#ffffff",
+              "ratio": 6.26,
+              "passa": true
+            },
+            {
+              "fg": "field.color.text",
+              "bg": "field.color.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Valor / fundo do campo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            },
+            {
+              "fg": "field.color.text",
+              "bg": "field.color.readonly-background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Valor / fundo do campo",
+              "estado": "Só de leitura",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#f6f7f8",
+              "ratio": 16.6,
+              "passa": true
+            },
+            {
+              "fg": "field.color.label",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Etiqueta / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            },
+            {
+              "fg": "field.color.hint",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Ajuda / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#3d444e",
+              "bgHex": "#ffffff",
+              "ratio": 9.83,
+              "passa": true
+            },
+            {
+              "fg": "field.color.error",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Limite com erro / fundo",
+              "estado": "Erro",
+              "obrigatorio": true,
+              "fgHex": "#b3261e",
+              "bgHex": "#ffffff",
+              "ratio": 6.53,
+              "passa": true
+            },
+            {
+              "fg": "field.color.error-text",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto do erro / fundo",
+              "estado": "Erro",
+              "obrigatorio": true,
+              "fgHex": "#b3261e",
+              "bgHex": "#ffffff",
+              "ratio": 6.53,
+              "passa": true
+            },
+            {
+              "fg": "field.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Foco",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            }
+          ],
+          "pisos": [
+            {
+              "token": "field.shape.min-height",
+              "atLeast": "a11y.target.minimum",
+              "sc": "2.5.8",
+              "valorPx": 48,
+              "pisoPx": 24,
+              "passa": true
+            },
+            {
+              "token": "field.text.size",
+              "atLeast": "a11y.text.min-size",
+              "sc": "1.4.4",
+              "valorPx": 16,
+              "pisoPx": 16,
+              "passa": true
+            },
+            {
+              "token": "field.focus.width",
+              "atLeast": "a11y.focus.width",
+              "sc": "2.4.7",
+              "valorPx": 2,
+              "pisoPx": 2,
+              "passa": true
+            }
+          ]
+        },
+        "fieldset": {
+          "pares": [
+            {
+              "fg": "fieldset.color.legend",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Pergunta (legend) / fundo",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            },
+            {
+              "fg": "fieldset.color.error",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Barra de erro / fundo",
+              "estado": "Erro",
+              "obrigatorio": true,
+              "fgHex": "#b3261e",
+              "bgHex": "#ffffff",
+              "ratio": 6.53,
+              "passa": true
+            },
+            {
+              "fg": "fieldset.color.error-text",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto do erro / fundo",
+              "estado": "Erro",
+              "obrigatorio": true,
+              "fgHex": "#b3261e",
+              "bgHex": "#ffffff",
+              "ratio": 6.53,
+              "passa": true
+            }
+          ],
+          "pisos": []
+        },
         "icon": {
           "pares": [
             {
@@ -1115,6 +1726,147 @@
               "passa": true
             }
           ]
+        },
+        "option-card": {
+          "pares": [
+            {
+              "fg": "option-card.color.border",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Borda do cartão / fundo da página",
+              "estado": "Não selecionado",
+              "obrigatorio": true,
+              "fgHex": "#59616c",
+              "bgHex": "#ffffff",
+              "ratio": 6.26,
+              "passa": true
+            },
+            {
+              "fg": "option-card.color.border-selected",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Borda do cartão / fundo da página",
+              "estado": "Selecionado",
+              "obrigatorio": true,
+              "fgHex": "#1a43b0",
+              "bgHex": "#ffffff",
+              "ratio": 8.48,
+              "passa": true
+            },
+            {
+              "fg": "option-card.color.title",
+              "bg": "option-card.color.background",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Título e preço / fundo do cartão",
+              "estado": "Não selecionado",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            },
+            {
+              "fg": "option-card.color.title",
+              "bg": "option-card.color.background-selected",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Título e preço / fundo do cartão",
+              "estado": "Selecionado",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#e3eafc",
+              "ratio": 14.78,
+              "passa": true
+            },
+            {
+              "fg": "option-card.color.text",
+              "bg": "option-card.color.background-selected",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Descrição / fundo do cartão",
+              "estado": "Selecionado",
+              "obrigatorio": true,
+              "fgHex": "#3d444e",
+              "bgHex": "#e3eafc",
+              "ratio": 8.16,
+              "passa": true
+            },
+            {
+              "fg": "option-card.color.border-selected",
+              "bg": "option-card.color.background-selected",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Círculo marcado / fundo do cartão",
+              "estado": "Selecionado",
+              "obrigatorio": true,
+              "fgHex": "#1a43b0",
+              "bgHex": "#e3eafc",
+              "ratio": 7.05,
+              "passa": true
+            },
+            {
+              "fg": "option-card.focus.ring",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11 · 2.4.7",
+              "par": "Anel de foco / fundo da página",
+              "estado": "Foco",
+              "obrigatorio": true,
+              "fgHex": "#15181c",
+              "bgHex": "#ffffff",
+              "ratio": 17.8,
+              "passa": true
+            }
+          ],
+          "pisos": [
+            {
+              "token": "option-card.focus.width",
+              "atLeast": "a11y.focus.width",
+              "sc": "2.4.7",
+              "valorPx": 2,
+              "pisoPx": 2,
+              "passa": true
+            }
+          ]
+        },
+        "otp": {
+          "pares": [
+            {
+              "fg": "field.color.border",
+              "bg": "color.surface.page",
+              "min": 3,
+              "sc": "1.4.11",
+              "par": "Limite do campo / fundo da página",
+              "estado": "Normal",
+              "obrigatorio": true,
+              "fgHex": "#59616c",
+              "bgHex": "#ffffff",
+              "ratio": 6.26,
+              "passa": true
+            }
+          ],
+          "pisos": []
+        },
+        "password": {
+          "pares": [
+            {
+              "fg": "field.color.hint",
+              "bg": "color.surface.page",
+              "min": 4.5,
+              "sc": "1.4.3",
+              "par": "Texto dos requisitos / fundo",
+              "estado": "Cumpre e em falta",
+              "obrigatorio": true,
+              "fgHex": "#3d444e",
+              "bgHex": "#ffffff",
+              "ratio": 9.83,
+              "passa": true
+            }
+          ],
+          "pisos": []
         },
         "skip-link": {
           "pares": [

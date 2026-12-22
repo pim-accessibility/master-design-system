@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="neutro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo: Select e área de texto · Campo · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../../dist/components.css">
+<link rel="stylesheet" href="../../assets/exemplo.css">
+<script>
+  // Tema e escala de texto pelo endereço (?tema=…&texto=…), aplicados antes de desenhar a página.
+  const p = new URLSearchParams(location.search);
+  if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
+  if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
+</script>
+<script type="module" src="../../assets/exemplo.js"></script>
+</head>
+<body data-example="outros-controlos" data-component="field">
+<main class="exemplo">
+<h1 class="visually-hidden">Exemplo: Select e área de texto</h1>
+<div class="field">
+  <label for="pais">País</label>
+  <select id="pais" name="pais" autocomplete="country-name">
+    <option>Portugal</option>
+    <option>Espanha</option>
+  </select>
+</div>
+<div class="field">
+  <label for="mensagem">Mensagem (opcional)</label>
+  <textarea id="mensagem" name="mensagem" rows="4"></textarea>
+</div>
+</main>
+</body>
+</html>

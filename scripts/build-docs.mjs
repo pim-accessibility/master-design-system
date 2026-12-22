@@ -142,9 +142,9 @@ function examplePage(doc, ex, html) {
   if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
   if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
 </script>
-<script type="module" src="../../assets/exemplo.js"></script>
+${existsSync(join(ROOT, "components", doc.id, `${doc.id}.js`)) ? `<script type="module" src="../../../components/${doc.id}/${doc.id}.js"></script>\n` : ""}<script type="module" src="../../assets/exemplo.js"></script>
 </head>
-<body data-example="${ex.id}">
+<body data-example="${ex.id}" data-component="${doc.id}">
 <main class="exemplo">
 <h1 class="visually-hidden">Exemplo: ${esc(ex.titulo)}</h1>
 ${html.trimEnd()}
@@ -223,7 +223,8 @@ ${table(`Pisos de acessibilidade · ${esc(t.nome)}`, ["Token", "Critério", "Pis
   }).join("\n");
 
   const loaded = themes.map((t) => ({ t, tokens: loadTheme(t.file).tokens }));
-  const names = Object.keys(loaded[0].tokens).filter((n) => n.startsWith(`${doc.id}.`));
+  const prefix = doc.tokens ?? doc.id;
+  const names = Object.keys(loaded[0].tokens).filter((n) => n.startsWith(`${prefix}.`));
   const tokenRows = names.map((n) => {
     const tok = loaded[0].tokens[n];
     return [`<code>${n}</code>`, aliasOf(tok) ? `<code>${aliasOf(tok)}</code>` : "—", ...loaded.map(({ tokens }) => {
@@ -240,8 +241,8 @@ ${section("anuncio", "Anúncio no leitor de ecrã", `<p>As formulações variam 
 ${section("wcag", "Critérios WCAG 2.2", table("Critérios WCAG 2.2 que se aplicam", ["Critério", "Nível", "O que exige neste componente", "Como verificar"], doc.wcag))}
 ${section("cor", "Contraste e pisos (medidos automaticamente)", `<p>Medido em cada build a partir dos tokens, em todos os temas. O rácio é truncado, nunca arredondado para cima: 4,49:1 não passa. Se um par obrigatório falhar, o build falha e o tema não é publicado. O texto de um botão desativado está isento do 1.4.3, mas o DS mantém-no legível.</p>
 ${contrastTables}
-<h3>Tokens usados</h3>
-${table("Tokens do componente por tema", ["Token", "Referência", ...themes.map((t) => esc(t.name))], tokenRows)}`)}
+${tokenRows.length ? `<h3>Tokens usados</h3>${prefix !== doc.id ? `\n<p>Usa os tokens de <code>${prefix}.*</code>.</p>` : ""}
+${table("Tokens do componente por tema", ["Token", "Referência", ...themes.map((t) => esc(t.name))], tokenRows)}` : ""}`)}
 ${section("resumo", "Resumo: obrigatório e boa prática", table("Resumo", ["Requisito", "Obrigatório / Boa prática", "WCAG"], doc.resumo))}
 ${section("fontes", "Fontes", list(doc.fontes.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`)))}`;
   return page({ title: `${doc.nome}: acessibilidade`, up: "../../", componente: doc.slug, tab: "acessibilidade", main });

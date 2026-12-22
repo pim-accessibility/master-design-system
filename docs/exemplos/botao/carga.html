@@ -13,9 +13,10 @@
   if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
   if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
 </script>
+<script type="module" src="../../../components/button/button.js"></script>
 <script type="module" src="../../assets/exemplo.js"></script>
 </head>
-<body data-example="carga">
+<body data-example="carga" data-component="button">
 <main class="exemplo">
 <h1 class="visually-hidden">Exemplo: Estado de carga</h1>
 <form>

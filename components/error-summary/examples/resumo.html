@@ -1,0 +1,18 @@
+<form novalidate data-error-summary-demo>
+  <div class="error-summary" tabindex="-1" aria-labelledby="erros-titulo" hidden>
+    <h2 id="erros-titulo">Corrija 2 erros antes de continuar</h2>
+    <ul>
+      <li><a href="#nome">Escreva o seu nome</a></li>
+      <li><a href="#email-resumo">Escreva um email com este formato: nome@dominio.pt</a></li>
+    </ul>
+  </div>
+  <div class="field">
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome" autocomplete="name">
+  </div>
+  <div class="field">
+    <label for="email-resumo">Email</label>
+    <input id="email-resumo" name="email" type="email" autocomplete="email" value="nome.dominio.pt">
+  </div>
+  <button type="submit" class="button button--primary">Continuar</button>
+</form>

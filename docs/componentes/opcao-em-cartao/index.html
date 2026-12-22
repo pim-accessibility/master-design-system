@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opção em cartão · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+<h3>Moléculas</h3>
+<ul><li><a href="../../componentes/campo/index.html">Campo</a></li><li><a href="../../componentes/codigo-de-verificacao/index.html">Código de verificação</a></li><li><a href="../../componentes/grupo-de-opcoes/index.html">Grupo de opções</a></li><li class="is-open"><a href="../../componentes/opcao-em-cartao/index.html" aria-current="page">Opção em cartão</a><ul><li><a href="../../componentes/opcao-em-cartao/regras.html">Regras de uso</a></li><li><a href="../../componentes/opcao-em-cartao/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/opcao-em-cartao/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/palavra-passe/index.html">Palavra-passe com requisitos</a></li><li><a href="../../componentes/resumo-de-erros/index.html">Resumo de erros</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Opção em cartão</a></li>
+
+</ol></nav>
+<h1>Opção em cartão</h1>
+<p class="doc-lead">Radio nativo com título, descrição e preço, num cartão que é todo área de clique.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Molécula</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="exemplos">
+<h2 id="exemplos">Exemplos</h2>
+<fieldset class="doc-choice">
+<legend>Tema dos exemplos</legend>
+<label><input type="radio" name="tema" value="neutro" checked> Neutro</label>
+<label><input type="radio" name="tema" value="escuro"> Modo escuro</label>
+</fieldset>
+<div class="doc-example">
+<h3>Escolher um plano</h3>
+<p>Seleção com três sinais: borda mais grossa, fundo e círculo marcado.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/opcao-em-cartao/planos.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/opcao-em-cartao/planos.html" title="Exemplo: Escolher um plano" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Escolher um plano</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Escolher um plano</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Escolher um plano"><code>&lt;fieldset class=&quot;fieldset&quot;&gt;
+  &lt;legend&gt;Escolha o plano&lt;/legend&gt;
+  &lt;label class=&quot;option-card&quot;&gt;
+    &lt;input type=&quot;radio&quot; name=&quot;plano&quot; value=&quot;basico&quot; checked&gt;
+    &lt;span class=&quot;option-card__body&quot;&gt;
+      &lt;span class=&quot;option-card__title&quot;&gt;Plano Básico&lt;/span&gt;
+      &lt;span class=&quot;option-card__price&quot;&gt;9,99 € / mês&lt;/span&gt;
+      &lt;span class=&quot;option-card__desc&quot;&gt;Cancelamento gratuito até 48 h antes.&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;option-card&quot;&gt;
+    &lt;input type=&quot;radio&quot; name=&quot;plano&quot; value=&quot;mais&quot;&gt;
+    &lt;span class=&quot;option-card__body&quot;&gt;
+      &lt;span class=&quot;option-card__title&quot;&gt;Plano Mais&lt;/span&gt;
+      &lt;span class=&quot;option-card__price&quot;&gt;14,99 € / mês&lt;/span&gt;
+      &lt;span class=&quot;option-card__desc&quot;&gt;Inclui apoio por telefone.&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+</div>
+</details>
+</div>
+<p class="doc-note">Exemplos ilustrativos e sem marca: as cores, a tipografia e os raios vêm dos tokens do tema escolhido.</p>
+</section>
+<section aria-labelledby="escala">
+<h2 id="escala">Escala de texto</h2>
+<ul><li>Com texto maior ou ecrã estreito, o preço passa para baixo do título sem cortar.</li></ul>
+<fieldset class="doc-choice">
+<legend>Tamanho do texto no exemplo</legend>
+<label><input type="radio" name="texto" value="100" checked> 100 %</label>
+<label><input type="radio" name="texto" value="150"> 150 %</label>
+<label><input type="radio" name="texto" value="200"> 200 %</label>
+</fieldset>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/opcao-em-cartao/planos.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/opcao-em-cartao/planos.html" title="Exemplo: Opção em cartão: escala de texto" data-example-frame data-text-scale></iframe>
+</div>
+</section>
+<section aria-labelledby="variantes">
+<h2 id="variantes">Variantes, estados e tamanho</h2>
+<h3>Estados</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-152">
+<table>
+<caption id="tabela-152" class="visually-hidden">Estados: Opção em cartão</caption>
+<thead><tr><th scope="col">Estado</th><th scope="col">Como se obtém</th><th scope="col">Aspeto</th></tr></thead>
+<tbody><tr><th scope="row">Não selecionado</th><td>—</td><td>Borda de 1 px e círculo vazio.</td></tr>
+<tr><th scope="row">Selecionado</th><td><code>:has(:checked)</code></td><td>Borda de 3 px, fundo e círculo marcado.</td></tr>
+<tr><th scope="row">Foco</th><td><code>:has(:focus-visible)</code></td><td>Anel à volta de todo o cartão.</td></tr></tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="codigo">
+<h2 id="codigo">Como usar no código</h2>
+<p>Ligar o CSS dos tokens e do componente. O código completo está no repositório.</p>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: ligar os ficheiros</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: ligar os ficheiros"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/components.css&quot;&gt;
+
+&lt;!-- Tema: por defeito Neutro. Para outro tema: --&gt;
+&lt;html data-theme=&quot;escuro&quot;&gt;</code></pre>
+</div>
+</section>
+<section aria-labelledby="historico">
+<h2 id="historico">Histórico</h2>
+<ul><li>22 dez. 2026 — Ficha migrada da página Doc do Figma.</li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

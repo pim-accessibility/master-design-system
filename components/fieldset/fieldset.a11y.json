@@ -1,0 +1,33 @@
+{
+  "$description": "Pares de contraste do Grupo de opções.",
+  "floors": [],
+  "pairs": [
+    {
+      "fg": "fieldset.color.legend",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Pergunta (legend) / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "fieldset.color.error",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Barra de erro / fundo",
+      "estado": "Erro",
+      "obrigatorio": true
+    },
+    {
+      "fg": "fieldset.color.error-text",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto do erro / fundo",
+      "estado": "Erro",
+      "obrigatorio": true
+    }
+  ]
+}

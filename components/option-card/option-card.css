@@ -1,0 +1,41 @@
+/* Opção em cartão — radio nativo dentro de um <label>; o cartão todo é a área de clique.
+   Seleção com três sinais: borda mais grossa, fundo e o círculo marcado (1.4.1). */
+.option-card {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  padding: var(--ds-option-card-shape-padding);
+  border: var(--ds-option-card-shape-border-width) solid var(--ds-option-card-color-border);
+  border-radius: var(--ds-option-card-shape-radius);
+  background: var(--ds-option-card-color-background);
+  cursor: pointer;
+}
+.option-card input {
+  appearance: none; flex: none; display: grid; place-content: center;
+  width: 24px; height: 24px; margin: 0;
+  border: 2px solid var(--ds-option-card-color-border); border-radius: 50%;
+  background: var(--ds-option-card-color-background);
+}
+.option-card input:checked { border-color: var(--ds-option-card-color-border-selected); }
+.option-card input:checked::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ds-option-card-color-border-selected); }
+.option-card:has(input:checked) {
+  border-width: var(--ds-option-card-shape-border-width-selected);
+  border-color: var(--ds-option-card-color-border-selected);
+  padding: calc(var(--ds-option-card-shape-padding) - var(--ds-option-card-shape-border-width-selected) + var(--ds-option-card-shape-border-width));
+  background: var(--ds-option-card-color-background-selected);
+}
+.option-card:has(input:focus-visible) {
+  outline: var(--ds-option-card-focus-width) solid var(--ds-option-card-focus-ring);
+  outline-offset: var(--ds-option-card-focus-offset);
+}
+.option-card__body { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; flex: 1; min-width: 0; }
+.option-card__title { font-weight: 700; color: var(--ds-option-card-color-title); flex: 1 1 12rem; }
+.option-card__price { font-weight: 700; color: var(--ds-option-card-color-title); }
+.option-card__desc { flex-basis: 100%; color: var(--ds-option-card-color-text); }
+@media (forced-colors: active) {
+  .option-card, .option-card input { border-color: CanvasText; }
+  .option-card:has(input:checked) { border-color: Highlight; }
+  .option-card input:checked::before { forced-color-adjust: none; background: Highlight; }
+  .option-card:has(input:focus-visible) { outline-color: Highlight; }
+}

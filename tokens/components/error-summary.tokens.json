@@ -1,0 +1,43 @@
+{
+  "$description": "Tokens do Resumo de erros.",
+  "error-summary": {
+    "color": {
+      "$type": "color",
+      "border": {
+        "$value": "{color.control.error}"
+      },
+      "background": {
+        "$value": "{color.surface.page}"
+      },
+      "title": {
+        "$value": "{color.text.default}"
+      },
+      "link": {
+        "$value": "{color.text.error}"
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "border-width": {
+        "$value": "{border.width.3}"
+      },
+      "padding": {
+        "$value": "{space.6}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.focus.ring}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.offset}"
+      }
+    }
+  }
+}

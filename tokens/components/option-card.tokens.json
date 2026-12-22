@@ -1,0 +1,55 @@
+{
+  "$description": "Tokens da Opção em cartão.",
+  "option-card": {
+    "color": {
+      "$type": "color",
+      "border": {
+        "$value": "{color.control.border}"
+      },
+      "border-selected": {
+        "$value": "{color.control.checked}"
+      },
+      "background": {
+        "$value": "{color.surface.page}"
+      },
+      "background-selected": {
+        "$value": "{color.action.secondary.background-hover}"
+      },
+      "title": {
+        "$value": "{color.text.default}"
+      },
+      "text": {
+        "$value": "{color.text.muted}"
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "border-width": {
+        "$value": "{border.width.1}"
+      },
+      "border-width-selected": {
+        "$value": "{border.width.3}"
+      },
+      "padding": {
+        "$value": "{space.4}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.focus.ring}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.offset}"
+      }
+    }
+  }
+}

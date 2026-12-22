@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="neutro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo: Código por SMS · Código de verificação · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../../dist/components.css">
+<link rel="stylesheet" href="../../assets/exemplo.css">
+<script>
+  // Tema e escala de texto pelo endereço (?tema=…&texto=…), aplicados antes de desenhar a página.
+  const p = new URLSearchParams(location.search);
+  if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
+  if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
+</script>
+<script type="module" src="../../assets/exemplo.js"></script>
+</head>
+<body data-example="codigo" data-component="otp">
+<main class="exemplo">
+<h1 class="visually-hidden">Exemplo: Código por SMS</h1>
+<div class="field">
+  <label for="codigo">Código de verificação</label>
+  <p id="codigo-ajuda" class="field__hint">Enviámos um código de 6 dígitos por SMS. É válido durante 10 minutos.</p>
+  <input id="codigo" class="otp__input" style="--otp-length:6" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" aria-describedby="codigo-ajuda">
+</div>
+<button type="button" class="button">Enviar outro código</button>
+</main>
+</body>
+</html>

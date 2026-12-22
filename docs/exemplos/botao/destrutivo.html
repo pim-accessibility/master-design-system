@@ -13,9 +13,10 @@
   if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
   if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
 </script>
+<script type="module" src="../../../components/button/button.js"></script>
 <script type="module" src="../../assets/exemplo.js"></script>
 </head>
-<body data-example="destrutivo">
+<body data-example="destrutivo" data-component="button">
 <main class="exemplo">
 <h1 class="visually-hidden">Exemplo: Destrutivo</h1>
 <button type="button" class="button button--danger" aria-haspopup="dialog">Eliminar conta</button>

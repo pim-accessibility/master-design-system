@@ -1,0 +1,14 @@
+<div class="field" data-password>
+  <label for="palavra-passe">Palavra-passe</label>
+  <div class="field__group">
+    <input id="palavra-passe" type="password" autocomplete="new-password" aria-describedby="requisitos">
+    <button type="button" class="button button--icon" aria-pressed="false" aria-controls="palavra-passe">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7Zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/></svg>
+      <span class="visually-hidden">Mostrar palavra-passe</span>
+    </button>
+  </div>
+  <ul id="requisitos" class="requirements">
+    <li data-rule="length" data-min="8">8 caracteres ou mais: <span class="requirements__status">em falta</span></li>
+    <li data-rule="digit">Pelo menos um número: <span class="requirements__status">em falta</span></li>
+  </ul>
+</div>

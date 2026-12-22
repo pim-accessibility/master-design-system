@@ -1,0 +1,6 @@
+/* Código de verificação — um só input (colar, preenchimento automático e leitura funcionam). */
+.otp__input {
+  max-width: calc(var(--otp-length, 6) * 1.5ch + 2rem);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.5ch;
+}

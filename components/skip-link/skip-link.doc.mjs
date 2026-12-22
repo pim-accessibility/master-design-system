@@ -19,7 +19,7 @@ export default {
   ],
   codigoNotas: [
     "É um <code>&lt;a href=\"#conteudo\"&gt;</code> normal e o primeiro elemento do <code>&lt;body&gt;</code>.",
-    "O destino com <code>tabindex=\"-1\"</code> garante que o foco chega lá em todos os navegadores.",
+    "O destino com <code>tabindex=\"-1\"</code> garante que o foco chega lá em todos os navegadores; a classe <code>skip-link-target</code> tira-lhe o anel de foco (não é um controlo).",
     "Escondido visualmente até receber foco; nunca <code>display: none</code> nem <code>visibility: hidden</code>.",
     "Com cabeçalho fixo: o link aparece por cima dele (z-index), para não ficar tapado (2.4.11).",
   ],

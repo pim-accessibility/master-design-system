@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grupo de opções · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+<h3>Moléculas</h3>
+<ul><li><a href="../../componentes/campo/index.html">Campo</a></li><li><a href="../../componentes/codigo-de-verificacao/index.html">Código de verificação</a></li><li class="is-open"><a href="../../componentes/grupo-de-opcoes/index.html" aria-current="page">Grupo de opções</a><ul><li><a href="../../componentes/grupo-de-opcoes/regras.html">Regras de uso</a></li><li><a href="../../componentes/grupo-de-opcoes/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/grupo-de-opcoes/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/opcao-em-cartao/index.html">Opção em cartão</a></li><li><a href="../../componentes/palavra-passe/index.html">Palavra-passe com requisitos</a></li><li><a href="../../componentes/resumo-de-erros/index.html">Resumo de erros</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Grupo de opções</a></li>
+
+</ol></nav>
+<h1>Grupo de opções</h1>
+<p class="doc-lead">Várias opções que respondem à mesma pergunta, dentro de &lt;fieldset&gt; com a pergunta no &lt;legend&gt;.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Molécula</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="exemplos">
+<h2 id="exemplos">Exemplos</h2>
+<fieldset class="doc-choice">
+<legend>Tema dos exemplos</legend>
+<label><input type="radio" name="tema" value="neutro" checked> Neutro</label>
+<label><input type="radio" name="tema" value="escuro"> Modo escuro</label>
+</fieldset>
+<div class="doc-example">
+<h3>Uma resposta (radios)</h3>
+<p>Todos os radios têm o mesmo name: é isso que dá as setas e o «1 de 2».</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/grupo-de-opcoes/radios.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/grupo-de-opcoes/radios.html" title="Exemplo: Uma resposta (radios)" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Uma resposta (radios)</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Uma resposta (radios)</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Uma resposta (radios)"><code>&lt;fieldset class=&quot;fieldset&quot;&gt;
+  &lt;legend&gt;Forma de entrega&lt;/legend&gt;
+  &lt;div class=&quot;radio&quot;&gt;
+    &lt;input type=&quot;radio&quot; id=&quot;entrega-casa&quot; name=&quot;entrega&quot; value=&quot;casa&quot; checked&gt;
+    &lt;label for=&quot;entrega-casa&quot;&gt;Entrega em casa&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;radio&quot;&gt;
+    &lt;input type=&quot;radio&quot; id=&quot;entrega-loja&quot; name=&quot;entrega&quot; value=&quot;loja&quot;&gt;
+    &lt;label for=&quot;entrega-loja&quot;&gt;Levantar na loja&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Várias respostas (caixas)</h3>
+<p>Cada caixa é um tab stop. A ajuda diz que se podem escolher várias.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/grupo-de-opcoes/caixas.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/grupo-de-opcoes/caixas.html" title="Exemplo: Várias respostas (caixas)" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Várias respostas (caixas)</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Várias respostas (caixas)</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Várias respostas (caixas)"><code>&lt;fieldset class=&quot;fieldset&quot;&gt;
+  &lt;legend&gt;Como prefere ser contactado? (opcional)&lt;/legend&gt;
+  &lt;p class=&quot;fieldset__hint field__hint&quot;&gt;Escolha todas as que se aplicam.&lt;/p&gt;
+  &lt;div class=&quot;checkbox&quot;&gt;
+    &lt;input type=&quot;checkbox&quot; id=&quot;contacto-email&quot; name=&quot;contacto&quot; value=&quot;email&quot;&gt;
+    &lt;label for=&quot;contacto-email&quot;&gt;Email&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;checkbox&quot;&gt;
+    &lt;input type=&quot;checkbox&quot; id=&quot;contacto-sms&quot; name=&quot;contacto&quot; value=&quot;sms&quot;&gt;
+    &lt;label for=&quot;contacto-sms&quot;&gt;SMS&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Com erro</h3>
+<p>Erro ligado ao fieldset por aria-describedby e barra lateral (não só cor).</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/grupo-de-opcoes/com-erro.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/grupo-de-opcoes/com-erro.html" title="Exemplo: Com erro" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Com erro</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Com erro</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Com erro"><code>&lt;fieldset class=&quot;fieldset fieldset--error&quot; aria-describedby=&quot;entrega-erro&quot;&gt;
+  &lt;legend&gt;Forma de entrega&lt;/legend&gt;
+  &lt;p id=&quot;entrega-erro&quot; class=&quot;error-message&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Erro: &lt;/span&gt;Escolha uma forma de entrega.&lt;/p&gt;
+  &lt;div class=&quot;radio radio--error&quot;&gt;
+    &lt;input type=&quot;radio&quot; id=&quot;erro-casa&quot; name=&quot;entrega-erro&quot; value=&quot;casa&quot;&gt;
+    &lt;label for=&quot;erro-casa&quot;&gt;Entrega em casa&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;radio radio--error&quot;&gt;
+    &lt;input type=&quot;radio&quot; id=&quot;erro-loja&quot; name=&quot;entrega-erro&quot; value=&quot;loja&quot;&gt;
+    &lt;label for=&quot;erro-loja&quot;&gt;Levantar na loja&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+</div>
+</details>
+</div>
+<p class="doc-note">Exemplos ilustrativos e sem marca: as cores, a tipografia e os raios vêm dos tokens do tema escolhido.</p>
+</section>
+
+
+
+<section aria-labelledby="codigo">
+<h2 id="codigo">Como usar no código</h2>
+<p>Ligar o CSS dos tokens e do componente. O código completo está no repositório.</p>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: ligar os ficheiros</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: ligar os ficheiros"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/components.css&quot;&gt;
+
+&lt;!-- Tema: por defeito Neutro. Para outro tema: --&gt;
+&lt;html data-theme=&quot;escuro&quot;&gt;</code></pre>
+</div>
+</section>
+<section aria-labelledby="historico">
+<h2 id="historico">Histórico</h2>
+<ul><li>22 dez. 2026 — Ficha migrada da página Doc do Figma.</li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

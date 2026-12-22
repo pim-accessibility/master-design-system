@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campo · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+<h3>Moléculas</h3>
+<ul><li class="is-open"><a href="../../componentes/campo/index.html" aria-current="page">Campo</a><ul><li><a href="../../componentes/campo/regras.html">Regras de uso</a></li><li><a href="../../componentes/campo/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/campo/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/codigo-de-verificacao/index.html">Código de verificação</a></li><li><a href="../../componentes/grupo-de-opcoes/index.html">Grupo de opções</a></li><li><a href="../../componentes/opcao-em-cartao/index.html">Opção em cartão</a></li><li><a href="../../componentes/palavra-passe/index.html">Palavra-passe com requisitos</a></li><li><a href="../../componentes/resumo-de-erros/index.html">Resumo de erros</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Campo</a></li>
+
+</ol></nav>
+<h1>Campo</h1>
+<p class="doc-lead">Etiqueta, ajuda, controlo e mensagem de erro, ligados entre si. Serve para texto, select, área de texto e campos só de leitura.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Molécula</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="exemplos">
+<h2 id="exemplos">Exemplos</h2>
+<fieldset class="doc-choice">
+<legend>Tema dos exemplos</legend>
+<label><input type="radio" name="tema" value="neutro" checked> Neutro</label>
+<label><input type="radio" name="tema" value="escuro"> Modo escuro</label>
+</fieldset>
+<div class="doc-example">
+<h3>Com ajuda</h3>
+<p>A ajuda fica entre a etiqueta e o campo e está ligada por aria-describedby.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/campo/com-ajuda.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/campo/com-ajuda.html" title="Exemplo: Com ajuda" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Com ajuda</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Com ajuda</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Com ajuda"><code>&lt;div class=&quot;field&quot;&gt;
+  &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+  &lt;p id=&quot;email-ajuda&quot; class=&quot;field__hint&quot;&gt;Vamos enviar a confirmação para este endereço.&lt;/p&gt;
+  &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot; aria-describedby=&quot;email-ajuda&quot;&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Com erro</h3>
+<p>O erro é acrescentado à ajuda (não a substitui), diz como corrigir e começa por «Erro:» para leitores de ecrã.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/campo/com-erro.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/campo/com-erro.html" title="Exemplo: Com erro" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Com erro</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Com erro</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Com erro"><code>&lt;div class=&quot;field field--error&quot;&gt;
+  &lt;label for=&quot;email-erro-campo&quot;&gt;Email&lt;/label&gt;
+  &lt;p id=&quot;email-erro-ajuda&quot; class=&quot;field__hint&quot;&gt;Vamos enviar a confirmação para este endereço.&lt;/p&gt;
+  &lt;p id=&quot;email-erro-msg&quot; class=&quot;field__error&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Erro: &lt;/span&gt;Escreva um email com este formato: nome@dominio.pt&lt;/p&gt;
+  &lt;input id=&quot;email-erro-campo&quot; name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot; value=&quot;nome.dominio.pt&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;email-erro-ajuda email-erro-msg&quot;&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Só de leitura</h3>
+<p>readonly: focável, copiável e enviado; não editável. A largura sugere o formato.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/campo/so-de-leitura.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/campo/so-de-leitura.html" title="Exemplo: Só de leitura" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Só de leitura</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Só de leitura</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Só de leitura"><code>&lt;div class=&quot;field&quot;&gt;
+  &lt;label for=&quot;nif&quot;&gt;NIF&lt;/label&gt;
+  &lt;input id=&quot;nif&quot; class=&quot;field__input--short&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; value=&quot;123456789&quot; readonly&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Select e área de texto</h3>
+<p>Mesma estrutura. «(opcional)» na etiqueta em vez de asterisco.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/campo/outros-controlos.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/campo/outros-controlos.html" title="Exemplo: Select e área de texto" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Select e área de texto</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Select e área de texto</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Select e área de texto"><code>&lt;div class=&quot;field&quot;&gt;
+  &lt;label for=&quot;pais&quot;&gt;País&lt;/label&gt;
+  &lt;select id=&quot;pais&quot; name=&quot;pais&quot; autocomplete=&quot;country-name&quot;&gt;
+    &lt;option&gt;Portugal&lt;/option&gt;
+    &lt;option&gt;Espanha&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+&lt;div class=&quot;field&quot;&gt;
+  &lt;label for=&quot;mensagem&quot;&gt;Mensagem (opcional)&lt;/label&gt;
+  &lt;textarea id=&quot;mensagem&quot; name=&quot;mensagem&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</details>
+</div>
+<p class="doc-note">Exemplos ilustrativos e sem marca: as cores, a tipografia e os raios vêm dos tokens do tema escolhido.</p>
+</section>
+<section aria-labelledby="escala">
+<h2 id="escala">Escala de texto</h2>
+<ul><li>Etiqueta, ajuda, valor e erro estão em rem; o campo tem altura mínima e cresce com o texto.</li></ul>
+<fieldset class="doc-choice">
+<legend>Tamanho do texto no exemplo</legend>
+<label><input type="radio" name="texto" value="100" checked> 100 %</label>
+<label><input type="radio" name="texto" value="150"> 150 %</label>
+<label><input type="radio" name="texto" value="200"> 200 %</label>
+</fieldset>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/campo/com-erro.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/campo/com-erro.html" title="Exemplo: Campo: escala de texto" data-example-frame data-text-scale></iframe>
+</div>
+</section>
+<section aria-labelledby="variantes">
+<h2 id="variantes">Variantes, estados e tamanho</h2>
+<h3>Estados</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-109">
+<table>
+<caption id="tabela-109" class="visually-hidden">Estados: Campo</caption>
+<thead><tr><th scope="col">Estado</th><th scope="col">Como se obtém</th><th scope="col">Aspeto</th></tr></thead>
+<tbody><tr><th scope="row">Normal</th><td>—</td><td>Borda de 2 px.</td></tr>
+<tr><th scope="row">Foco</th><td><code>:focus-visible</code></td><td>Anel de 2 px com afastamento, também em cores forçadas.</td></tr>
+<tr><th scope="row">Erro</th><td><code>.field--error</code> + <code>aria-invalid</code></td><td>Borda de erro, ícone e mensagem em texto.</td></tr>
+<tr><th scope="row">Só de leitura</th><td><code>readonly</code></td><td>Fundo atenuado; continua focável.</td></tr></tbody>
+</table>
+</div>
+<h3>Tamanho</h3>
+<p>Altura mínima de 48 px e texto de 16 px ou mais (evita o zoom automático do iOS).</p>
+</section>
+
+<section aria-labelledby="codigo">
+<h2 id="codigo">Como usar no código</h2>
+<p>Ligar o CSS dos tokens e do componente. O código completo está no repositório.</p>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: ligar os ficheiros</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: ligar os ficheiros"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/components.css&quot;&gt;
+
+&lt;!-- Tema: por defeito Neutro. Para outro tema: --&gt;
+&lt;html data-theme=&quot;escuro&quot;&gt;</code></pre>
+</div>
+</section>
+<section aria-labelledby="historico">
+<h2 id="historico">Histórico</h2>
+<ul><li>22 dez. 2026 — Ficha migrada da página Doc do Figma (inclui o antigo átomo «Controlo de formulário»).</li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

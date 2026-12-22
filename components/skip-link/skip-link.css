@@ -22,5 +22,5 @@
 @media (prefers-reduced-motion: no-preference) {
   .skip-link { transition: transform 0.15s ease; }
 }
-/* O destino com tabindex="-1" não precisa de anel de foco visível. */
-[tabindex="-1"]:focus { outline: none; }
+/* O destino (class="skip-link-target", tabindex="-1") recebe o foco sem anel: não é um controlo. */
+.skip-link-target:focus { outline: none; }

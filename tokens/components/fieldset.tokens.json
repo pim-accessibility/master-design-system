@@ -1,0 +1,26 @@
+{
+  "$description": "Tokens do Grupo de opções.",
+  "fieldset": {
+    "color": {
+      "$type": "color",
+      "legend": {
+        "$value": "{color.text.default}"
+      },
+      "error": {
+        "$value": "{color.control.error}"
+      },
+      "error-text": {
+        "$value": "{color.text.error}"
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "error-border": {
+        "$value": "{border.width.3}"
+      },
+      "gap": {
+        "$value": "{space.2}"
+      }
+    }
+  }
+}

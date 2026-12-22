@@ -239,6 +239,62 @@
   .checkbox input:focus-visible, .radio input:focus-visible { outline-color: Highlight; }
 }
 
+/* Resumo de erros — recebe o foco ao enviar com 2+ erros; cada link leva ao campo. */
+.error-summary {
+  max-width: 40rem;
+  padding: var(--ds-error-summary-shape-padding);
+  border: var(--ds-error-summary-shape-border-width) solid var(--ds-error-summary-color-border);
+  background: var(--ds-error-summary-color-background);
+  color: var(--ds-error-summary-color-title);
+}
+.error-summary:focus { outline: var(--ds-error-summary-focus-width) solid var(--ds-error-summary-focus-ring); outline-offset: var(--ds-error-summary-focus-offset); }
+.error-summary h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+.error-summary ul { margin: 0; padding-left: 1.25rem; }
+.error-summary a { color: var(--ds-error-summary-color-link); font-weight: 700; }
+.error-summary a:focus-visible { outline: var(--ds-error-summary-focus-width) solid var(--ds-error-summary-focus-ring); outline-offset: 2px; }
+@media (forced-colors: active) { .error-summary { border-color: CanvasText; } }
+
+/* Campo — etiqueta, ajuda e erro ligados ao controlo. Também é a base de Palavra-passe e Código de verificação. */
+.field { display: flex; flex-direction: column; gap: var(--ds-field-shape-gap); max-width: 32rem; color: var(--ds-field-color-label); }
+.field > label { font-weight: 700; }
+.field__hint { margin: 0; color: var(--ds-field-color-hint); overflow-wrap: anywhere; }
+.field__error { overflow-wrap: anywhere; margin: 0; color: var(--ds-field-color-error-text); font-weight: 700; }
+.field__error::before { content: "⚠ "; content: "⚠ " / ""; } /* ícone decorativo: o texto diz «Erro:» */
+
+.field input, .field select, .field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--ds-field-shape-min-height);
+  padding: 0.5rem var(--ds-field-shape-padding-inline);
+  border: var(--ds-field-shape-border-width) solid var(--ds-field-color-border);
+  border-radius: var(--ds-field-shape-radius);
+  background: var(--ds-field-color-background);
+  color: var(--ds-field-color-text);
+  font: inherit;
+  font-size: max(var(--ds-field-text-size), 1rem); /* ≥ 16 px: evita o zoom automático do iOS */
+}
+.field textarea { min-height: 6rem; resize: vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  outline: var(--ds-field-focus-width) solid var(--ds-field-focus-ring);
+  outline-offset: var(--ds-field-focus-offset);
+}
+.field input[readonly] { background: var(--ds-field-color-readonly-background); }
+.field--error input, .field--error select, .field--error textarea { border-color: var(--ds-field-color-error); }
+/* Largura pelo conteúdo esperado (ajuda a perceber o formato) */
+.field input.field__input--short { max-width: 12ch; }
+@media (forced-colors: active) {
+  .field input, .field select, .field textarea { border-color: CanvasText; }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline-color: Highlight; }
+}
+
+/* Grupo de opções — <fieldset> com <legend>; a pergunta é o nome do grupo. */
+.fieldset { margin: 0; padding: 0; border: 0; min-width: 0; color: var(--ds-fieldset-color-legend); }
+.fieldset legend { padding: 0; margin-bottom: var(--ds-fieldset-shape-gap); font-weight: 700; font-size: 1.125rem; }
+.fieldset__hint { margin: 0 0 0.5rem; }
+.fieldset--error { padding-left: 1rem; border-left: var(--ds-fieldset-shape-error-border) solid var(--ds-fieldset-color-error); }
+.fieldset--error > .error-message { padding-left: 0; color: var(--ds-fieldset-color-error-text); }
+@media (forced-colors: active) { .fieldset--error { border-left-color: CanvasText; } }
+
 /* Ícone — decorativo por defeito. Herda a cor do texto (currentColor), também em cores forçadas. */
 .icon {
   display: inline-block;
@@ -272,6 +328,64 @@
   .link:focus-visible { outline-color: Highlight; }
 }
 
+/* Opção em cartão — radio nativo dentro de um <label>; o cartão todo é a área de clique.
+   Seleção com três sinais: borda mais grossa, fundo e o círculo marcado (1.4.1). */
+.option-card {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  padding: var(--ds-option-card-shape-padding);
+  border: var(--ds-option-card-shape-border-width) solid var(--ds-option-card-color-border);
+  border-radius: var(--ds-option-card-shape-radius);
+  background: var(--ds-option-card-color-background);
+  cursor: pointer;
+}
+.option-card input {
+  appearance: none; flex: none; display: grid; place-content: center;
+  width: 24px; height: 24px; margin: 0;
+  border: 2px solid var(--ds-option-card-color-border); border-radius: 50%;
+  background: var(--ds-option-card-color-background);
+}
+.option-card input:checked { border-color: var(--ds-option-card-color-border-selected); }
+.option-card input:checked::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ds-option-card-color-border-selected); }
+.option-card:has(input:checked) {
+  border-width: var(--ds-option-card-shape-border-width-selected);
+  border-color: var(--ds-option-card-color-border-selected);
+  padding: calc(var(--ds-option-card-shape-padding) - var(--ds-option-card-shape-border-width-selected) + var(--ds-option-card-shape-border-width));
+  background: var(--ds-option-card-color-background-selected);
+}
+.option-card:has(input:focus-visible) {
+  outline: var(--ds-option-card-focus-width) solid var(--ds-option-card-focus-ring);
+  outline-offset: var(--ds-option-card-focus-offset);
+}
+.option-card__body { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; flex: 1; min-width: 0; }
+.option-card__title { font-weight: 700; color: var(--ds-option-card-color-title); flex: 1 1 12rem; }
+.option-card__price { font-weight: 700; color: var(--ds-option-card-color-title); }
+.option-card__desc { flex-basis: 100%; color: var(--ds-option-card-color-text); }
+@media (forced-colors: active) {
+  .option-card, .option-card input { border-color: CanvasText; }
+  .option-card:has(input:checked) { border-color: Highlight; }
+  .option-card input:checked::before { forced-color-adjust: none; background: Highlight; }
+  .option-card:has(input:focus-visible) { outline-color: Highlight; }
+}
+
+/* Código de verificação — um só input (colar, preenchimento automático e leitura funcionam). */
+.otp__input {
+  max-width: calc(var(--otp-length, 6) * 1.5ch + 2rem);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.5ch;
+}
+
+/* Palavra-passe com requisitos — usa o Campo e o Botão. */
+.field__group { display: flex; gap: 0.5rem; align-items: stretch; }
+.field__group input { flex: 1 1 auto; min-width: 0; }
+.requirements { margin: 0; padding: 0; list-style: none; color: var(--ds-field-color-hint); }
+.requirements li { display: flex; flex-wrap: wrap; gap: 0 0.5rem; }
+.requirements li::before { content: "○"; content: "○" / ""; }
+.requirements li[data-ok="true"]::before { content: "✓"; content: "✓" / ""; }
+.requirements__status { font-weight: 700; }
+
 /* Link de salto — escondido até receber foco; nunca display:none nem visibility:hidden. */
 .skip-link {
   position: absolute;
@@ -296,8 +410,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .skip-link { transition: transform 0.15s ease; }
 }
-/* O destino com tabindex="-1" não precisa de anel de foco visível. */
-[tabindex="-1"]:focus { outline: none; }
+/* O destino (class="skip-link-target", tabindex="-1") recebe o foco sem anel: não é um controlo. */
+.skip-link-target:focus { outline: none; }
 
 /* Interruptor — <input type="checkbox" role="switch">, desenhado com appearance: none.
    O estado lê-se pela posição do círculo e pelo visto, não só pela cor (1.4.1). */

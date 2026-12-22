@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="neutro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo: Com erro · Campo · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../../dist/components.css">
+<link rel="stylesheet" href="../../assets/exemplo.css">
+<script>
+  // Tema e escala de texto pelo endereço (?tema=…&texto=…), aplicados antes de desenhar a página.
+  const p = new URLSearchParams(location.search);
+  if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
+  if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
+</script>
+<script type="module" src="../../assets/exemplo.js"></script>
+</head>
+<body data-example="com-erro" data-component="field">
+<main class="exemplo">
+<h1 class="visually-hidden">Exemplo: Com erro</h1>
+<div class="field field--error">
+  <label for="email-erro-campo">Email</label>
+  <p id="email-erro-ajuda" class="field__hint">Vamos enviar a confirmação para este endereço.</p>
+  <p id="email-erro-msg" class="field__error"><span class="visually-hidden">Erro: </span>Escreva um email com este formato: nome@dominio.pt</p>
+  <input id="email-erro-campo" name="email" type="email" autocomplete="email" value="nome.dominio.pt" aria-invalid="true" aria-describedby="email-erro-ajuda email-erro-msg">
+</div>
+</main>
+</body>
+</html>

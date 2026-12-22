@@ -1,0 +1,70 @@
+{
+  "$description": "Tokens do Campo (também usados por Palavra-passe e Código de verificação).",
+  "field": {
+    "color": {
+      "$type": "color",
+      "border": {
+        "$value": "{color.control.border}"
+      },
+      "background": {
+        "$value": "{color.surface.page}"
+      },
+      "text": {
+        "$value": "{color.text.default}"
+      },
+      "label": {
+        "$value": "{color.text.default}"
+      },
+      "hint": {
+        "$value": "{color.text.muted}"
+      },
+      "error": {
+        "$value": "{color.control.error}"
+      },
+      "error-text": {
+        "$value": "{color.text.error}"
+      },
+      "readonly-background": {
+        "$value": "{color.surface.subtle}"
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "radius": {
+        "$value": "{radius.sm}"
+      },
+      "border-width": {
+        "$value": "{border.width.2}"
+      },
+      "min-height": {
+        "$value": "{a11y.target.comfortable}"
+      },
+      "padding-inline": {
+        "$value": "{space.3}"
+      },
+      "gap": {
+        "$value": "{space.2}"
+      }
+    },
+    "text": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.100}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.focus.ring}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.offset}"
+      }
+    }
+  }
+}

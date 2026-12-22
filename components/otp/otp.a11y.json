@@ -1,0 +1,15 @@
+{
+  "$description": "Pares de contraste do Código de verificação (usa os tokens do Campo).",
+  "floors": [],
+  "pairs": [
+    {
+      "fg": "field.color.border",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Limite do campo / fundo da página",
+      "estado": "Normal",
+      "obrigatorio": true
+    }
+  ]
+}

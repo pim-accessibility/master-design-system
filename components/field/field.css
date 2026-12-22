@@ -1,0 +1,32 @@
+/* Campo — etiqueta, ajuda e erro ligados ao controlo. Também é a base de Palavra-passe e Código de verificação. */
+.field { display: flex; flex-direction: column; gap: var(--ds-field-shape-gap); max-width: 32rem; color: var(--ds-field-color-label); }
+.field > label { font-weight: 700; }
+.field__hint { margin: 0; color: var(--ds-field-color-hint); overflow-wrap: anywhere; }
+.field__error { overflow-wrap: anywhere; margin: 0; color: var(--ds-field-color-error-text); font-weight: 700; }
+.field__error::before { content: "⚠ "; content: "⚠ " / ""; } /* ícone decorativo: o texto diz «Erro:» */
+
+.field input, .field select, .field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--ds-field-shape-min-height);
+  padding: 0.5rem var(--ds-field-shape-padding-inline);
+  border: var(--ds-field-shape-border-width) solid var(--ds-field-color-border);
+  border-radius: var(--ds-field-shape-radius);
+  background: var(--ds-field-color-background);
+  color: var(--ds-field-color-text);
+  font: inherit;
+  font-size: max(var(--ds-field-text-size), 1rem); /* ≥ 16 px: evita o zoom automático do iOS */
+}
+.field textarea { min-height: 6rem; resize: vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  outline: var(--ds-field-focus-width) solid var(--ds-field-focus-ring);
+  outline-offset: var(--ds-field-focus-offset);
+}
+.field input[readonly] { background: var(--ds-field-color-readonly-background); }
+.field--error input, .field--error select, .field--error textarea { border-color: var(--ds-field-color-error); }
+/* Largura pelo conteúdo esperado (ajuda a perceber o formato) */
+.field input.field__input--short { max-width: 12ch; }
+@media (forced-colors: active) {
+  .field input, .field select, .field textarea { border-color: CanvasText; }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline-color: Highlight; }
+}

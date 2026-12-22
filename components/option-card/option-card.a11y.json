@@ -1,0 +1,75 @@
+{
+  "$description": "Pares de contraste da Opção em cartão.",
+  "floors": [
+    {
+      "token": "option-card.focus.width",
+      "atLeast": "a11y.focus.width",
+      "sc": "2.4.7"
+    }
+  ],
+  "pairs": [
+    {
+      "fg": "option-card.color.border",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Borda do cartão / fundo da página",
+      "estado": "Não selecionado",
+      "obrigatorio": true
+    },
+    {
+      "fg": "option-card.color.border-selected",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Borda do cartão / fundo da página",
+      "estado": "Selecionado",
+      "obrigatorio": true
+    },
+    {
+      "fg": "option-card.color.title",
+      "bg": "option-card.color.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Título e preço / fundo do cartão",
+      "estado": "Não selecionado",
+      "obrigatorio": true
+    },
+    {
+      "fg": "option-card.color.title",
+      "bg": "option-card.color.background-selected",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Título e preço / fundo do cartão",
+      "estado": "Selecionado",
+      "obrigatorio": true
+    },
+    {
+      "fg": "option-card.color.text",
+      "bg": "option-card.color.background-selected",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Descrição / fundo do cartão",
+      "estado": "Selecionado",
+      "obrigatorio": true
+    },
+    {
+      "fg": "option-card.color.border-selected",
+      "bg": "option-card.color.background-selected",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Círculo marcado / fundo do cartão",
+      "estado": "Selecionado",
+      "obrigatorio": true
+    },
+    {
+      "fg": "option-card.focus.ring",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11 · 2.4.7",
+      "par": "Anel de foco / fundo da página",
+      "estado": "Foco",
+      "obrigatorio": true
+    }
+  ]
+}

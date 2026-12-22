@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código de verificação · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+<h3>Moléculas</h3>
+<ul><li><a href="../../componentes/campo/index.html">Campo</a></li><li class="is-open"><a href="../../componentes/codigo-de-verificacao/index.html" aria-current="page">Código de verificação</a><ul><li><a href="../../componentes/codigo-de-verificacao/regras.html">Regras de uso</a></li><li><a href="../../componentes/codigo-de-verificacao/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/codigo-de-verificacao/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/grupo-de-opcoes/index.html">Grupo de opções</a></li><li><a href="../../componentes/opcao-em-cartao/index.html">Opção em cartão</a></li><li><a href="../../componentes/palavra-passe/index.html">Palavra-passe com requisitos</a></li><li><a href="../../componentes/resumo-de-erros/index.html">Resumo de erros</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Código de verificação</a></li>
+
+</ol></nav>
+<h1>Código de verificação</h1>
+<p class="doc-lead">Um só campo para o código enviado por SMS, email ou app, com preenchimento automático e colar.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Molécula</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="exemplos">
+<h2 id="exemplos">Exemplos</h2>
+<fieldset class="doc-choice">
+<legend>Tema dos exemplos</legend>
+<label><input type="radio" name="tema" value="neutro" checked> Neutro</label>
+<label><input type="radio" name="tema" value="escuro"> Modo escuro</label>
+</fieldset>
+<div class="doc-example">
+<h3>Código por SMS</h3>
+<p>autocomplete=&quot;one-time-code&quot;: o iOS e o Android propõem o código recebido. A ajuda diz a validade e há como pedir outro.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/codigo-de-verificacao/codigo.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/codigo-de-verificacao/codigo.html" title="Exemplo: Código por SMS" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Código por SMS</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Código por SMS</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Código por SMS"><code>&lt;div class=&quot;field&quot;&gt;
+  &lt;label for=&quot;codigo&quot;&gt;Código de verificação&lt;/label&gt;
+  &lt;p id=&quot;codigo-ajuda&quot; class=&quot;field__hint&quot;&gt;Enviámos um código de 6 dígitos por SMS. É válido durante 10 minutos.&lt;/p&gt;
+  &lt;input id=&quot;codigo&quot; class=&quot;otp__input&quot; style=&quot;--otp-length:6&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;one-time-code&quot; maxlength=&quot;6&quot; pattern=&quot;[0-9]*&quot; aria-describedby=&quot;codigo-ajuda&quot;&gt;
+&lt;/div&gt;
+&lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;Enviar outro código&lt;/button&gt;</code></pre>
+</div>
+</details>
+</div>
+<p class="doc-note">Exemplos ilustrativos e sem marca: as cores, a tipografia e os raios vêm dos tokens do tema escolhido.</p>
+</section>
+
+
+
+<section aria-labelledby="codigo">
+<h2 id="codigo">Como usar no código</h2>
+<p>Ligar o CSS dos tokens e do componente. O código completo está no repositório.</p>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: ligar os ficheiros</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: ligar os ficheiros"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/components.css&quot;&gt;
+
+&lt;!-- Tema: por defeito Neutro. Para outro tema: --&gt;
+&lt;html data-theme=&quot;escuro&quot;&gt;</code></pre>
+</div>
+</section>
+<section aria-labelledby="historico">
+<h2 id="historico">Histórico</h2>
+<ul><li>22 dez. 2026 — Ficha migrada da página Doc do Figma. Um só input; sem células decorativas.</li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

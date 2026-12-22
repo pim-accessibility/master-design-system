@@ -157,6 +157,11 @@
       "text": {
         "$value": "{color.neutral.0}"
       }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.neutral.300}"
+      }
     }
   },
   "shape": {

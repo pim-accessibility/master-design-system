@@ -1,0 +1,94 @@
+{
+  "$description": "Pares de contraste do Campo.",
+  "floors": [
+    {
+      "token": "field.shape.min-height",
+      "atLeast": "a11y.target.minimum",
+      "sc": "2.5.8"
+    },
+    {
+      "token": "field.text.size",
+      "atLeast": "a11y.text.min-size",
+      "sc": "1.4.4"
+    },
+    {
+      "token": "field.focus.width",
+      "atLeast": "a11y.focus.width",
+      "sc": "2.4.7"
+    }
+  ],
+  "pairs": [
+    {
+      "fg": "field.color.border",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Limite do campo / fundo da página",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "field.color.text",
+      "bg": "field.color.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Valor / fundo do campo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "field.color.text",
+      "bg": "field.color.readonly-background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Valor / fundo do campo",
+      "estado": "Só de leitura",
+      "obrigatorio": true
+    },
+    {
+      "fg": "field.color.label",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Etiqueta / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "field.color.hint",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Ajuda / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "field.color.error",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Limite com erro / fundo",
+      "estado": "Erro",
+      "obrigatorio": true
+    },
+    {
+      "fg": "field.color.error-text",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto do erro / fundo",
+      "estado": "Erro",
+      "obrigatorio": true
+    },
+    {
+      "fg": "field.focus.ring",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11 · 2.4.7",
+      "par": "Anel de foco / fundo da página",
+      "estado": "Foco",
+      "obrigatorio": true
+    }
+  ]
+}

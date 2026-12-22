@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campo: testes de acessibilidade · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+<h3>Moléculas</h3>
+<ul><li class="is-open"><a href="../../componentes/campo/index.html">Campo</a><ul><li><a href="../../componentes/campo/regras.html">Regras de uso</a></li><li><a href="../../componentes/campo/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/campo/testes.html" aria-current="page">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/codigo-de-verificacao/index.html">Código de verificação</a></li><li><a href="../../componentes/grupo-de-opcoes/index.html">Grupo de opções</a></li><li><a href="../../componentes/opcao-em-cartao/index.html">Opção em cartão</a></li><li><a href="../../componentes/palavra-passe/index.html">Palavra-passe com requisitos</a></li><li><a href="../../componentes/resumo-de-erros/index.html">Resumo de erros</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html">Campo</a></li>
+<li><a href="testes.html" aria-current="page">Testes de acessibilidade</a></li>
+</ol></nav>
+<h1>Campo<span class="doc-h1-sub">Testes de acessibilidade</span></h1>
+<p class="doc-lead">Etiqueta, ajuda, controlo e mensagem de erro, ligados entre si. Serve para texto, select, área de texto e campos só de leitura.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Molécula</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="estado">
+<h2 id="estado">Estado de acessibilidade</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-119">
+<table>
+<caption id="tabela-119" class="visually-hidden">Estado dos testes de acessibilidade</caption>
+<thead><tr><th scope="col">Total de testes</th><th scope="col">Passou</th><th scope="col">Condicional</th><th scope="col">Falhou</th><th scope="col">Por testar</th></tr></thead>
+<tbody><tr><th scope="row">14</th><td>7</td><td>1</td><td>0</td><td>6</td></tr></tbody>
+</table>
+</div>
+<ul class="doc-legend">
+<li><strong>Passou (automático):</strong> verificado em cada build; se falhar, a versão não é publicada.</li>
+<li><strong>Condicional:</strong> depende da página onde o componente é usado; tem de ser testado no projeto.</li>
+<li><strong>Por testar:</strong> teste manual ainda não registado nesta versão.</li>
+</ul>
+</section>
+<section aria-labelledby="projeto">
+<h2 id="projeto">Testar no seu projeto</h2>
+<p>Os testes do Design System não garantem que a página final é acessível: o contexto, o conteúdo e a combinação de componentes mudam o resultado. Repita os testes manuais e os condicionais em cada projeto.</p>
+</section>
+<section aria-labelledby="lista">
+<h2 id="lista">Lista de verificação</h2>
+<ul><li><a href="#g-gerais">Testes gerais</a></li><li><a href="#g-escala">Testes de ampliação e escala de texto</a></li><li><a href="#g-teclado">Testes de teclado</a></li><li><a href="#g-leitor">Testes com leitor de ecrã</a></li></ul>
+<section aria-labelledby="g-gerais">
+<h3 id="g-gerais">Testes gerais</h3>
+<h4>Como testar</h4>
+<p>Corridos automaticamente em cada build: o validador mede os tokens e o axe-core analisa as páginas dos exemplos em todos os temas.</p>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-120">
+<table>
+<caption id="tabela-120" class="visually-hidden">Testes gerais</caption>
+<thead><tr><th scope="col">Teste</th><th scope="col">Nível</th><th scope="col">Critério</th><th scope="col">Estado</th><th scope="col">Último teste</th></tr></thead>
+<tbody><tr><th scope="row">Contraste<br><span class="doc-muted doc-normal">Etiqueta, valor, ajuda e erro com pelo menos 4,5:1; limite do campo com pelo menos 3:1, em todos os temas.</span></th><td>AA</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">1.4.3</a></td><td><span class="doc-status doc-status--auto">Passou (automático)</span></td><td>Em cada build (v0.1.0)</td></tr>
+<tr><th scope="row">Contraste do foco<br><span class="doc-muted doc-normal">O anel de foco tem pelo menos 3:1 com o fundo da página, em todos os temas.</span></th><td>AA</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">1.4.11</a></td><td><span class="doc-status doc-status--auto">Passou (automático)</span></td><td>Em cada build (v0.1.0)</td></tr>
+<tr><th scope="row">Tamanho do alvo<br><span class="doc-muted doc-normal">O alvo nunca fica abaixo de 24 × 24 px em nenhum tema.</span></th><td>AA</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">2.5.8</a></td><td><span class="doc-status doc-status--auto">Passou (automático)</span></td><td>Em cada build (v0.1.0)</td></tr>
+<tr><th scope="row">Sem erros axe-core<br><span class="doc-muted doc-normal">Nenhuma violação das regras WCAG 2.2 A e AA do axe-core nos exemplos, em todos os temas.</span></th><td>A/AA</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html">4.1.2</a></td><td><span class="doc-status doc-status--auto">Passou (automático)</span></td><td>Em cada build (v0.1.0)</td></tr>
+<tr><th scope="row">Erro sem cor<br><span class="doc-muted doc-normal">O erro tem ícone e texto, não só a borda.</span></th><td>A</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">1.4.1</a></td><td><span class="doc-status doc-status--manual">Por testar</span></td><td>—</td></tr>
+<tr><th scope="row">Preenchimento automático<br><span class="doc-muted doc-normal">O navegador propõe os dados guardados (email, nome, país).</span></th><td>AA</td><td>1.3.5</td><td><span class="doc-status doc-status--manual">Por testar</span></td><td>—</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="g-escala">
+<h3 id="g-escala">Testes de ampliação e escala de texto</h3>
+<h4>Como testar</h4>
+<p>Automático: reflow a 320 px, texto a 200 % e espaçamento do texto. Manual: zoom do navegador a 200 % e 400 % (Ctrl ou Cmd e +) e tamanho de letra do sistema no máximo.</p>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-121">
+<table>
+<caption id="tabela-121" class="visually-hidden">Testes de ampliação e escala de texto</caption>
+<thead><tr><th scope="col">Teste</th><th scope="col">Nível</th><th scope="col">Critério</th><th scope="col">Estado</th><th scope="col">Último teste</th></tr></thead>
+<tbody><tr><th scope="row">Reflow a 320 px<br><span class="doc-muted doc-normal">Sem deslocamento horizontal a 320 px.</span></th><td>AA</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">1.4.10</a></td><td><span class="doc-status doc-status--auto">Passou (automático)</span></td><td>Em cada build (v0.1.0)</td></tr>
+<tr><th scope="row">Texto a 200 %<br><span class="doc-muted doc-normal">Com o texto a 200 %, nenhum texto é cortado.</span></th><td>AA</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html">1.4.4</a></td><td><span class="doc-status doc-status--auto">Passou (automático)</span></td><td>Em cada build (v0.1.0)</td></tr>
+<tr><th scope="row">Espaçamento do texto<br><span class="doc-muted doc-normal">Com mais entrelinha e espaçamento entre letras e palavras, nada se perde.</span></th><td>AA</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html">1.4.12</a></td><td><span class="doc-status doc-status--auto">Passou (automático)</span></td><td>Em cada build (v0.1.0)</td></tr>
+<tr><th scope="row">Zoom do navegador a 400 %<br><span class="doc-muted doc-normal">Com zoom a 400 %, o componente continua visível e utilizável.</span></th><td>AA</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">1.4.10</a></td><td><span class="doc-status doc-status--manual">Por testar</span></td><td>—</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="g-teclado">
+<h3 id="g-teclado">Testes de teclado</h3>
+<h4>Como testar</h4>
+<p>Sem rato: Tab e Shift + Tab para navegar; Enter, Espaço e setas conforme o componente. Confirmar a ordem, o foco visível e que nada fica tapado.</p>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-122">
+<table>
+<caption id="tabela-122" class="visually-hidden">Testes de teclado</caption>
+<thead><tr><th scope="col">Teste</th><th scope="col">Nível</th><th scope="col">Critério</th><th scope="col">Estado</th><th scope="col">Último teste</th></tr></thead>
+<tbody><tr><th scope="row">Colar funciona<br><span class="doc-muted doc-normal">É possível colar em todos os campos.</span></th><td>AA</td><td>3.3.8</td><td><span class="doc-status doc-status--manual">Por testar</span></td><td>—</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="g-leitor">
+<h3 id="g-leitor">Testes com leitor de ecrã</h3>
+<h4>Como testar</h4>
+<p>NVDA com Firefox ou Chrome (Windows) e VoiceOver com Safari (macOS e iOS). Navegar com Tab e com o cursor de leitura e ouvir o que é anunciado.</p>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-123">
+<table>
+<caption id="tabela-123" class="visually-hidden">Testes com leitor de ecrã</caption>
+<thead><tr><th scope="col">Teste</th><th scope="col">Nível</th><th scope="col">Critério</th><th scope="col">Estado</th><th scope="col">Último teste</th></tr></thead>
+<tbody><tr><th scope="row">Etiqueta e ajuda lidas<br><span class="doc-muted doc-normal">Ao entrar no campo, o leitor lê a etiqueta e a ajuda.</span></th><td>A</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html">1.3.1</a></td><td><span class="doc-status doc-status--manual">Por testar</span></td><td>—</td></tr>
+<tr><th scope="row">Erro lido<br><span class="doc-muted doc-normal">Com erro: «inválido» e a mensagem.</span></th><td>A</td><td>3.3.1</td><td><span class="doc-status doc-status--manual">Por testar</span></td><td>—</td></tr>
+<tr><th scope="row">Mensagens de erro úteis<br><span class="doc-muted doc-normal">Cada mensagem diz como corrigir. Depende do conteúdo do projeto.</span></th><td>AA</td><td>3.3.3</td><td><span class="doc-status doc-status--condicional">Condicional</span></td><td>—</td></tr></tbody>
+</table>
+</div>
+</section>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

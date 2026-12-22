@@ -1,0 +1,7 @@
+/* Grupo de opções — <fieldset> com <legend>; a pergunta é o nome do grupo. */
+.fieldset { margin: 0; padding: 0; border: 0; min-width: 0; color: var(--ds-fieldset-color-legend); }
+.fieldset legend { padding: 0; margin-bottom: var(--ds-fieldset-shape-gap); font-weight: 700; font-size: 1.125rem; }
+.fieldset__hint { margin: 0 0 0.5rem; }
+.fieldset--error { padding-left: 1rem; border-left: var(--ds-fieldset-shape-error-border) solid var(--ds-fieldset-color-error); }
+.fieldset--error > .error-message { padding-left: 0; color: var(--ds-fieldset-color-error-text); }
+@media (forced-colors: active) { .fieldset--error { border-left-color: CanvasText; } }

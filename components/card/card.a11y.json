@@ -1,0 +1,39 @@
+{
+  "$description": "Pares de contraste do Cartão.",
+  "floors": [
+    {
+      "token": "card.focus.width",
+      "atLeast": "a11y.focus.width",
+      "sc": "2.4.7"
+    }
+  ],
+  "pairs": [
+    {
+      "fg": "card.color.title",
+      "bg": "card.color.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Título (link) / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "card.color.text",
+      "bg": "card.color.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "card.focus.ring",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11 · 2.4.7",
+      "par": "Anel de foco do cartão / fundo",
+      "estado": "Foco",
+      "obrigatorio": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+/* Medidor — <meter> nativo com aspeto próprio; o valor também em texto. */
+.meter { display: grid; gap: 0.25rem; max-width: 24rem; color: var(--ds-meter-color-text); }
+.meter label, .meter__label { font-weight: 700; }
+.meter meter {
+  appearance: none; width: 100%; height: var(--ds-meter-shape-height);
+  border: 1px solid var(--ds-meter-color-track-border); border-radius: 999px; background: var(--ds-meter-color-track); overflow: hidden;
+}
+.meter meter::-webkit-meter-bar { background: var(--ds-meter-color-track); border: 0; border-radius: 999px; height: 100%; }
+.meter meter::-webkit-meter-optimum-value, .meter meter::-webkit-meter-suboptimum-value, .meter meter::-webkit-meter-even-less-good-value { background: var(--ds-meter-color-fill); border-radius: 999px; }
+.meter meter::-moz-meter-bar { background: var(--ds-meter-color-fill); border-radius: 999px; }
+.meter__value { margin: 0; }

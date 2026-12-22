@@ -1,0 +1,26 @@
+{
+  "$description": "Tokens do Medidor.",
+  "meter": {
+    "color": {
+      "$type": "color",
+      "fill": {
+        "$value": "{color.control.checked}"
+      },
+      "track": {
+        "$value": "{color.surface.subtle}"
+      },
+      "track-border": {
+        "$value": "{color.control.border}"
+      },
+      "text": {
+        "$value": "{color.text.default}"
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "height": {
+        "$value": "{space.4}"
+      }
+    }
+  }
+}

@@ -125,6 +125,17 @@
   --ds-accordion-focus-ring: var(--ds-color-focus-ring);
   --ds-accordion-focus-width: var(--ds-a11y-focus-width);
   --ds-accordion-focus-offset: var(--ds-a11y-focus-offset);
+  --ds-alert-color-success-background: var(--ds-color-status-success-background);
+  --ds-alert-color-success-text: var(--ds-color-status-success-text);
+  --ds-alert-color-warning-background: var(--ds-color-status-warning-background);
+  --ds-alert-color-warning-text: var(--ds-color-status-warning-text);
+  --ds-alert-color-danger-background: var(--ds-color-status-danger-background);
+  --ds-alert-color-danger-text: var(--ds-color-status-danger-text);
+  --ds-alert-color-info-background: var(--ds-color-status-info-background);
+  --ds-alert-color-info-text: var(--ds-color-status-info-text);
+  --ds-alert-shape-border-width: var(--ds-border-width-3);
+  --ds-alert-shape-padding: var(--ds-space-4);
+  --ds-alert-shape-radius: var(--ds-radius-sm);
   --ds-badge-color-neutral-background: var(--ds-color-status-neutral-background);
   --ds-badge-color-neutral-text: var(--ds-color-status-neutral-text);
   --ds-badge-color-success-background: var(--ds-color-status-success-background);
@@ -140,6 +151,9 @@
   --ds-badge-shape-border-width: var(--ds-border-width-1);
   --ds-badge-text-size: var(--ds-font-size-100);
   --ds-badge-text-weight: var(--ds-font-weight-semibold);
+  --ds-breadcrumbs-color-link: var(--ds-color-link-default);
+  --ds-breadcrumbs-color-current: var(--ds-color-text-default);
+  --ds-breadcrumbs-color-separator: var(--ds-color-text-muted);
   --ds-button-primary-background: var(--ds-color-action-primary-background);
   --ds-button-primary-background-hover: var(--ds-color-action-primary-background-hover);
   --ds-button-primary-background-active: var(--ds-color-action-primary-background-active);
@@ -165,6 +179,16 @@
   --ds-button-text-weight: var(--ds-font-weight-semibold);
   --ds-button-text-family: var(--ds-typography-family-base);
   --ds-button-motion-duration: var(--ds-duration-fast);
+  --ds-card-color-background: var(--ds-color-surface-page);
+  --ds-card-color-border: var(--ds-color-border-subtle);
+  --ds-card-color-title: var(--ds-color-link-default);
+  --ds-card-color-text: var(--ds-color-text-default);
+  --ds-card-color-image: var(--ds-color-surface-subtle);
+  --ds-card-shape-radius: var(--ds-radius-md);
+  --ds-card-shape-padding: var(--ds-space-4);
+  --ds-card-focus-ring: var(--ds-color-focus-ring);
+  --ds-card-focus-width: var(--ds-a11y-focus-width);
+  --ds-card-focus-offset: var(--ds-a11y-focus-offset);
   --ds-checkbox-color-border: var(--ds-color-control-border);
   --ds-checkbox-color-background: var(--ds-color-surface-page);
   --ds-checkbox-color-checked: var(--ds-color-control-checked);
@@ -234,6 +258,11 @@
   --ds-link-focus-ring: var(--ds-color-focus-ring);
   --ds-link-focus-width: var(--ds-a11y-focus-width);
   --ds-link-focus-offset: var(--ds-a11y-focus-offset);
+  --ds-meter-color-fill: var(--ds-color-control-checked);
+  --ds-meter-color-track: var(--ds-color-surface-subtle);
+  --ds-meter-color-track-border: var(--ds-color-control-border);
+  --ds-meter-color-text: var(--ds-color-text-default);
+  --ds-meter-shape-height: var(--ds-space-4);
   --ds-option-card-color-border: var(--ds-color-control-border);
   --ds-option-card-color-border-selected: var(--ds-color-control-checked);
   --ds-option-card-color-background: var(--ds-color-surface-page);
@@ -247,6 +276,9 @@
   --ds-option-card-focus-ring: var(--ds-color-focus-ring);
   --ds-option-card-focus-width: var(--ds-a11y-focus-width);
   --ds-option-card-focus-offset: var(--ds-a11y-focus-offset);
+  --ds-price-table-color-text: var(--ds-color-text-default);
+  --ds-price-table-color-border: var(--ds-color-border-subtle);
+  --ds-price-table-color-discount: var(--ds-color-status-success-text);
   --ds-skip-link-color-background: var(--ds-color-inverse-background);
   --ds-skip-link-color-text: var(--ds-color-inverse-text);
   --ds-skip-link-shape-padding: var(--ds-space-4);
@@ -256,6 +288,12 @@
   --ds-stepper-color-label: var(--ds-color-text-default);
   --ds-stepper-color-value: var(--ds-color-text-default);
   --ds-stepper-shape-gap: var(--ds-space-3);
+  --ds-steps-color-done: var(--ds-color-link-default);
+  --ds-steps-color-current: var(--ds-color-text-default);
+  --ds-steps-color-upcoming: var(--ds-color-text-muted);
+  --ds-steps-color-marker: var(--ds-color-control-checked);
+  --ds-steps-color-marker-text: var(--ds-color-control-on-checked);
+  --ds-steps-color-marker-border: var(--ds-color-control-border);
   --ds-switch-color-track-off: var(--ds-color-control-track-off);
   --ds-switch-color-track-on: var(--ds-color-control-checked);
   --ds-switch-color-thumb: var(--ds-color-control-thumb);
@@ -278,6 +316,12 @@
   --ds-tabs-focus-ring: var(--ds-color-focus-ring);
   --ds-tabs-focus-width: var(--ds-a11y-focus-width);
   --ds-tabs-focus-offset: var(--ds-a11y-focus-offset);
+  --ds-toast-color-background: var(--ds-color-inverse-background);
+  --ds-toast-color-text: var(--ds-color-inverse-text);
+  --ds-toast-shape-padding: var(--ds-space-4);
+  --ds-toast-shape-radius: var(--ds-radius-md);
+  --ds-toast-focus-ring: var(--ds-color-inverse-text);
+  --ds-toast-focus-width: var(--ds-a11y-focus-width);
 }
 
 /* Tema: Modo escuro — Tema genérico escuro e quente: laranja de marca com texto escuro, cantos em pílula, Atkinson Hyperlegible Next. */
@@ -333,6 +377,17 @@
   --ds-accordion-focus-ring: var(--ds-color-focus-ring);
   --ds-accordion-focus-width: var(--ds-a11y-focus-width);
   --ds-accordion-focus-offset: var(--ds-a11y-focus-offset);
+  --ds-alert-color-success-background: var(--ds-color-status-success-background);
+  --ds-alert-color-success-text: var(--ds-color-status-success-text);
+  --ds-alert-color-warning-background: var(--ds-color-status-warning-background);
+  --ds-alert-color-warning-text: var(--ds-color-status-warning-text);
+  --ds-alert-color-danger-background: var(--ds-color-status-danger-background);
+  --ds-alert-color-danger-text: var(--ds-color-status-danger-text);
+  --ds-alert-color-info-background: var(--ds-color-status-info-background);
+  --ds-alert-color-info-text: var(--ds-color-status-info-text);
+  --ds-alert-shape-border-width: var(--ds-border-width-3);
+  --ds-alert-shape-padding: var(--ds-space-4);
+  --ds-alert-shape-radius: var(--ds-radius-sm);
   --ds-badge-color-neutral-background: var(--ds-color-status-neutral-background);
   --ds-badge-color-neutral-text: var(--ds-color-status-neutral-text);
   --ds-badge-color-success-background: var(--ds-color-status-success-background);
@@ -348,6 +403,9 @@
   --ds-badge-shape-border-width: var(--ds-border-width-1);
   --ds-badge-text-size: var(--ds-font-size-100);
   --ds-badge-text-weight: var(--ds-font-weight-semibold);
+  --ds-breadcrumbs-color-link: var(--ds-color-link-default);
+  --ds-breadcrumbs-color-current: var(--ds-color-text-default);
+  --ds-breadcrumbs-color-separator: var(--ds-color-text-muted);
   --ds-button-primary-background: var(--ds-color-action-primary-background);
   --ds-button-primary-background-hover: var(--ds-color-action-primary-background-hover);
   --ds-button-primary-background-active: var(--ds-color-action-primary-background-active);
@@ -373,6 +431,16 @@
   --ds-button-text-weight: var(--ds-font-weight-semibold);
   --ds-button-text-family: var(--ds-typography-family-base);
   --ds-button-motion-duration: var(--ds-duration-fast);
+  --ds-card-color-background: var(--ds-color-surface-page);
+  --ds-card-color-border: var(--ds-color-border-subtle);
+  --ds-card-color-title: var(--ds-color-link-default);
+  --ds-card-color-text: var(--ds-color-text-default);
+  --ds-card-color-image: var(--ds-color-surface-subtle);
+  --ds-card-shape-radius: var(--ds-radius-md);
+  --ds-card-shape-padding: var(--ds-space-4);
+  --ds-card-focus-ring: var(--ds-color-focus-ring);
+  --ds-card-focus-width: var(--ds-a11y-focus-width);
+  --ds-card-focus-offset: var(--ds-a11y-focus-offset);
   --ds-checkbox-color-border: var(--ds-color-control-border);
   --ds-checkbox-color-background: var(--ds-color-surface-page);
   --ds-checkbox-color-checked: var(--ds-color-control-checked);
@@ -442,6 +510,11 @@
   --ds-link-focus-ring: var(--ds-color-focus-ring);
   --ds-link-focus-width: var(--ds-a11y-focus-width);
   --ds-link-focus-offset: var(--ds-a11y-focus-offset);
+  --ds-meter-color-fill: var(--ds-color-control-checked);
+  --ds-meter-color-track: var(--ds-color-surface-subtle);
+  --ds-meter-color-track-border: var(--ds-color-control-border);
+  --ds-meter-color-text: var(--ds-color-text-default);
+  --ds-meter-shape-height: var(--ds-space-4);
   --ds-option-card-color-border: var(--ds-color-control-border);
   --ds-option-card-color-border-selected: var(--ds-color-control-checked);
   --ds-option-card-color-background: var(--ds-color-surface-page);
@@ -455,6 +528,9 @@
   --ds-option-card-focus-ring: var(--ds-color-focus-ring);
   --ds-option-card-focus-width: var(--ds-a11y-focus-width);
   --ds-option-card-focus-offset: var(--ds-a11y-focus-offset);
+  --ds-price-table-color-text: var(--ds-color-text-default);
+  --ds-price-table-color-border: var(--ds-color-border-subtle);
+  --ds-price-table-color-discount: var(--ds-color-status-success-text);
   --ds-skip-link-color-background: var(--ds-color-inverse-background);
   --ds-skip-link-color-text: var(--ds-color-inverse-text);
   --ds-skip-link-shape-padding: var(--ds-space-4);
@@ -464,6 +540,12 @@
   --ds-stepper-color-label: var(--ds-color-text-default);
   --ds-stepper-color-value: var(--ds-color-text-default);
   --ds-stepper-shape-gap: var(--ds-space-3);
+  --ds-steps-color-done: var(--ds-color-link-default);
+  --ds-steps-color-current: var(--ds-color-text-default);
+  --ds-steps-color-upcoming: var(--ds-color-text-muted);
+  --ds-steps-color-marker: var(--ds-color-control-checked);
+  --ds-steps-color-marker-text: var(--ds-color-control-on-checked);
+  --ds-steps-color-marker-border: var(--ds-color-control-border);
   --ds-switch-color-track-off: var(--ds-color-control-track-off);
   --ds-switch-color-track-on: var(--ds-color-control-checked);
   --ds-switch-color-thumb: var(--ds-color-control-thumb);
@@ -486,5 +568,11 @@
   --ds-tabs-focus-ring: var(--ds-color-focus-ring);
   --ds-tabs-focus-width: var(--ds-a11y-focus-width);
   --ds-tabs-focus-offset: var(--ds-a11y-focus-offset);
+  --ds-toast-color-background: var(--ds-color-inverse-background);
+  --ds-toast-color-text: var(--ds-color-inverse-text);
+  --ds-toast-shape-padding: var(--ds-space-4);
+  --ds-toast-shape-radius: var(--ds-radius-md);
+  --ds-toast-focus-ring: var(--ds-color-inverse-text);
+  --ds-toast-focus-width: var(--ds-a11y-focus-width);
 }
 

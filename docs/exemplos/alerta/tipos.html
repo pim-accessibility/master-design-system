@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="neutro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo: Sucesso, aviso e informação · Alerta · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../../dist/components.css">
+<link rel="stylesheet" href="../../assets/exemplo.css">
+<script>
+  // Tema e escala de texto pelo endereço (?tema=…&texto=…), aplicados antes de desenhar a página.
+  const p = new URLSearchParams(location.search);
+  if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
+  if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
+</script>
+<script type="module" src="../../assets/exemplo.js"></script>
+</head>
+<body data-example="tipos" data-component="alert">
+<main class="exemplo">
+<h1 class="visually-hidden">Exemplo: Sucesso, aviso e informação</h1>
+<div class="alert alert--success"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-1.5 13.6 6.8-6.8-1.4-1.4-5.4 5.4-2.3-2.3-1.4 1.4 3.7 3.7Z"/></svg><p><strong>Sucesso:</strong> o pedido foi enviado.</p></div>
+<div class="alert alert--warning"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 1 21h22L12 2Zm1 15h-2v-2h2v2Zm0-4h-2V9h2v4Z"/></svg><p><strong>Aviso:</strong> o seu cartão expira este mês.</p></div>
+<div class="alert"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm1 8h-2v7h2v-7Zm0-4h-2v2h2V6Z"/></svg><p><strong>Informação:</strong> o serviço estará indisponível no domingo, das 2h às 4h.</p></div>
+</main>
+</body>
+</html>

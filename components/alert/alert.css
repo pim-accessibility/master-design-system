@@ -1,0 +1,15 @@
+/* Alerta — o tipo diz-se em palavra e ícone; a cor só reforça. */
+.alert {
+  --_bg: var(--ds-alert-color-info-background); --_fg: var(--ds-alert-color-info-text);
+  display: flex; gap: 0.75rem; align-items: flex-start;
+  box-sizing: border-box; max-width: 40rem; padding: var(--ds-alert-shape-padding);
+  border-left: var(--ds-alert-shape-border-width) solid var(--_fg);
+  border-radius: var(--ds-alert-shape-radius);
+  background: var(--_bg); color: var(--_fg);
+}
+.alert p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.alert .icon { flex: none; fill: currentColor; }
+.alert--success { --_bg: var(--ds-alert-color-success-background); --_fg: var(--ds-alert-color-success-text); }
+.alert--warning { --_bg: var(--ds-alert-color-warning-background); --_fg: var(--ds-alert-color-warning-text); }
+.alert--error   { --_bg: var(--ds-alert-color-danger-background);  --_fg: var(--ds-alert-color-danger-text); }
+@media (forced-colors: active) { .alert { border: 1px solid CanvasText; border-left-width: var(--ds-alert-shape-border-width); } }

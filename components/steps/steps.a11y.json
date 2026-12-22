@@ -1,0 +1,60 @@
+{
+  "$description": "Pares de contraste dos Passos.",
+  "floors": [],
+  "pairs": [
+    {
+      "fg": "steps.color.done",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Passo feito (link) / fundo",
+      "estado": "Feito",
+      "obrigatorio": true
+    },
+    {
+      "fg": "steps.color.current",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Passo atual / fundo",
+      "estado": "Atual",
+      "obrigatorio": true
+    },
+    {
+      "fg": "steps.color.upcoming",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Passo futuro / fundo",
+      "estado": "Futuro",
+      "obrigatorio": true
+    },
+    {
+      "fg": "steps.color.marker",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Marcador / fundo",
+      "estado": "Feito e atual",
+      "obrigatorio": true
+    },
+    {
+      "fg": "steps.color.marker-text",
+      "bg": "steps.color.marker",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Visto / marcador",
+      "estado": "Feito",
+      "obrigatorio": true
+    },
+    {
+      "fg": "steps.color.marker-border",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Borda do marcador / fundo",
+      "estado": "Futuro",
+      "obrigatorio": true
+    }
+  ]
+}

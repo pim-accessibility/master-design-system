@@ -1,0 +1,16 @@
+/* Cartão — um só link esticado (o do título); botões à parte, por cima do link. */
+.card {
+  position: relative; display: flex; flex-direction: column; gap: 0.5rem;
+  max-width: 18rem; padding: var(--ds-card-shape-padding);
+  border: 1px solid var(--ds-card-color-border); border-radius: var(--ds-card-shape-radius);
+  background: var(--ds-card-color-background); color: var(--ds-card-color-text);
+}
+.card__title { order: 2; margin: 0; font-size: 1.125rem; }
+.card__title a { color: var(--ds-card-color-title); }
+.card__title a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* link esticado */
+.card__image { order: 1; width: 100%; aspect-ratio: 16 / 9; border-radius: calc(var(--ds-card-shape-radius) / 2); background: var(--ds-card-color-image); object-fit: cover; }
+.card__price { order: 3; margin: 0; font-weight: 700; }
+.card__action { order: 4; position: relative; z-index: 1; align-self: flex-start; }
+.card:focus-within:has(.card__title a:focus-visible) { outline: var(--ds-card-focus-width) solid var(--ds-card-focus-ring); outline-offset: var(--ds-card-focus-offset); }
+.card__title a:focus-visible { outline: none; }
+@media (forced-colors: active) { .card { border-color: CanvasText; } .card:focus-within { outline-color: Highlight; } }

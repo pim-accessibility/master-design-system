@@ -1,0 +1,24 @@
+{
+  "$description": "Pares de contraste da Tabela de preço.",
+  "floors": [],
+  "pairs": [
+    {
+      "fg": "price-table.color.text",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Linhas e total / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "price-table.color.discount",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Desconto / fundo",
+      "estado": "Desconto",
+      "obrigatorio": true
+    }
+  ]
+}

@@ -36,6 +36,22 @@
   .accordion__heading button:focus-visible { outline-color: Highlight; }
 }
 
+/* Alerta — o tipo diz-se em palavra e ícone; a cor só reforça. */
+.alert {
+  --_bg: var(--ds-alert-color-info-background); --_fg: var(--ds-alert-color-info-text);
+  display: flex; gap: 0.75rem; align-items: flex-start;
+  box-sizing: border-box; max-width: 40rem; padding: var(--ds-alert-shape-padding);
+  border-left: var(--ds-alert-shape-border-width) solid var(--_fg);
+  border-radius: var(--ds-alert-shape-radius);
+  background: var(--_bg); color: var(--_fg);
+}
+.alert p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.alert .icon { flex: none; fill: currentColor; }
+.alert--success { --_bg: var(--ds-alert-color-success-background); --_fg: var(--ds-alert-color-success-text); }
+.alert--warning { --_bg: var(--ds-alert-color-warning-background); --_fg: var(--ds-alert-color-warning-text); }
+.alert--error   { --_bg: var(--ds-alert-color-danger-background);  --_fg: var(--ds-alert-color-danger-text); }
+@media (forced-colors: active) { .alert { border: 1px solid CanvasText; border-left-width: var(--ds-alert-shape-border-width); } }
+
 /* Insígnia — o estado está no texto; a cor só reforça (1.4.1). */
 .badge {
   --_bg: var(--ds-badge-color-neutral-background);
@@ -57,6 +73,14 @@
 .badge--info    { --_bg: var(--ds-badge-color-info-background);    --_fg: var(--ds-badge-color-info-text); }
 /* Em cores forçadas, a borda mantém a forma visível. */
 @media (forced-colors: active) { .badge { border-color: CanvasText; } }
+
+/* Breadcrumbs — <nav> com nome e <ol>; separador em CSS (não é lido). */
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.breadcrumbs li { display: flex; align-items: center; gap: 0.25rem; }
+.breadcrumbs li + li::before { content: "›"; content: "›" / ""; color: var(--ds-breadcrumbs-color-separator); }
+.breadcrumbs a { color: var(--ds-breadcrumbs-color-link); text-underline-offset: 0.15em; }
+.breadcrumbs a[aria-current="page"] { color: var(--ds-breadcrumbs-color-current); font-weight: 700; }
+.breadcrumbs a:focus-visible { outline: 2px solid var(--ds-color-focus-ring); outline-offset: 2px; }
 
 /* Botão — Master Design System
    Só usa variáveis --ds-button-* (tokens do componente). Nenhuma cor fixa.
@@ -187,6 +211,23 @@
   .button:focus-visible { outline-color: Highlight; }
   .button[aria-disabled="true"], .button:disabled { color: GrayText; border-color: GrayText; }
 }
+
+/* Cartão — um só link esticado (o do título); botões à parte, por cima do link. */
+.card {
+  position: relative; display: flex; flex-direction: column; gap: 0.5rem;
+  max-width: 18rem; padding: var(--ds-card-shape-padding);
+  border: 1px solid var(--ds-card-color-border); border-radius: var(--ds-card-shape-radius);
+  background: var(--ds-card-color-background); color: var(--ds-card-color-text);
+}
+.card__title { order: 2; margin: 0; font-size: 1.125rem; }
+.card__title a { color: var(--ds-card-color-title); }
+.card__title a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* link esticado */
+.card__image { order: 1; width: 100%; aspect-ratio: 16 / 9; border-radius: calc(var(--ds-card-shape-radius) / 2); background: var(--ds-card-color-image); object-fit: cover; }
+.card__price { order: 3; margin: 0; font-weight: 700; }
+.card__action { order: 4; position: relative; z-index: 1; align-self: flex-start; }
+.card:focus-within:has(.card__title a:focus-visible) { outline: var(--ds-card-focus-width) solid var(--ds-card-focus-ring); outline-offset: var(--ds-card-focus-offset); }
+.card__title a:focus-visible { outline: none; }
+@media (forced-colors: active) { .card { border-color: CanvasText; } .card:focus-within { outline-color: Highlight; } }
 
 /* Caixa de verificação e Radio — input nativo, desenhado por cima com appearance: none.
    O input continua a ser o elemento real (foco, estado, teclado). */
@@ -371,6 +412,18 @@
   .link:focus-visible { outline-color: Highlight; }
 }
 
+/* Medidor — <meter> nativo com aspeto próprio; o valor também em texto. */
+.meter { display: grid; gap: 0.25rem; max-width: 24rem; color: var(--ds-meter-color-text); }
+.meter label, .meter__label { font-weight: 700; }
+.meter meter {
+  appearance: none; width: 100%; height: var(--ds-meter-shape-height);
+  border: 1px solid var(--ds-meter-color-track-border); border-radius: 999px; background: var(--ds-meter-color-track); overflow: hidden;
+}
+.meter meter::-webkit-meter-bar { background: var(--ds-meter-color-track); border: 0; border-radius: 999px; height: 100%; }
+.meter meter::-webkit-meter-optimum-value, .meter meter::-webkit-meter-suboptimum-value, .meter meter::-webkit-meter-even-less-good-value { background: var(--ds-meter-color-fill); border-radius: 999px; }
+.meter meter::-moz-meter-bar { background: var(--ds-meter-color-fill); border-radius: 999px; }
+.meter__value { margin: 0; }
+
 /* Opção em cartão — radio nativo dentro de um <label>; o cartão todo é a área de clique.
    Seleção com três sinais: borda mais grossa, fundo e o círculo marcado (1.4.1). */
 .option-card {
@@ -429,6 +482,13 @@
 .requirements li[data-ok="true"]::before { content: "✓"; content: "✓" / ""; }
 .requirements__status { font-weight: 700; }
 
+/* Tabela de preço — <table> com <th scope="row">; total no <tfoot>, por peso. */
+.price-table { width: 100%; max-width: 28rem; border-collapse: collapse; color: var(--ds-price-table-color-text); }
+.price-table th, .price-table td { padding: 0.5rem 0; border-bottom: 1px solid var(--ds-price-table-color-border); text-align: left; font-weight: 400; vertical-align: top; }
+.price-table td { text-align: right; white-space: nowrap; }
+.price-table .is-discount td { color: var(--ds-price-table-color-discount); }
+.price-table tfoot th, .price-table tfoot td { font-weight: 700; font-size: 1.125rem; border-bottom: 0; padding-top: 0.75rem; }
+
 /* Link de salto — escondido até receber foco; nunca display:none nem visibility:hidden. */
 .skip-link {
   position: absolute;
@@ -458,9 +518,25 @@
 
 /* Contador — dois botões e um valor; os botões no limite ficam aria-disabled (mantêm o foco). */
 .stepper { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-stepper-shape-gap); color: var(--ds-stepper-color-label); }
-.stepper__label { flex: 1 1 8rem; font-weight: 700; }
+.stepper__label { margin-right: 0.5rem; font-weight: 700; }
 .stepper output { min-width: 2ch; text-align: center; font-size: 1.25rem; font-weight: 700; color: var(--ds-stepper-color-value); }
 .stepper .button[aria-disabled="true"] { opacity: 0.6; }
+
+/* Passos — lista ordenada; atual com aria-current="step"; feitos são links. Estado por número, visto e peso, não só cor. */
+.steps ol { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; counter-reset: passo; }
+.steps li { display: flex; align-items: center; gap: 0.5rem; counter-increment: passo; color: var(--ds-steps-color-upcoming); }
+.steps li::before {
+  content: counter(passo); content: counter(passo) / "";
+  display: grid; place-content: center; width: 1.75rem; height: 1.75rem; flex: none;
+  border: 2px solid var(--ds-steps-color-marker-border); border-radius: 50%; font-weight: 700; font-size: 0.875rem;
+}
+.steps li.is-done::before { content: "✓"; content: "✓" / ""; background: var(--ds-steps-color-marker); border-color: var(--ds-steps-color-marker); color: var(--ds-steps-color-marker-text); }
+.steps li.is-done a { color: var(--ds-steps-color-done); }
+.steps li[aria-current="step"] { color: var(--ds-steps-color-current); font-weight: 700; }
+.steps li[aria-current="step"]::before { border-color: var(--ds-steps-color-marker); border-width: 3px; }
+.steps a:focus-visible { outline: 2px solid var(--ds-color-focus-ring); outline-offset: 2px; }
+@media (max-width: 30rem) { .steps ol { flex-direction: column; } }
+@media (forced-colors: active) { .steps li.is-done::before { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
 
 /* Interruptor — <input type="checkbox" role="switch">, desenhado com appearance: none.
    O estado lê-se pela posição do círculo e pelo visto, não só pela cor (1.4.1). */
@@ -542,3 +618,23 @@
   .tabs [role="tab"][aria-selected="true"] { border-bottom-color: Highlight; }
   .tabs [role="tab"]:focus-visible, .tabs [role="tabpanel"]:focus-visible { outline-color: Highlight; }
 }
+
+/* Toast — aviso breve numa região role="status" que existe desde o carregamento. */
+.toast-region { position: fixed; inset-inline: 1rem; bottom: 1rem; z-index: 900; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; pointer-events: none; }
+.toast-region--inline { position: static; align-items: flex-start; }
+.toast {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;
+  max-width: 32rem; padding: var(--ds-toast-shape-padding);
+  border-radius: var(--ds-toast-shape-radius);
+  background: var(--ds-toast-color-background); color: var(--ds-toast-color-text);
+  pointer-events: auto;
+}
+.toast p { margin: 0; flex: 1 1 auto; }
+.toast button {
+  min-height: 44px; min-width: 44px; padding: 0 0.75rem;
+  border: 2px solid currentColor; border-radius: 4px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer;
+}
+.toast button:focus-visible { outline: var(--ds-toast-focus-width) solid var(--ds-toast-focus-ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .toast { animation: toast-in 0.2s ease-out; } }
+@keyframes toast-in { from { transform: translateY(0.5rem); opacity: 0; } }
+@media (forced-colors: active) { .toast { border: 1px solid CanvasText; } }

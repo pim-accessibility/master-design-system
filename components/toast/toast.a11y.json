@@ -1,0 +1,33 @@
+{
+  "$description": "Pares de contraste do Toast.",
+  "floors": [],
+  "pairs": [
+    {
+      "fg": "toast.color.text",
+      "bg": "toast.color.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto e botões / fundo do toast",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "toast.focus.ring",
+      "bg": "toast.color.background",
+      "min": 3,
+      "sc": "1.4.11 · 2.4.7",
+      "par": "Anel de foco / fundo do toast",
+      "estado": "Foco",
+      "obrigatorio": true
+    },
+    {
+      "fg": "toast.color.background",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Limite do toast / fundo da página",
+      "estado": "Normal",
+      "obrigatorio": false
+    }
+  ]
+}

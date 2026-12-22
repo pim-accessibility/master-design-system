@@ -1,0 +1,26 @@
+{
+  "$description": "Tokens dos Passos.",
+  "steps": {
+    "color": {
+      "$type": "color",
+      "done": {
+        "$value": "{color.link.default}"
+      },
+      "current": {
+        "$value": "{color.text.default}"
+      },
+      "upcoming": {
+        "$value": "{color.text.muted}"
+      },
+      "marker": {
+        "$value": "{color.control.checked}"
+      },
+      "marker-text": {
+        "$value": "{color.control.on-checked}"
+      },
+      "marker-border": {
+        "$value": "{color.control.border}"
+      }
+    }
+  }
+}

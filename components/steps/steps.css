@@ -1,0 +1,15 @@
+/* Passos — lista ordenada; atual com aria-current="step"; feitos são links. Estado por número, visto e peso, não só cor. */
+.steps ol { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; counter-reset: passo; }
+.steps li { display: flex; align-items: center; gap: 0.5rem; counter-increment: passo; color: var(--ds-steps-color-upcoming); }
+.steps li::before {
+  content: counter(passo); content: counter(passo) / "";
+  display: grid; place-content: center; width: 1.75rem; height: 1.75rem; flex: none;
+  border: 2px solid var(--ds-steps-color-marker-border); border-radius: 50%; font-weight: 700; font-size: 0.875rem;
+}
+.steps li.is-done::before { content: "✓"; content: "✓" / ""; background: var(--ds-steps-color-marker); border-color: var(--ds-steps-color-marker); color: var(--ds-steps-color-marker-text); }
+.steps li.is-done a { color: var(--ds-steps-color-done); }
+.steps li[aria-current="step"] { color: var(--ds-steps-color-current); font-weight: 700; }
+.steps li[aria-current="step"]::before { border-color: var(--ds-steps-color-marker); border-width: 3px; }
+.steps a:focus-visible { outline: 2px solid var(--ds-color-focus-ring); outline-offset: 2px; }
+@media (max-width: 30rem) { .steps ol { flex-direction: column; } }
+@media (forced-colors: active) { .steps li.is-done::before { forced-color-adjust: none; background: Highlight; color: HighlightText; } }

@@ -1,0 +1,46 @@
+{
+  "$description": "Tokens do Cartão.",
+  "card": {
+    "color": {
+      "$type": "color",
+      "background": {
+        "$value": "{color.surface.page}"
+      },
+      "border": {
+        "$value": "{color.border.subtle}"
+      },
+      "title": {
+        "$value": "{color.link.default}"
+      },
+      "text": {
+        "$value": "{color.text.default}"
+      },
+      "image": {
+        "$value": "{color.surface.subtle}"
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "padding": {
+        "$value": "{space.4}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.focus.ring}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.offset}"
+      }
+    }
+  }
+}

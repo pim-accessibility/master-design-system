@@ -1,0 +1,19 @@
+/* Toast — aviso breve numa região role="status" que existe desde o carregamento. */
+.toast-region { position: fixed; inset-inline: 1rem; bottom: 1rem; z-index: 900; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; pointer-events: none; }
+.toast-region--inline { position: static; align-items: flex-start; }
+.toast {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;
+  max-width: 32rem; padding: var(--ds-toast-shape-padding);
+  border-radius: var(--ds-toast-shape-radius);
+  background: var(--ds-toast-color-background); color: var(--ds-toast-color-text);
+  pointer-events: auto;
+}
+.toast p { margin: 0; flex: 1 1 auto; }
+.toast button {
+  min-height: 44px; min-width: 44px; padding: 0 0.75rem;
+  border: 2px solid currentColor; border-radius: 4px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer;
+}
+.toast button:focus-visible { outline: var(--ds-toast-focus-width) solid var(--ds-toast-focus-ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .toast { animation: toast-in 0.2s ease-out; } }
+@keyframes toast-in { from { transform: translateY(0.5rem); opacity: 0; } }
+@media (forced-colors: active) { .toast { border: 1px solid CanvasText; } }

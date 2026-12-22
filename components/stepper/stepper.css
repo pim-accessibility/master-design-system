@@ -1,5 +1,5 @@
 /* Contador — dois botões e um valor; os botões no limite ficam aria-disabled (mantêm o foco). */
 .stepper { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-stepper-shape-gap); color: var(--ds-stepper-color-label); }
-.stepper__label { flex: 1 1 8rem; font-weight: 700; }
+.stepper__label { margin-right: 0.5rem; font-weight: 700; }
 .stepper output { min-width: 2ch; text-align: center; font-size: 1.25rem; font-weight: 700; color: var(--ds-stepper-color-value); }
 .stepper .button[aria-disabled="true"] { opacity: 0.6; }

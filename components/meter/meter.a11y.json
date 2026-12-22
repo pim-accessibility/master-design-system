@@ -1,0 +1,33 @@
+{
+  "$description": "Pares de contraste do Medidor.",
+  "floors": [],
+  "pairs": [
+    {
+      "fg": "meter.color.fill",
+      "bg": "meter.color.track",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Parte preenchida / pista",
+      "estado": "Qualquer valor",
+      "obrigatorio": true
+    },
+    {
+      "fg": "meter.color.track-border",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Limite da pista / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "meter.color.text",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Etiqueta e valor / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    }
+  ]
+}

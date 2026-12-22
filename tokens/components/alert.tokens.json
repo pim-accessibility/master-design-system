@@ -1,0 +1,55 @@
+{
+  "$description": "Tokens do Alerta.",
+  "alert": {
+    "color": {
+      "success": {
+        "$type": "color",
+        "background": {
+          "$value": "{color.status.success.background}"
+        },
+        "text": {
+          "$value": "{color.status.success.text}"
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "background": {
+          "$value": "{color.status.warning.background}"
+        },
+        "text": {
+          "$value": "{color.status.warning.text}"
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "background": {
+          "$value": "{color.status.danger.background}"
+        },
+        "text": {
+          "$value": "{color.status.danger.text}"
+        }
+      },
+      "info": {
+        "$type": "color",
+        "background": {
+          "$value": "{color.status.info.background}"
+        },
+        "text": {
+          "$value": "{color.status.info.text}"
+        }
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "border-width": {
+        "$value": "{border.width.3}"
+      },
+      "padding": {
+        "$value": "{space.4}"
+      },
+      "radius": {
+        "$value": "{radius.sm}"
+      }
+    }
+  }
+}

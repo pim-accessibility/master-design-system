@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerta · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+<h3>Moléculas</h3>
+<ul><li><a href="../../componentes/acordeao/index.html">Acordeão</a></li><li class="is-open"><a href="../../componentes/alerta/index.html" aria-current="page">Alerta</a><ul><li><a href="../../componentes/alerta/regras.html">Regras de uso</a></li><li><a href="../../componentes/alerta/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/alerta/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/breadcrumbs/index.html">Breadcrumbs</a></li><li><a href="../../componentes/campo/index.html">Campo</a></li><li><a href="../../componentes/cartao/index.html">Cartão</a></li><li><a href="../../componentes/chip-de-filtro/index.html">Chip de filtro</a></li><li><a href="../../componentes/codigo-de-verificacao/index.html">Código de verificação</a></li><li><a href="../../componentes/contador/index.html">Contador</a></li><li><a href="../../componentes/grupo-de-opcoes/index.html">Grupo de opções</a></li><li><a href="../../componentes/medidor/index.html">Medidor</a></li><li><a href="../../componentes/opcao-em-cartao/index.html">Opção em cartão</a></li><li><a href="../../componentes/palavra-passe/index.html">Palavra-passe com requisitos</a></li><li><a href="../../componentes/passos/index.html">Passos</a></li><li><a href="../../componentes/resumo-de-erros/index.html">Resumo de erros</a></li><li><a href="../../componentes/tabela-de-preco/index.html">Tabela de preço</a></li><li><a href="../../componentes/tabs/index.html">Tabs</a></li><li><a href="../../componentes/toast/index.html">Toast</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Alerta</a></li>
+
+</ol></nav>
+<h1>Alerta</h1>
+<p class="doc-lead">Mensagem destacada dentro da página: erro, sucesso, aviso ou informação. O rol depende do tipo e de quando aparece.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Molécula</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="exemplos">
+<h2 id="exemplos">Exemplos</h2>
+<fieldset class="doc-choice">
+<legend>Tema dos exemplos</legend>
+<label><input type="radio" name="tema" value="neutro" checked> Neutro</label>
+<label><input type="radio" name="tema" value="escuro"> Modo escuro</label>
+</fieldset>
+<div class="doc-example">
+<h3>Erro depois de uma ação</h3>
+<p>Prima «Pagar»: o erro é inserido num contentor role=&quot;alert&quot; que já existe vazio, e é anunciado logo.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/alerta/erro.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/alerta/erro.html" title="Exemplo: Erro depois de uma ação" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Erro depois de uma ação</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Erro depois de uma ação</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Erro depois de uma ação"><code>&lt;div id=&quot;mensagens&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;
+&lt;button type=&quot;button&quot; class=&quot;button button--primary&quot; data-pagar&gt;Pagar&lt;/button&gt;
+&lt;template id=&quot;alerta-erro&quot;&gt;
+  &lt;div class=&quot;alert alert--error&quot;&gt;
+    &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 2 1 21h22L12 2Zm1 15h-2v-2h2v2Zm0-4h-2V9h2v4Z&quot;/&gt;&lt;/svg&gt;
+    &lt;p&gt;&lt;strong&gt;Erro:&lt;/strong&gt; não foi possível concluir o pagamento. Verifique os dados ou use outro cartão.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+</div>
+</details>
+</div>
+<div class="doc-example">
+<h3>Sucesso, aviso e informação</h3>
+<p>O tipo diz-se em palavra («Sucesso:») e ícone; a cor só reforça.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/alerta/tipos.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/alerta/tipos.html" title="Exemplo: Sucesso, aviso e informação" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Sucesso, aviso e informação</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Sucesso, aviso e informação</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Sucesso, aviso e informação"><code>&lt;div class=&quot;alert alert--success&quot;&gt;&lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-1.5 13.6 6.8-6.8-1.4-1.4-5.4 5.4-2.3-2.3-1.4 1.4 3.7 3.7Z&quot;/&gt;&lt;/svg&gt;&lt;p&gt;&lt;strong&gt;Sucesso:&lt;/strong&gt; o pedido foi enviado.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;alert alert--warning&quot;&gt;&lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 2 1 21h22L12 2Zm1 15h-2v-2h2v2Zm0-4h-2V9h2v4Z&quot;/&gt;&lt;/svg&gt;&lt;p&gt;&lt;strong&gt;Aviso:&lt;/strong&gt; o seu cartão expira este mês.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;alert&quot;&gt;&lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm1 8h-2v7h2v-7Zm0-4h-2v2h2V6Z&quot;/&gt;&lt;/svg&gt;&lt;p&gt;&lt;strong&gt;Informação:&lt;/strong&gt; o serviço estará indisponível no domingo, das 2h às 4h.&lt;/p&gt;&lt;/div&gt;</code></pre>
+</div>
+</details>
+</div>
+<p class="doc-note">Exemplos ilustrativos e sem marca: as cores, a tipografia e os raios vêm dos tokens do tema escolhido.</p>
+</section>
+<section aria-labelledby="escala">
+<h2 id="escala">Escala de texto</h2>
+<ul><li>O texto quebra linha e o ícone acompanha o tamanho do texto.</li></ul>
+<fieldset class="doc-choice">
+<legend>Tamanho do texto no exemplo</legend>
+<label><input type="radio" name="texto" value="100" checked> 100 %</label>
+<label><input type="radio" name="texto" value="150"> 150 %</label>
+<label><input type="radio" name="texto" value="200"> 200 %</label>
+</fieldset>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/alerta/tipos.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/alerta/tipos.html" title="Exemplo: Alerta: escala de texto" data-example-frame data-text-scale></iframe>
+</div>
+</section>
+
+
+<section aria-labelledby="codigo">
+<h2 id="codigo">Como usar no código</h2>
+<p>Ligar o CSS dos tokens e do componente. O código completo está no repositório.</p>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: ligar os ficheiros</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: ligar os ficheiros"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/components.css&quot;&gt;
+
+&lt;!-- Tema: por defeito Neutro. Para outro tema: --&gt;
+&lt;html data-theme=&quot;escuro&quot;&gt;</code></pre>
+</div>
+</section>
+<section aria-labelledby="historico">
+<h2 id="historico">Histórico</h2>
+<ul><li>22 dez. 2026 — Ficha migrada da página Doc do Figma.</li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

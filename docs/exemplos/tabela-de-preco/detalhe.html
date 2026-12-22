@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="neutro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo: Resumo de compra · Tabela de preço · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../../dist/components.css">
+<link rel="stylesheet" href="../../assets/exemplo.css">
+<script>
+  // Tema e escala de texto pelo endereço (?tema=…&texto=…), aplicados antes de desenhar a página.
+  const p = new URLSearchParams(location.search);
+  if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
+  if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
+</script>
+<script type="module" src="../../assets/exemplo.js"></script>
+</head>
+<body data-example="detalhe" data-component="price-table">
+<main class="exemplo">
+<h1 class="visually-hidden">Exemplo: Resumo de compra</h1>
+<table class="price-table">
+  <caption class="visually-hidden">Detalhe do preço</caption>
+  <tbody>
+    <tr><th scope="row">2 unidades × 25,00 €</th><td>50,00 €</td></tr>
+    <tr class="is-discount"><th scope="row">Desconto de cliente (−10 %)</th><td>−5,00 €</td></tr>
+    <tr><th scope="row">Portes</th><td>Grátis</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">Total</th><td>45,00 €</td></tr>
+  </tfoot>
+</table>
+</main>
+</body>
+</html>

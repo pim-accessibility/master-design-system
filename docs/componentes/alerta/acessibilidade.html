@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerta: acessibilidade · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+<h3>Moléculas</h3>
+<ul><li><a href="../../componentes/acordeao/index.html">Acordeão</a></li><li class="is-open"><a href="../../componentes/alerta/index.html">Alerta</a><ul><li><a href="../../componentes/alerta/regras.html">Regras de uso</a></li><li><a href="../../componentes/alerta/acessibilidade.html" aria-current="page">Acessibilidade</a></li><li><a href="../../componentes/alerta/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/breadcrumbs/index.html">Breadcrumbs</a></li><li><a href="../../componentes/campo/index.html">Campo</a></li><li><a href="../../componentes/cartao/index.html">Cartão</a></li><li><a href="../../componentes/chip-de-filtro/index.html">Chip de filtro</a></li><li><a href="../../componentes/codigo-de-verificacao/index.html">Código de verificação</a></li><li><a href="../../componentes/contador/index.html">Contador</a></li><li><a href="../../componentes/grupo-de-opcoes/index.html">Grupo de opções</a></li><li><a href="../../componentes/medidor/index.html">Medidor</a></li><li><a href="../../componentes/opcao-em-cartao/index.html">Opção em cartão</a></li><li><a href="../../componentes/palavra-passe/index.html">Palavra-passe com requisitos</a></li><li><a href="../../componentes/passos/index.html">Passos</a></li><li><a href="../../componentes/resumo-de-erros/index.html">Resumo de erros</a></li><li><a href="../../componentes/tabela-de-preco/index.html">Tabela de preço</a></li><li><a href="../../componentes/tabs/index.html">Tabs</a></li><li><a href="../../componentes/toast/index.html">Toast</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html">Alerta</a></li>
+<li><a href="acessibilidade.html" aria-current="page">Acessibilidade</a></li>
+</ol></nav>
+<h1>Alerta<span class="doc-h1-sub">Acessibilidade</span></h1>
+<p class="doc-lead">Mensagem destacada dentro da página: erro, sucesso, aviso ou informação. O rol depende do tipo e de quando aparece.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Molécula</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="semantica">
+<h2 id="semantica">Semântica</h2>
+<ul><li>Um role="alert" ou "status" só é anunciado se o conteúdo mudar depois de a página carregar: inserir o texto num contentor que já existe.</li><li>O ícone é decorativo (aria-hidden); o tipo está no texto.</li></ul>
+</section>
+<section aria-labelledby="extra-0">
+<h2 id="extra-0">Rol por tipo</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-128">
+<table>
+<caption id="tabela-128" class="visually-hidden">Rol por tipo</caption>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Rol</th><th scope="col">Quando é lido</th></tr></thead>
+<tbody><tr><th scope="row">Erro que bloqueia</th><td><code>role="alert"</code></td><td>Logo, interrompe</td></tr>
+<tr><th scope="row">Sucesso depois de uma ação</th><td><code>role="status"</code></td><td>Quando o leitor termina o que está a dizer</td></tr>
+<tr><th scope="row">Informação fixa</th><td>nenhum (ou <code>role="note"</code>)</td><td>Na ordem de leitura</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="teclado">
+<h2 id="teclado">Teclado</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-129">
+<table>
+<caption id="tabela-129" class="visually-hidden">Teclado</caption>
+<thead><tr><th scope="col">Tecla</th><th scope="col">O que acontece</th></tr></thead>
+<tbody><tr><th scope="row">Tab</th><td>Sem foco próprio. Botões ou links dentro são tab stops normais.</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="anuncio">
+<h2 id="anuncio">Anúncio no leitor de ecrã</h2>
+<p>As formulações variam por leitor e versão: confirmar com gravações.</p>
+<ul><li>Erro: «Erro: não foi possível concluir o pagamento…», logo ao aparecer.</li></ul>
+</section>
+<section aria-labelledby="wcag">
+<h2 id="wcag">Critérios WCAG 2.2</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-130">
+<table>
+<caption id="tabela-130" class="visually-hidden">Critérios WCAG 2.2 que se aplicam</caption>
+<thead><tr><th scope="col">Critério</th><th scope="col">Nível</th><th scope="col">O que exige neste componente</th><th scope="col">Como verificar</th></tr></thead>
+<tbody><tr><th scope="row">1.4.1 Utilização da cor</th><td>A</td><td>Tipo por palavra e ícone.</td><td>Escala de cinzentos.</td></tr>
+<tr><th scope="row">1.4.3 Contraste (mínimo)</th><td>AA</td><td>Texto ≥ 4,5:1 sobre o fundo de cada tipo.</td><td>Automático no CI.</td></tr>
+<tr><th scope="row">1.4.11 Contraste não textual</th><td>AA</td><td>Barra lateral ≥ 3:1.</td><td>Automático no CI.</td></tr>
+<tr><th scope="row">3.3.1 Identificação do erro</th><td>A</td><td>Erro descrito em texto.</td><td>Provocar o erro.</td></tr>
+<tr><th scope="row">4.1.3 Mensagens de estado</th><td>AA</td><td>Anunciadas sem foco, com o rol certo.</td><td>Leitor de ecrã.</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="cor">
+<h2 id="cor">Contraste e pisos (medidos automaticamente)</h2>
+<p>Medido em cada build a partir dos tokens, em todos os temas. O rácio é truncado, nunca arredondado para cima: 4,49:1 não passa. Se um par obrigatório falhar, o build falha e o tema não é publicado. O texto de um botão desativado está isento do 1.4.3, mas o DS mantém-no legível.</p>
+<h4>Modo escuro</h4>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-124">
+<table>
+<caption id="tabela-124" class="visually-hidden">Contraste medido · Modo escuro</caption>
+<thead><tr><th scope="col">Par a medir</th><th scope="col">Critério</th><th scope="col">Mínimo</th><th scope="col">Cores</th><th scope="col">Rácio</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Texto e ícone / fundo do alerta<br><span class="doc-muted">Sucesso</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#d9f5e3"></span>#d9f5e3<br><span class="doc-swatch" style="background:#1f4d33"></span>#1f4d33</td><td><strong>8,35:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto e ícone / fundo do alerta<br><span class="doc-muted">Aviso</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#ffe9b8"></span>#ffe9b8<br><span class="doc-swatch" style="background:#5a3d00"></span>#5a3d00</td><td><strong>8,37:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto e ícone / fundo do alerta<br><span class="doc-muted">Erro</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#ffd9d4"></span>#ffd9d4<br><span class="doc-swatch" style="background:#5c1a14"></span>#5c1a14</td><td><strong>9,99:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto e ícone / fundo do alerta<br><span class="doc-muted">Informação</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#dbe6ff"></span>#dbe6ff<br><span class="doc-swatch" style="background:#1d3460"></span>#1d3460</td><td><strong>9,79:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Barra lateral / fundo da página<br><span class="doc-muted">Sucesso</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#d9f5e3"></span>#d9f5e3<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>15,66:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Barra lateral / fundo da página<br><span class="doc-muted">Aviso</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#ffe9b8"></span>#ffe9b8<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>15,21:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Barra lateral / fundo da página<br><span class="doc-muted">Erro</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#ffd9d4"></span>#ffd9d4<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>13,94:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Barra lateral / fundo da página<br><span class="doc-muted">Informação</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#dbe6ff"></span>#dbe6ff<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>14,49:1</strong></td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-125">
+<table>
+<caption id="tabela-125" class="visually-hidden">Pisos de acessibilidade · Modo escuro</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Critério</th><th scope="col">Piso</th><th scope="col">Valor</th><th scope="col">Resultado</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<h4>Neutro</h4>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-126">
+<table>
+<caption id="tabela-126" class="visually-hidden">Contraste medido · Neutro</caption>
+<thead><tr><th scope="col">Par a medir</th><th scope="col">Critério</th><th scope="col">Mínimo</th><th scope="col">Cores</th><th scope="col">Rácio</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Texto e ícone / fundo do alerta<br><span class="doc-muted">Sucesso</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#1b5e34"></span>#1b5e34<br><span class="doc-swatch" style="background:#e3f4e8"></span>#e3f4e8</td><td><strong>6,81:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto e ícone / fundo do alerta<br><span class="doc-muted">Aviso</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#6b4400"></span>#6b4400<br><span class="doc-swatch" style="background:#fff1d6"></span>#fff1d6</td><td><strong>7,66:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto e ícone / fundo do alerta<br><span class="doc-muted">Erro</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#8c1d18"></span>#8c1d18<br><span class="doc-swatch" style="background:#fde7e6"></span>#fde7e6</td><td><strong>7,70:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Texto e ícone / fundo do alerta<br><span class="doc-muted">Informação</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#13348c"></span>#13348c<br><span class="doc-swatch" style="background:#e3eafc"></span>#e3eafc</td><td><strong>9,19:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Barra lateral / fundo da página<br><span class="doc-muted">Sucesso</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#1b5e34"></span>#1b5e34<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>7,78:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Barra lateral / fundo da página<br><span class="doc-muted">Aviso</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#6b4400"></span>#6b4400<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>8,56:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Barra lateral / fundo da página<br><span class="doc-muted">Erro</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#8c1d18"></span>#8c1d18<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>9,11:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Barra lateral / fundo da página<br><span class="doc-muted">Informação</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#13348c"></span>#13348c<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>11,06:1</strong></td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-127">
+<table>
+<caption id="tabela-127" class="visually-hidden">Pisos de acessibilidade · Neutro</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Critério</th><th scope="col">Piso</th><th scope="col">Valor</th><th scope="col">Resultado</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<h3>Tokens usados</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-131">
+<table>
+<caption id="tabela-131" class="visually-hidden">Tokens do componente por tema</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Referência</th><th scope="col">Modo escuro</th><th scope="col">Neutro</th></tr></thead>
+<tbody><tr><th scope="row"><code>alert.color.success.background</code></th><td><code>color.status.success.background</code></td><td><span class="doc-swatch" style="background:#1f4d33"></span>#1f4d33</td><td><span class="doc-swatch" style="background:#e3f4e8"></span>#e3f4e8</td></tr>
+<tr><th scope="row"><code>alert.color.success.text</code></th><td><code>color.status.success.text</code></td><td><span class="doc-swatch" style="background:#d9f5e3"></span>#d9f5e3</td><td><span class="doc-swatch" style="background:#1b5e34"></span>#1b5e34</td></tr>
+<tr><th scope="row"><code>alert.color.warning.background</code></th><td><code>color.status.warning.background</code></td><td><span class="doc-swatch" style="background:#5a3d00"></span>#5a3d00</td><td><span class="doc-swatch" style="background:#fff1d6"></span>#fff1d6</td></tr>
+<tr><th scope="row"><code>alert.color.warning.text</code></th><td><code>color.status.warning.text</code></td><td><span class="doc-swatch" style="background:#ffe9b8"></span>#ffe9b8</td><td><span class="doc-swatch" style="background:#6b4400"></span>#6b4400</td></tr>
+<tr><th scope="row"><code>alert.color.danger.background</code></th><td><code>color.status.danger.background</code></td><td><span class="doc-swatch" style="background:#5c1a14"></span>#5c1a14</td><td><span class="doc-swatch" style="background:#fde7e6"></span>#fde7e6</td></tr>
+<tr><th scope="row"><code>alert.color.danger.text</code></th><td><code>color.status.danger.text</code></td><td><span class="doc-swatch" style="background:#ffd9d4"></span>#ffd9d4</td><td><span class="doc-swatch" style="background:#8c1d18"></span>#8c1d18</td></tr>
+<tr><th scope="row"><code>alert.color.info.background</code></th><td><code>color.status.info.background</code></td><td><span class="doc-swatch" style="background:#1d3460"></span>#1d3460</td><td><span class="doc-swatch" style="background:#e3eafc"></span>#e3eafc</td></tr>
+<tr><th scope="row"><code>alert.color.info.text</code></th><td><code>color.status.info.text</code></td><td><span class="doc-swatch" style="background:#dbe6ff"></span>#dbe6ff</td><td><span class="doc-swatch" style="background:#13348c"></span>#13348c</td></tr>
+<tr><th scope="row"><code>alert.shape.border-width</code></th><td><code>border.width.3</code></td><td><code>3px</code></td><td><code>3px</code></td></tr>
+<tr><th scope="row"><code>alert.shape.padding</code></th><td><code>space.4</code></td><td><code>16px</code></td><td><code>16px</code></td></tr>
+<tr><th scope="row"><code>alert.shape.radius</code></th><td><code>radius.sm</code></td><td><code>4px</code></td><td><code>4px</code></td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="resumo">
+<h2 id="resumo">Resumo: obrigatório e boa prática</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-132">
+<table>
+<caption id="tabela-132" class="visually-hidden">Resumo</caption>
+<thead><tr><th scope="col">Requisito</th><th scope="col">Obrigatório / Boa prática</th><th scope="col">WCAG</th></tr></thead>
+<tbody><tr><th scope="row">Mensagens de estado anunciadas sem foco</th><td>Obrigatório</td><td>4.1.3</td></tr>
+<tr><th scope="row">Rol certo para o tipo</th><td>Boa prática</td><td>—</td></tr>
+<tr><th scope="row">Tipo não só por cor</th><td>Obrigatório</td><td>1.4.1</td></tr>
+<tr><th scope="row">Erro descrito em texto</th><td>Obrigatório</td><td>3.3.1</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="fontes">
+<h2 id="fontes">Fontes</h2>
+<ul><li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/alert/">APG · Alert Pattern</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html">Understanding 4.1.3 Status Messages</a></li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

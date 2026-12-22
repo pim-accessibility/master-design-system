@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabela de preço · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+<h3>Moléculas</h3>
+<ul><li><a href="../../componentes/acordeao/index.html">Acordeão</a></li><li><a href="../../componentes/alerta/index.html">Alerta</a></li><li><a href="../../componentes/breadcrumbs/index.html">Breadcrumbs</a></li><li><a href="../../componentes/campo/index.html">Campo</a></li><li><a href="../../componentes/cartao/index.html">Cartão</a></li><li><a href="../../componentes/chip-de-filtro/index.html">Chip de filtro</a></li><li><a href="../../componentes/codigo-de-verificacao/index.html">Código de verificação</a></li><li><a href="../../componentes/contador/index.html">Contador</a></li><li><a href="../../componentes/grupo-de-opcoes/index.html">Grupo de opções</a></li><li><a href="../../componentes/medidor/index.html">Medidor</a></li><li><a href="../../componentes/opcao-em-cartao/index.html">Opção em cartão</a></li><li><a href="../../componentes/palavra-passe/index.html">Palavra-passe com requisitos</a></li><li><a href="../../componentes/passos/index.html">Passos</a></li><li><a href="../../componentes/resumo-de-erros/index.html">Resumo de erros</a></li><li class="is-open"><a href="../../componentes/tabela-de-preco/index.html" aria-current="page">Tabela de preço</a><ul><li><a href="../../componentes/tabela-de-preco/regras.html">Regras de uso</a></li><li><a href="../../componentes/tabela-de-preco/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/tabela-de-preco/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/tabs/index.html">Tabs</a></li><li><a href="../../componentes/toast/index.html">Toast</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Tabela de preço</a></li>
+
+</ol></nav>
+<h1>Tabela de preço</h1>
+<p class="doc-lead">Detalhe do preço (linhas, descontos, total) como tabela de duas colunas.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Molécula</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="exemplos">
+<h2 id="exemplos">Exemplos</h2>
+<fieldset class="doc-choice">
+<legend>Tema dos exemplos</legend>
+<label><input type="radio" name="tema" value="neutro" checked> Neutro</label>
+<label><input type="radio" name="tema" value="escuro"> Modo escuro</label>
+</fieldset>
+<div class="doc-example">
+<h3>Resumo de compra</h3>
+<p>Cada linha tem &lt;th scope=&quot;row&quot;&gt;; o desconto tem sinal menos em texto; o total está no &lt;tfoot&gt;.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/tabela-de-preco/detalhe.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/tabela-de-preco/detalhe.html" title="Exemplo: Resumo de compra" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Resumo de compra</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Resumo de compra</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Resumo de compra"><code>&lt;table class=&quot;price-table&quot;&gt;
+  &lt;caption class=&quot;visually-hidden&quot;&gt;Detalhe do preço&lt;/caption&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;2 unidades × 25,00 €&lt;/th&gt;&lt;td&gt;50,00 €&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr class=&quot;is-discount&quot;&gt;&lt;th scope=&quot;row&quot;&gt;Desconto de cliente (−10 %)&lt;/th&gt;&lt;td&gt;−5,00 €&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Portes&lt;/th&gt;&lt;td&gt;Grátis&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Total&lt;/th&gt;&lt;td&gt;45,00 €&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+</div>
+</details>
+</div>
+<p class="doc-note">Exemplos ilustrativos e sem marca: as cores, a tipografia e os raios vêm dos tokens do tema escolhido.</p>
+</section>
+
+
+
+<section aria-labelledby="codigo">
+<h2 id="codigo">Como usar no código</h2>
+<p>Ligar o CSS dos tokens e do componente. O código completo está no repositório.</p>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: ligar os ficheiros</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: ligar os ficheiros"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/components.css&quot;&gt;
+
+&lt;!-- Tema: por defeito Neutro. Para outro tema: --&gt;
+&lt;html data-theme=&quot;escuro&quot;&gt;</code></pre>
+</div>
+</section>
+<section aria-labelledby="historico">
+<h2 id="historico">Histórico</h2>
+<ul><li>22 dez. 2026 — Ficha migrada da página Doc do Figma.</li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

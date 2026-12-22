@@ -1,0 +1,78 @@
+{
+  "$description": "Pares de contraste do Alerta.",
+  "floors": [],
+  "pairs": [
+    {
+      "fg": "alert.color.success.text",
+      "bg": "alert.color.success.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto e ícone / fundo do alerta",
+      "estado": "Sucesso",
+      "obrigatorio": true
+    },
+    {
+      "fg": "alert.color.warning.text",
+      "bg": "alert.color.warning.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto e ícone / fundo do alerta",
+      "estado": "Aviso",
+      "obrigatorio": true
+    },
+    {
+      "fg": "alert.color.danger.text",
+      "bg": "alert.color.danger.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto e ícone / fundo do alerta",
+      "estado": "Erro",
+      "obrigatorio": true
+    },
+    {
+      "fg": "alert.color.info.text",
+      "bg": "alert.color.info.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto e ícone / fundo do alerta",
+      "estado": "Informação",
+      "obrigatorio": true
+    },
+    {
+      "fg": "alert.color.success.text",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Barra lateral / fundo da página",
+      "estado": "Sucesso",
+      "obrigatorio": true
+    },
+    {
+      "fg": "alert.color.warning.text",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Barra lateral / fundo da página",
+      "estado": "Aviso",
+      "obrigatorio": true
+    },
+    {
+      "fg": "alert.color.danger.text",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Barra lateral / fundo da página",
+      "estado": "Erro",
+      "obrigatorio": true
+    },
+    {
+      "fg": "alert.color.info.text",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Barra lateral / fundo da página",
+      "estado": "Informação",
+      "obrigatorio": true
+    }
+  ]
+}

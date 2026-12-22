@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast: acessibilidade · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+<h3>Moléculas</h3>
+<ul><li><a href="../../componentes/acordeao/index.html">Acordeão</a></li><li><a href="../../componentes/alerta/index.html">Alerta</a></li><li><a href="../../componentes/breadcrumbs/index.html">Breadcrumbs</a></li><li><a href="../../componentes/campo/index.html">Campo</a></li><li><a href="../../componentes/cartao/index.html">Cartão</a></li><li><a href="../../componentes/chip-de-filtro/index.html">Chip de filtro</a></li><li><a href="../../componentes/codigo-de-verificacao/index.html">Código de verificação</a></li><li><a href="../../componentes/contador/index.html">Contador</a></li><li><a href="../../componentes/grupo-de-opcoes/index.html">Grupo de opções</a></li><li><a href="../../componentes/medidor/index.html">Medidor</a></li><li><a href="../../componentes/opcao-em-cartao/index.html">Opção em cartão</a></li><li><a href="../../componentes/palavra-passe/index.html">Palavra-passe com requisitos</a></li><li><a href="../../componentes/passos/index.html">Passos</a></li><li><a href="../../componentes/resumo-de-erros/index.html">Resumo de erros</a></li><li><a href="../../componentes/tabela-de-preco/index.html">Tabela de preço</a></li><li><a href="../../componentes/tabs/index.html">Tabs</a></li><li class="is-open"><a href="../../componentes/toast/index.html">Toast</a><ul><li><a href="../../componentes/toast/regras.html">Regras de uso</a></li><li><a href="../../componentes/toast/acessibilidade.html" aria-current="page">Acessibilidade</a></li><li><a href="../../componentes/toast/testes.html">Testes de acessibilidade</a></li></ul></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html">Toast</a></li>
+<li><a href="acessibilidade.html" aria-current="page">Acessibilidade</a></li>
+</ol></nav>
+<h1>Toast<span class="doc-h1-sub">Acessibilidade</span></h1>
+<p class="doc-lead">Aviso breve que aparece e desaparece, sem mover o foco.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Molécula</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="semantica">
+<h2 id="semantica">Semântica</h2>
+<ul><li>Zona <code>role="status" aria-live="polite"</code> fixa na página.</li><li>Botão de fechar com nome («Fechar aviso»).</li><li>Com movimento reduzido, aparece sem deslizar.</li></ul>
+</section>
+
+<section aria-labelledby="teclado">
+<h2 id="teclado">Teclado</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-342">
+<table>
+<caption id="tabela-342" class="visually-hidden">Teclado</caption>
+<thead><tr><th scope="col">Tecla</th><th scope="col">O que acontece</th></tr></thead>
+<tbody><tr><th scope="row">Foco</th><td>Não se move para o toast.</td></tr>
+<tr><th scope="row">Tab</th><td>A ação e o botão de fechar são alcançáveis enquanto o toast está visível.</td></tr>
+<tr><th scope="row">Esc</th><td>Fecha o toast.</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="anuncio">
+<h2 id="anuncio">Anúncio no leitor de ecrã</h2>
+<p>As formulações variam por leitor e versão: confirmar com gravações.</p>
+<ul><li>«Guardado nos favoritos.», sem interromper o que está a ser lido.</li></ul>
+</section>
+<section aria-labelledby="wcag">
+<h2 id="wcag">Critérios WCAG 2.2</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-343">
+<table>
+<caption id="tabela-343" class="visually-hidden">Critérios WCAG 2.2 que se aplicam</caption>
+<thead><tr><th scope="col">Critério</th><th scope="col">Nível</th><th scope="col">O que exige neste componente</th><th scope="col">Como verificar</th></tr></thead>
+<tbody><tr><th scope="row">1.4.3 Contraste (mínimo)</th><td>AA</td><td>Texto e botões ≥ 4,5:1.</td><td>Automático no CI.</td></tr>
+<tr><th scope="row">2.2.1 Tempo ajustável</th><td>A</td><td>Pelo menos 6 s, pausa com rato ou foco; com ação não fecha sozinho.</td><td>Esperar; passar o rato.</td></tr>
+<tr><th scope="row">2.4.11 Foco não oculto (mínimo)</th><td>AA</td><td>Não tapar o elemento com foco.</td><td>Tab com o toast visível.</td></tr>
+<tr><th scope="row">4.1.2 Nome, função, valor</th><td>A</td><td>Botão de fechar com nome.</td><td>Leitor de ecrã.</td></tr>
+<tr><th scope="row">4.1.3 Mensagens de estado</th><td>AA</td><td>Mensagem anunciada com role="status".</td><td>Leitor de ecrã.</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="cor">
+<h2 id="cor">Contraste e pisos (medidos automaticamente)</h2>
+<p>Medido em cada build a partir dos tokens, em todos os temas. O rácio é truncado, nunca arredondado para cima: 4,49:1 não passa. Se um par obrigatório falhar, o build falha e o tema não é publicado. O texto de um botão desativado está isento do 1.4.3, mas o DS mantém-no legível.</p>
+<h4>Modo escuro</h4>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-338">
+<table>
+<caption id="tabela-338" class="visually-hidden">Contraste medido · Modo escuro</caption>
+<thead><tr><th scope="col">Par a medir</th><th scope="col">Critério</th><th scope="col">Mínimo</th><th scope="col">Cores</th><th scope="col">Rácio</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Texto e botões / fundo do toast<br><span class="doc-muted">Normal</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410<br><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea</td><td><strong>16,75:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Anel de foco / fundo do toast<br><span class="doc-muted">Foco</span></th><td>1.4.11 · 2.4.7</td><td>3:1</td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410<br><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea</td><td><strong>16,75:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Limite do toast / fundo da página<br><span class="doc-muted">Normal</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea<br><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><strong>16,75:1</strong></td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-339">
+<table>
+<caption id="tabela-339" class="visually-hidden">Pisos de acessibilidade · Modo escuro</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Critério</th><th scope="col">Piso</th><th scope="col">Valor</th><th scope="col">Resultado</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<h4>Neutro</h4>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-340">
+<table>
+<caption id="tabela-340" class="visually-hidden">Contraste medido · Neutro</caption>
+<thead><tr><th scope="col">Par a medir</th><th scope="col">Critério</th><th scope="col">Mínimo</th><th scope="col">Cores</th><th scope="col">Rácio</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Texto e botões / fundo do toast<br><span class="doc-muted">Normal</span></th><td>1.4.3</td><td>4,5:1</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff<br><span class="doc-swatch" style="background:#15181c"></span>#15181c</td><td><strong>17,80:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Anel de foco / fundo do toast<br><span class="doc-muted">Foco</span></th><td>1.4.11 · 2.4.7</td><td>3:1</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff<br><span class="doc-swatch" style="background:#15181c"></span>#15181c</td><td><strong>17,80:1</strong></td><td>✓ Passa</td></tr>
+<tr><th scope="row">Limite do toast / fundo da página<br><span class="doc-muted">Normal</span></th><td>1.4.11</td><td>3:1</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c<br><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td><td><strong>17,80:1</strong></td><td>✓ Passa</td></tr></tbody>
+</table>
+</div>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-341">
+<table>
+<caption id="tabela-341" class="visually-hidden">Pisos de acessibilidade · Neutro</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Critério</th><th scope="col">Piso</th><th scope="col">Valor</th><th scope="col">Resultado</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<h3>Tokens usados</h3>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-344">
+<table>
+<caption id="tabela-344" class="visually-hidden">Tokens do componente por tema</caption>
+<thead><tr><th scope="col">Token</th><th scope="col">Referência</th><th scope="col">Modo escuro</th><th scope="col">Neutro</th></tr></thead>
+<tbody><tr><th scope="row"><code>toast.color.background</code></th><td><code>color.inverse.background</code></td><td><span class="doc-swatch" style="background:#fff4ea"></span>#fff4ea</td><td><span class="doc-swatch" style="background:#15181c"></span>#15181c</td></tr>
+<tr><th scope="row"><code>toast.color.text</code></th><td><code>color.inverse.text</code></td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td></tr>
+<tr><th scope="row"><code>toast.shape.padding</code></th><td><code>space.4</code></td><td><code>16px</code></td><td><code>16px</code></td></tr>
+<tr><th scope="row"><code>toast.shape.radius</code></th><td><code>radius.md</code></td><td><code>8px</code></td><td><code>8px</code></td></tr>
+<tr><th scope="row"><code>toast.focus.ring</code></th><td><code>color.inverse.text</code></td><td><span class="doc-swatch" style="background:#1c1410"></span>#1c1410</td><td><span class="doc-swatch" style="background:#ffffff"></span>#ffffff</td></tr>
+<tr><th scope="row"><code>toast.focus.width</code></th><td><code>a11y.focus.width</code></td><td><code>2px</code></td><td><code>2px</code></td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="resumo">
+<h2 id="resumo">Resumo: obrigatório e boa prática</h2>
+<div class="doc-table" role="region" tabindex="0" aria-labelledby="tabela-345">
+<table>
+<caption id="tabela-345" class="visually-hidden">Resumo</caption>
+<thead><tr><th scope="col">Requisito</th><th scope="col">Obrigatório / Boa prática</th><th scope="col">WCAG</th></tr></thead>
+<tbody><tr><th scope="row">role="status"</th><td>Obrigatório</td><td>4.1.3</td></tr>
+<tr><th scope="row">Tempo ajustável; com ação não fecha sozinho</th><td>Obrigatório</td><td>2.2.1</td></tr>
+<tr><th scope="row">Botão de fechar com nome</th><td>Obrigatório</td><td>4.1.2</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="fontes">
+<h2 id="fontes">Fontes</h2>
+<ul><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html">Understanding 2.2.1 Timing Adjustable</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html">Understanding 4.1.3 Status Messages</a></li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

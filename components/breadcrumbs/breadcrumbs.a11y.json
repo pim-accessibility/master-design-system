@@ -1,0 +1,33 @@
+{
+  "$description": "Pares de contraste dos Breadcrumbs.",
+  "floors": [],
+  "pairs": [
+    {
+      "fg": "breadcrumbs.color.link",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Links / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "breadcrumbs.color.current",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Página atual / fundo",
+      "estado": "Atual",
+      "obrigatorio": true
+    },
+    {
+      "fg": "breadcrumbs.color.separator",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "—",
+      "par": "Separador / fundo",
+      "estado": "Decorativo (informativo)",
+      "obrigatorio": false
+    }
+  ]
+}

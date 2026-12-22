@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartão · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="doc-skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="doc-header">
+<a class="doc-brand" href="../../index.html">Master Design System</a>
+<span class="doc-version">v0.1.0</span>
+</header>
+<div class="doc-layout">
+<nav class="doc-sidebar" aria-labelledby="nav-componentes">
+<h2 id="nav-componentes" class="visually-hidden">Componentes</h2>
+<h3>Átomos</h3>
+<ul><li><a href="../../componentes/botao/index.html">Botão</a></li><li><a href="../../componentes/checkbox-e-radio/index.html">Checkbox e Radio</a></li><li><a href="../../componentes/icone/index.html">Ícone</a></li><li><a href="../../componentes/insignia/index.html">Insígnia</a></li><li><a href="../../componentes/interruptor/index.html">Interruptor</a></li><li><a href="../../componentes/link/index.html">Link</a></li><li><a href="../../componentes/link-de-salto/index.html">Link de salto</a></li></ul>
+<h3>Moléculas</h3>
+<ul><li><a href="../../componentes/acordeao/index.html">Acordeão</a></li><li><a href="../../componentes/alerta/index.html">Alerta</a></li><li><a href="../../componentes/breadcrumbs/index.html">Breadcrumbs</a></li><li><a href="../../componentes/campo/index.html">Campo</a></li><li class="is-open"><a href="../../componentes/cartao/index.html" aria-current="page">Cartão</a><ul><li><a href="../../componentes/cartao/regras.html">Regras de uso</a></li><li><a href="../../componentes/cartao/acessibilidade.html">Acessibilidade</a></li><li><a href="../../componentes/cartao/testes.html">Testes de acessibilidade</a></li></ul></li><li><a href="../../componentes/chip-de-filtro/index.html">Chip de filtro</a></li><li><a href="../../componentes/codigo-de-verificacao/index.html">Código de verificação</a></li><li><a href="../../componentes/contador/index.html">Contador</a></li><li><a href="../../componentes/grupo-de-opcoes/index.html">Grupo de opções</a></li><li><a href="../../componentes/medidor/index.html">Medidor</a></li><li><a href="../../componentes/opcao-em-cartao/index.html">Opção em cartão</a></li><li><a href="../../componentes/palavra-passe/index.html">Palavra-passe com requisitos</a></li><li><a href="../../componentes/passos/index.html">Passos</a></li><li><a href="../../componentes/resumo-de-erros/index.html">Resumo de erros</a></li><li><a href="../../componentes/tabela-de-preco/index.html">Tabela de preço</a></li><li><a href="../../componentes/tabs/index.html">Tabs</a></li><li><a href="../../componentes/toast/index.html">Toast</a></li></ul>
+</nav>
+<main id="conteudo" tabindex="-1">
+<nav class="doc-breadcrumb" aria-label="Localização"><ol>
+<li><a href="../../index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Cartão</a></li>
+
+</ol></nav>
+<h1>Cartão</h1>
+<p class="doc-lead">Cartão de um item com imagem, título, preço e ação. Um só link esticado: o do título.</p>
+<ul class="doc-tags" aria-label="Estado da ficha"><li>Molécula</li><li>WCAG 2.2 AA</li><li>Em validação</li><li>Revisto a 22 dez. 2026</li></ul>
+
+<section aria-labelledby="exemplos">
+<h2 id="exemplos">Exemplos</h2>
+<fieldset class="doc-choice">
+<legend>Tema dos exemplos</legend>
+<label><input type="radio" name="tema" value="neutro" checked> Neutro</label>
+<label><input type="radio" name="tema" value="escuro"> Modo escuro</label>
+</fieldset>
+<div class="doc-example">
+<h3>Produto</h3>
+<p>O cartão todo abre o link do título; o botão fica por cima do link e tem nome com contexto.</p>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/cartao/produto.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/cartao/produto.html" title="Exemplo: Produto" data-example-frame></iframe>
+</div>
+<details class="doc-details"><summary>Código HTML<span class="visually-hidden">: Produto</span></summary>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: Produto</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: Produto"><code>&lt;article class=&quot;card&quot;&gt;
+  &lt;h3 class=&quot;card__title&quot;&gt;&lt;a href=&quot;#cadeira&quot;&gt;Cadeira de madeira&lt;/a&gt;&lt;/h3&gt;
+  &lt;div class=&quot;card__image&quot; role=&quot;presentation&quot;&gt;&lt;/div&gt;
+  &lt;p class=&quot;card__price&quot;&gt;89,00 € &lt;span class=&quot;visually-hidden&quot;&gt;por unidade&lt;/span&gt;&lt;/p&gt;
+  &lt;button type=&quot;button&quot; class=&quot;button card__action&quot;&gt;Adicionar ao carrinho&lt;span class=&quot;visually-hidden&quot;&gt;: Cadeira de madeira&lt;/span&gt;&lt;/button&gt;
+&lt;/article&gt;</code></pre>
+</div>
+</details>
+</div>
+<p class="doc-note">Exemplos ilustrativos e sem marca: as cores, a tipografia e os raios vêm dos tokens do tema escolhido.</p>
+</section>
+<section aria-labelledby="escala">
+<h2 id="escala">Escala de texto</h2>
+<ul><li>Título, preço e botão crescem com o texto; o cartão aumenta de altura.</li></ul>
+<fieldset class="doc-choice">
+<legend>Tamanho do texto no exemplo</legend>
+<label><input type="radio" name="texto" value="100" checked> 100 %</label>
+<label><input type="radio" name="texto" value="150"> 150 %</label>
+<label><input type="radio" name="texto" value="200"> 200 %</label>
+</fieldset>
+<div class="doc-frame">
+<p class="doc-frame__open"><a href="../../exemplos/cartao/produto.html" target="_blank">Abrir este exemplo num novo separador</a></p>
+<iframe src="../../exemplos/cartao/produto.html" title="Exemplo: Cartão: escala de texto" data-example-frame data-text-scale></iframe>
+</div>
+</section>
+
+
+<section aria-labelledby="codigo">
+<h2 id="codigo">Como usar no código</h2>
+<p>Ligar o CSS dos tokens e do componente. O código completo está no repositório.</p>
+<div class="doc-code">
+<div class="doc-code__bar"><span class="doc-code__lang">HTML</span><button type="button" class="doc-copy">Copiar código<span class="visually-hidden">: ligar os ficheiros</span></button></div>
+<pre role="region" tabindex="0" aria-label="Código HTML: ligar os ficheiros"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;master-design-system/dist/components.css&quot;&gt;
+
+&lt;!-- Tema: por defeito Neutro. Para outro tema: --&gt;
+&lt;html data-theme=&quot;escuro&quot;&gt;</code></pre>
+</div>
+</section>
+<section aria-labelledby="historico">
+<h2 id="historico">Histórico</h2>
+<ul><li>22 dez. 2026 — Ficha migrada da página Doc do Figma.</li></ul>
+</section>
+</main>
+</div>
+<footer class="doc-footer"><p>Master Design System · WCAG 2.2 AA · Páginas geradas a partir do repositório; não editar à mão.</p></footer>
+<p id="doc-anuncio" role="status" class="visually-hidden"></p>
+</body>
+</html>

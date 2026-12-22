@@ -1,0 +1,33 @@
+{
+  "$description": "Tokens do Toast.",
+  "toast": {
+    "color": {
+      "$type": "color",
+      "background": {
+        "$value": "{color.inverse.background}"
+      },
+      "text": {
+        "$value": "{color.inverse.text}"
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "padding": {
+        "$value": "{space.4}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.inverse.text}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.width}"
+      }
+    }
+  }
+}

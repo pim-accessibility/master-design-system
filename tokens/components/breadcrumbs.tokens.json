@@ -1,0 +1,17 @@
+{
+  "$description": "Tokens dos Breadcrumbs.",
+  "breadcrumbs": {
+    "color": {
+      "$type": "color",
+      "link": {
+        "$value": "{color.link.default}"
+      },
+      "current": {
+        "$value": "{color.text.default}"
+      },
+      "separator": {
+        "$value": "{color.text.muted}"
+      }
+    }
+  }
+}

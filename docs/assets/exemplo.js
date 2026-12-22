@@ -55,3 +55,17 @@ if (exemplo === "resumo") {
     mostrarResumo(form.querySelector(".error-summary"));
   });
 }
+
+if (exemplo === "erro" && document.body.dataset.component === "alert") {
+  document.querySelector("[data-pagar]").addEventListener("click", () => {
+    // O contentor role="alert" existe vazio desde o carregamento; só o conteúdo muda.
+    document.getElementById("mensagens").replaceChildren(document.getElementById("alerta-erro").content.cloneNode(true));
+  });
+}
+
+if (exemplo === "toast") {
+  const { mostrarToast } = await import("../../components/toast/toast.js");
+  document.querySelector("[data-favorito]").addEventListener("click", () => {
+    mostrarToast(document.querySelector(".toast-region"), { texto: "Guardado nos favoritos.", acao: { texto: "Anular" } });
+  });
+}

@@ -1,0 +1,17 @@
+{
+  "$description": "Tokens da Tabela de preço.",
+  "price-table": {
+    "color": {
+      "$type": "color",
+      "text": {
+        "$value": "{color.text.default}"
+      },
+      "border": {
+        "$value": "{color.border.subtle}"
+      },
+      "discount": {
+        "$value": "{color.status.success.text}"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$description": "Pares de contraste do Acordeão.",
+  "floors": [
+    {
+      "token": "accordion.shape.min-height",
+      "atLeast": "a11y.target.minimum",
+      "sc": "2.5.8"
+    }
+  ],
+  "pairs": [
+    {
+      "fg": "accordion.color.text",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Título e texto / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "accordion.color.icon",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Ícone (seta) / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "accordion.focus.ring",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11 · 2.4.7",
+      "par": "Anel de foco / fundo da página",
+      "estado": "Foco",
+      "obrigatorio": true
+    }
+  ]
+}

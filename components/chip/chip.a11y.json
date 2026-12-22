@@ -1,0 +1,57 @@
+{
+  "$description": "Pares de contraste do Chip de filtro.",
+  "floors": [
+    {
+      "token": "chip.shape.min-height",
+      "atLeast": "a11y.target.minimum",
+      "sc": "2.5.8"
+    }
+  ],
+  "pairs": [
+    {
+      "fg": "chip.color.text",
+      "bg": "chip.color.background",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto / fundo",
+      "estado": "Não premido",
+      "obrigatorio": true
+    },
+    {
+      "fg": "chip.color.text-pressed",
+      "bg": "chip.color.background-pressed",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto / fundo",
+      "estado": "Premido",
+      "obrigatorio": true
+    },
+    {
+      "fg": "chip.color.border",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Borda / fundo da página",
+      "estado": "Não premido",
+      "obrigatorio": true
+    },
+    {
+      "fg": "chip.color.background-pressed",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Fundo premido / fundo da página",
+      "estado": "Premido",
+      "obrigatorio": true
+    },
+    {
+      "fg": "chip.focus.ring",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11 · 2.4.7",
+      "par": "Anel de foco / fundo da página",
+      "estado": "Foco",
+      "obrigatorio": true
+    }
+  ]
+}

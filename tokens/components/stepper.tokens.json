@@ -1,0 +1,20 @@
+{
+  "$description": "Tokens do Contador (os botões usam os tokens do Botão).",
+  "stepper": {
+    "color": {
+      "$type": "color",
+      "label": {
+        "$value": "{color.text.default}"
+      },
+      "value": {
+        "$value": "{color.text.default}"
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "gap": {
+        "$value": "{space.3}"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+/* Acordeão — botão dentro de um título; o ícone (decorativo) roda conforme aria-expanded. */
+.accordion { border-top: 1px solid var(--ds-accordion-color-border); color: var(--ds-accordion-color-text); }
+.accordion__heading { margin: 0; font-size: 1.125rem; border-bottom: 1px solid var(--ds-accordion-color-border); }
+.accordion__heading button {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  width: 100%; min-height: var(--ds-accordion-shape-min-height);
+  padding: 0.5rem 0; border: 0; background: none; color: inherit;
+  font: inherit; font-weight: 700; text-align: left; cursor: pointer;
+}
+.accordion__heading button:focus-visible { outline: var(--ds-accordion-focus-width) solid var(--ds-accordion-focus-ring); outline-offset: var(--ds-accordion-focus-offset); }
+.accordion__heading svg { flex: none; width: 1.5em; height: 1.5em; fill: var(--ds-accordion-color-icon); transition: transform 0.15s ease; }
+.accordion__heading button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.accordion__panel { padding: var(--ds-accordion-shape-padding) 0; border-bottom: 1px solid var(--ds-accordion-color-border); }
+.accordion__panel > :first-child { margin-top: 0; }
+.accordion__panel > :last-child { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .accordion__heading svg { transition: none; } }
+@media (forced-colors: active) {
+  .accordion__heading svg { fill: CanvasText; }
+  .accordion__heading button:focus-visible { outline-color: Highlight; }
+}

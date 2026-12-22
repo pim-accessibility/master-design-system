@@ -1,0 +1,55 @@
+{
+  "$description": "Tokens do Chip de filtro.",
+  "chip": {
+    "color": {
+      "$type": "color",
+      "border": {
+        "$value": "{color.control.border}"
+      },
+      "background": {
+        "$value": "{color.surface.page}"
+      },
+      "text": {
+        "$value": "{color.text.default}"
+      },
+      "background-pressed": {
+        "$value": "{color.control.checked}"
+      },
+      "text-pressed": {
+        "$value": "{color.control.on-checked}"
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "radius": {
+        "$value": "{radius.pill}"
+      },
+      "border-width": {
+        "$value": "{border.width.2}"
+      },
+      "min-height": {
+        "$value": "{size.44}"
+      },
+      "padding-inline": {
+        "$value": "{space.4}"
+      },
+      "gap": {
+        "$value": "{space.2}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.focus.ring}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.offset}"
+      }
+    }
+  }
+}

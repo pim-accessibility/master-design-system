@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="neutro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo: Filtrar por categoria · Chip de filtro · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../../dist/components.css">
+<link rel="stylesheet" href="../../assets/exemplo.css">
+<script>
+  // Tema e escala de texto pelo endereço (?tema=…&texto=…), aplicados antes de desenhar a página.
+  const p = new URLSearchParams(location.search);
+  if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
+  if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
+</script>
+<script type="module" src="../../../components/chip/chip.js"></script>
+<script type="module" src="../../assets/exemplo.js"></script>
+</head>
+<body data-example="filtros" data-component="chip">
+<main class="exemplo">
+<h1 class="visually-hidden">Exemplo: Filtrar por categoria</h1>
+<div class="chips" role="group" aria-label="Filtrar por categoria" data-chips="resultados">
+  <button type="button" class="chip" aria-pressed="true" data-count="12">Livros <span class="chip__count">12</span></button>
+  <button type="button" class="chip" aria-pressed="false" data-count="8">Música <span class="chip__count">8</span></button>
+  <button type="button" class="chip" aria-pressed="false" data-count="4">Filmes <span class="chip__count">4</span></button>
+</div>
+<p id="resultados" aria-live="polite">12 resultados</p>
+</main>
+</body>
+</html>

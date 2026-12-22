@@ -1,0 +1,48 @@
+{
+  "$description": "Pares de contraste das Tabs.",
+  "floors": [
+    {
+      "token": "tabs.shape.min-height",
+      "atLeast": "a11y.target.minimum",
+      "sc": "2.5.8"
+    }
+  ],
+  "pairs": [
+    {
+      "fg": "tabs.color.text",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto / fundo",
+      "estado": "Selecionado",
+      "obrigatorio": true
+    },
+    {
+      "fg": "tabs.color.text-muted",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Texto / fundo",
+      "estado": "Não selecionado",
+      "obrigatorio": true
+    },
+    {
+      "fg": "tabs.color.indicator",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11",
+      "par": "Indicador / fundo da página",
+      "estado": "Selecionado",
+      "obrigatorio": true
+    },
+    {
+      "fg": "tabs.focus.ring",
+      "bg": "color.surface.page",
+      "min": 3,
+      "sc": "1.4.11 · 2.4.7",
+      "par": "Anel de foco / fundo da página",
+      "estado": "Foco",
+      "obrigatorio": true
+    }
+  ]
+}

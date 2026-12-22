@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="neutro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo: Perguntas frequentes · Acordeão · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../../dist/components.css">
+<link rel="stylesheet" href="../../assets/exemplo.css">
+<script>
+  // Tema e escala de texto pelo endereço (?tema=…&texto=…), aplicados antes de desenhar a página.
+  const p = new URLSearchParams(location.search);
+  if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
+  if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
+</script>
+<script type="module" src="../../../components/accordion/accordion.js"></script>
+<script type="module" src="../../assets/exemplo.js"></script>
+</head>
+<body data-example="perguntas" data-component="accordion">
+<main class="exemplo">
+<h1 class="visually-hidden">Exemplo: Perguntas frequentes</h1>
+<div class="accordion">
+  <h3 class="accordion__heading">
+    <button type="button" id="acc1-btn" aria-expanded="false" aria-controls="acc1-painel">Como posso alterar a minha morada? <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button>
+  </h3>
+  <div id="acc1-painel" class="accordion__panel" role="region" aria-labelledby="acc1-btn" hidden>
+    <p>Na área pessoal, escolha «Dados pessoais» e depois «Morada».</p>
+  </div>
+  <h3 class="accordion__heading">
+    <button type="button" id="acc2-btn" aria-expanded="false" aria-controls="acc2-painel">Quanto tempo demora a entrega? <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button>
+  </h3>
+  <div id="acc2-painel" class="accordion__panel" role="region" aria-labelledby="acc2-btn" hidden>
+    <p>Entre 2 e 4 dias úteis em Portugal continental.</p>
+  </div>
+</div>
+</main>
+</body>
+</html>

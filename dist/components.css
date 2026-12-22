@@ -15,6 +15,27 @@
   border: 0;
 }
 
+/* Acordeão — botão dentro de um título; o ícone (decorativo) roda conforme aria-expanded. */
+.accordion { border-top: 1px solid var(--ds-accordion-color-border); color: var(--ds-accordion-color-text); }
+.accordion__heading { margin: 0; font-size: 1.125rem; border-bottom: 1px solid var(--ds-accordion-color-border); }
+.accordion__heading button {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  width: 100%; min-height: var(--ds-accordion-shape-min-height);
+  padding: 0.5rem 0; border: 0; background: none; color: inherit;
+  font: inherit; font-weight: 700; text-align: left; cursor: pointer;
+}
+.accordion__heading button:focus-visible { outline: var(--ds-accordion-focus-width) solid var(--ds-accordion-focus-ring); outline-offset: var(--ds-accordion-focus-offset); }
+.accordion__heading svg { flex: none; width: 1.5em; height: 1.5em; fill: var(--ds-accordion-color-icon); transition: transform 0.15s ease; }
+.accordion__heading button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.accordion__panel { padding: var(--ds-accordion-shape-padding) 0; border-bottom: 1px solid var(--ds-accordion-color-border); }
+.accordion__panel > :first-child { margin-top: 0; }
+.accordion__panel > :last-child { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .accordion__heading svg { transition: none; } }
+@media (forced-colors: active) {
+  .accordion__heading svg { fill: CanvasText; }
+  .accordion__heading button:focus-visible { outline-color: Highlight; }
+}
+
 /* Insígnia — o estado está no texto; a cor só reforça (1.4.1). */
 .badge {
   --_bg: var(--ds-badge-color-neutral-background);
@@ -239,6 +260,28 @@
   .checkbox input:focus-visible, .radio input:focus-visible { outline-color: Highlight; }
 }
 
+/* Chip de filtro — <button aria-pressed>; premido com fundo cheio e visto (não só cor). */
+.chips { display: flex; flex-wrap: wrap; gap: var(--ds-chip-shape-gap); }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  min-height: var(--ds-chip-shape-min-height);
+  padding: 0.25rem var(--ds-chip-shape-padding-inline);
+  border: var(--ds-chip-shape-border-width) solid var(--ds-chip-color-border);
+  border-radius: var(--ds-chip-shape-radius);
+  background: var(--ds-chip-color-background);
+  color: var(--ds-chip-color-text);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--ds-chip-color-background-pressed); border-color: var(--ds-chip-color-background-pressed); color: var(--ds-chip-color-text-pressed); }
+.chip[aria-pressed="true"]::before { content: "✓"; content: "✓" / ""; }
+.chip:focus-visible { outline: var(--ds-chip-focus-width) solid var(--ds-chip-focus-ring); outline-offset: var(--ds-chip-focus-offset); }
+.chip__count { font-weight: 400; }
+@media (forced-colors: active) {
+  .chip { border-color: ButtonText; }
+  .chip[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .chip:focus-visible { outline-color: Highlight; }
+}
+
 /* Resumo de erros — recebe o foco ao enviar com 2+ erros; cada link leva ao campo. */
 .error-summary {
   max-width: 40rem;
@@ -413,6 +456,12 @@
 /* O destino (class="skip-link-target", tabindex="-1") recebe o foco sem anel: não é um controlo. */
 .skip-link-target:focus { outline: none; }
 
+/* Contador — dois botões e um valor; os botões no limite ficam aria-disabled (mantêm o foco). */
+.stepper { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-stepper-shape-gap); color: var(--ds-stepper-color-label); }
+.stepper__label { flex: 1 1 8rem; font-weight: 700; }
+.stepper output { min-width: 2ch; text-align: center; font-size: 1.25rem; font-weight: 700; color: var(--ds-stepper-color-value); }
+.stepper .button[aria-disabled="true"] { opacity: 0.6; }
+
 /* Interruptor — <input type="checkbox" role="switch">, desenhado com appearance: none.
    O estado lê-se pela posição do círculo e pelo visto, não só pela cor (1.4.1). */
 .switch {
@@ -474,4 +523,22 @@
   .switch input:checked { forced-color-adjust: none; background: Highlight; }
   .switch input:checked::after { border-color: Highlight; }
   .switch input:focus-visible { outline-color: Highlight; }
+}
+
+/* Tabs — padrão APG; o separador ativo tem indicador e peso, não só cor. */
+.tabs [role="tablist"] { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--ds-tabs-color-border); }
+.tabs [role="tab"] {
+  min-height: var(--ds-tabs-shape-min-height);
+  padding: 0 var(--ds-tabs-shape-padding-inline);
+  border: 0; border-bottom: var(--ds-tabs-shape-indicator-width) solid transparent;
+  margin-bottom: -1px;
+  background: none; color: var(--ds-tabs-color-text-muted);
+  font: inherit; cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] { color: var(--ds-tabs-color-text); font-weight: 700; border-bottom-color: var(--ds-tabs-color-indicator); }
+.tabs [role="tab"]:focus-visible, .tabs [role="tabpanel"]:focus-visible { outline: var(--ds-tabs-focus-width) solid var(--ds-tabs-focus-ring); outline-offset: var(--ds-tabs-focus-offset); }
+.tabs [role="tabpanel"] { padding: 1rem 0; color: var(--ds-tabs-color-text); }
+@media (forced-colors: active) {
+  .tabs [role="tab"][aria-selected="true"] { border-bottom-color: Highlight; }
+  .tabs [role="tab"]:focus-visible, .tabs [role="tabpanel"]:focus-visible { outline-color: Highlight; }
 }

@@ -1,0 +1,40 @@
+{
+  "$description": "Tokens do Acordeão.",
+  "accordion": {
+    "color": {
+      "$type": "color",
+      "text": {
+        "$value": "{color.text.default}"
+      },
+      "border": {
+        "$value": "{color.border.subtle}"
+      },
+      "icon": {
+        "$value": "{color.text.default}"
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "min-height": {
+        "$value": "{a11y.target.comfortable}"
+      },
+      "padding": {
+        "$value": "{space.4}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.focus.ring}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{a11y.focus.offset}"
+      }
+    }
+  }
+}

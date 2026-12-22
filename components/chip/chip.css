@@ -1,0 +1,21 @@
+/* Chip de filtro — <button aria-pressed>; premido com fundo cheio e visto (não só cor). */
+.chips { display: flex; flex-wrap: wrap; gap: var(--ds-chip-shape-gap); }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  min-height: var(--ds-chip-shape-min-height);
+  padding: 0.25rem var(--ds-chip-shape-padding-inline);
+  border: var(--ds-chip-shape-border-width) solid var(--ds-chip-color-border);
+  border-radius: var(--ds-chip-shape-radius);
+  background: var(--ds-chip-color-background);
+  color: var(--ds-chip-color-text);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--ds-chip-color-background-pressed); border-color: var(--ds-chip-color-background-pressed); color: var(--ds-chip-color-text-pressed); }
+.chip[aria-pressed="true"]::before { content: "✓"; content: "✓" / ""; }
+.chip:focus-visible { outline: var(--ds-chip-focus-width) solid var(--ds-chip-focus-ring); outline-offset: var(--ds-chip-focus-offset); }
+.chip__count { font-weight: 400; }
+@media (forced-colors: active) {
+  .chip { border-color: ButtonText; }
+  .chip[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .chip:focus-visible { outline-color: Highlight; }
+}

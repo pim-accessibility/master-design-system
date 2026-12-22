@@ -1,0 +1,24 @@
+{
+  "$description": "Pares de contraste do Contador (botões: ver Botão).",
+  "floors": [],
+  "pairs": [
+    {
+      "fg": "stepper.color.label",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Etiqueta / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    },
+    {
+      "fg": "stepper.color.value",
+      "bg": "color.surface.page",
+      "min": 4.5,
+      "sc": "1.4.3",
+      "par": "Valor / fundo",
+      "estado": "Normal",
+      "obrigatorio": true
+    }
+  ]
+}

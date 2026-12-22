@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="neutro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo: As minhas encomendas · Tabs · Master Design System</title>
+<link rel="stylesheet" href="../../../dist/tokens.css">
+<link rel="stylesheet" href="../../../dist/components.css">
+<link rel="stylesheet" href="../../assets/exemplo.css">
+<script>
+  // Tema e escala de texto pelo endereço (?tema=…&texto=…), aplicados antes de desenhar a página.
+  const p = new URLSearchParams(location.search);
+  if (p.get("tema")) document.documentElement.dataset.theme = p.get("tema");
+  if (p.get("texto")) document.documentElement.style.fontSize = Number(p.get("texto")) + "%";
+</script>
+<script type="module" src="../../../components/tabs/tabs.js"></script>
+<script type="module" src="../../assets/exemplo.js"></script>
+</head>
+<body data-example="encomendas" data-component="tabs">
+<main class="exemplo">
+<h1 class="visually-hidden">Exemplo: As minhas encomendas</h1>
+<div class="tabs">
+  <div role="tablist" aria-label="As minhas encomendas">
+    <button type="button" role="tab" id="tab-ativas" aria-controls="painel-ativas" aria-selected="true">Ativas</button>
+    <button type="button" role="tab" id="tab-arquivadas" aria-controls="painel-arquivadas" aria-selected="false" tabindex="-1">Arquivadas</button>
+  </div>
+  <div role="tabpanel" id="painel-ativas" aria-labelledby="tab-ativas" tabindex="0">
+    <p>2 encomendas a caminho.</p>
+  </div>
+  <div role="tabpanel" id="painel-arquivadas" aria-labelledby="tab-arquivadas" tabindex="0" hidden>
+    <p>15 encomendas entregues.</p>
+  </div>
+</div>
+</main>
+</body>
+</html>

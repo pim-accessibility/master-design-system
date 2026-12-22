@@ -1,0 +1,17 @@
+/* Tabs — padrão APG; o separador ativo tem indicador e peso, não só cor. */
+.tabs [role="tablist"] { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--ds-tabs-color-border); }
+.tabs [role="tab"] {
+  min-height: var(--ds-tabs-shape-min-height);
+  padding: 0 var(--ds-tabs-shape-padding-inline);
+  border: 0; border-bottom: var(--ds-tabs-shape-indicator-width) solid transparent;
+  margin-bottom: -1px;
+  background: none; color: var(--ds-tabs-color-text-muted);
+  font: inherit; cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] { color: var(--ds-tabs-color-text); font-weight: 700; border-bottom-color: var(--ds-tabs-color-indicator); }
+.tabs [role="tab"]:focus-visible, .tabs [role="tabpanel"]:focus-visible { outline: var(--ds-tabs-focus-width) solid var(--ds-tabs-focus-ring); outline-offset: var(--ds-tabs-focus-offset); }
+.tabs [role="tabpanel"] { padding: 1rem 0; color: var(--ds-tabs-color-text); }
+@media (forced-colors: active) {
+  .tabs [role="tab"][aria-selected="true"] { border-bottom-color: Highlight; }
+  .tabs [role="tab"]:focus-visible, .tabs [role="tabpanel"]:focus-visible { outline-color: Highlight; }
+}

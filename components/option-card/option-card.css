@@ -30,8 +30,8 @@
   outline-offset: var(--ds-option-card-focus-offset);
 }
 .option-card__body { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; flex: 1; min-width: 0; }
-.option-card__title { font-weight: 700; color: var(--ds-option-card-color-title); flex: 1 1 12rem; }
-.option-card__price { font-weight: 700; color: var(--ds-option-card-color-title); }
+.option-card__title { font-weight: 700; color: var(--ds-option-card-color-title); flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.option-card__price { font-weight: 700; color: var(--ds-option-card-color-title); overflow-wrap: anywhere; }
 .option-card__desc { flex-basis: 100%; color: var(--ds-option-card-color-text); }
 @media (forced-colors: active) {
   .option-card, .option-card input { border-color: CanvasText; }
